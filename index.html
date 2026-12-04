@@ -7342,6 +7342,8 @@
   // 경기 영상 분석에서 폴더를 고를 때 서버의 최신 폴더를 받아 와요(다른 기기에서 고친 내용이 있으면 그걸 불러와요).
   window.fetchServerVideoState = async function(){
     if(!roomCode || window.__guestShareView) return null;
+    // 모아 두고 아직 안 올린 기록이 있으면 먼저 올려요(안 그러면 서버의 옛 내용이 방금 기록을 덮을 수 있어요)
+    try{ await flushServerSave(); }catch(err){}
     const d = await fetchRoomData();
     return (d.state && d.state.videoAnalysis) || null;
   };
@@ -7382,17 +7384,37 @@
       return;
     }
     if(accessLevel!=='creator' && accessLevel!=='editor') return;
+    // 서버 저장은 몰아서 해요(Firebase 하루 한도 아끼기): 손을 멈춘 지 10초, 길어도 첫 수정 뒤 30초, 화면을 떠날 때는 바로.
+    // 폴더 복사·이름 바꾸기·삭제, 대형 저장, 코멘트처럼 이름 붙은 일은 예전처럼 곧바로(0.9초) 저장해요.
+    if(pendingActionDescription !== DEFAULT_ACTION){
+      if(!pendingActions.includes(pendingActionDescription)) pendingActions.push(pendingActionDescription);
+      pendingActionDescription = DEFAULT_ACTION;
+    }
+    if(!pendingSince) pendingSince = Date.now();
+    const wait = pendingActions.length ? 900 : Math.max(900, Math.min(SAVE_IDLE_MS, pendingSince + SAVE_MAX_MS - Date.now()));
     const statusEl = document.getElementById('autoSaveStatus');
-    if(statusEl) statusEl.textContent = '저장 대기 중...';
+    if(statusEl) statusEl.textContent = wait > 900 ? '저장 대기 중... (잠시 뒤 서버에 모아서 저장해요)' : '저장 대기 중...';
     clearTimeout(autoSaveTimer);
-    autoSaveTimer = setTimeout(doAutoSave, 900);
+    autoSaveTimer = setTimeout(()=>{ autoSaveTimer = null; pendingSince = 0; doAutoSave(); }, wait);
   }
   window.scheduleAutoSave = scheduleAutoSave; // bridge so the separate video-analysis script can trigger the same debounced save
+  const SAVE_IDLE_MS = 10000, SAVE_MAX_MS = 30000;
+  let pendingSince = 0;
+  const pendingActions = []; // 이번 저장에 묶인 이름 붙은 일들(활동 로그에 하나씩 남겨요)
+  // 기다리는 서버 저장이 있으면 지금 바로 해요(화면을 떠나거나 다른 앱으로 넘어갈 때·방 나가기)
+  function flushServerSave(){
+    if(!autoSaveTimer) return Promise.resolve();
+    clearTimeout(autoSaveTimer); autoSaveTimer = null; pendingSince = 0;
+    return doAutoSave();
+  }
+  window.addEventListener('pagehide', ()=>{ flushServerSave(); });
+  document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden') flushServerSave(); });
+  // 저장 전에 탭을 닫으려 하면 브라우저가 한 번 물어봐요(그 사이 저장이 끝나요)
+  window.addEventListener('beforeunload', e=>{ if(autoSaveTimer){ flushServerSave(); e.preventDefault(); e.returnValue = ''; } });
   async function doAutoSave(){
     const statusEl = document.getElementById('autoSaveStatus');
     if(statusEl) statusEl.textContent = '저장하는 중...';
-    const actionForThisSave = pendingActionDescription;
-    pendingActionDescription = '대형을 수정했어요'; // reset to the generic default for the next unlabeled save
+    const actionsForThisSave = pendingActions.length ? pendingActions.splice(0) : [DEFAULT_ACTION];
     const name = myDisplayName || (accessLevel==='creator' ? '개설자' : '이름 미상');
     try{
       // 읽기·합치기·쓰기를 한 묶음으로 해요(활동 로그도 같은 저장에 함께 넣어요).
@@ -7401,7 +7423,7 @@
       const r = await Store.updateData(roomCode, data=>{
         if(window.mergeServerVideoFolders && data.state) window.mergeServerVideoFolders(data.state.videoAnalysis);
         data.state = serializeRoomState();
-        data.activityLog = (data.activityLog || []).concat([{name, action: actionForThisSave, at: Date.now()}]).slice(-ACTIVITY_LOG_MAX);
+        data.activityLog = (data.activityLog || []).concat(actionsForThisSave.map(action=>({name, action, at: Date.now()}))).slice(-ACTIVITY_LOG_MAX);
         return data;
       });
       syncFolderShare();
@@ -7476,7 +7498,8 @@
 
   let myMemberId = null;
   let myDisplayName = null;
-  let pendingActionDescription = '대형을 수정했어요'; // default description logged by doAutoSave; specific actions (preset save, custom scenario save) override this just before triggering the save
+  const DEFAULT_ACTION = '대형을 수정했어요';
+  let pendingActionDescription = DEFAULT_ACTION; // default description logged by doAutoSave; specific actions (preset save, custom scenario save) override this just before triggering the save
   let roomMembers = []; // cached member list for the currently open room (creator view)
 
   // opts: {member, data}(코드로 입장) | {guest:true, shareId}(경기 폴더 조회 링크)
@@ -8041,7 +8064,7 @@
                     sc.querySelector('.k-a').textContent='25'; sc.querySelector('.k-b').textContent='18';
                     [['.k-b1','60%'],['.k-b2','35%'],['.k-b3','70%'],['.k-b4','30%']].forEach(([k,h])=>sc.querySelector(k).style.height=h); }}, {wait:1900} ] },
       { title:'경기 폴더를 관리해요',
-        text:'기록은 지금 화면의 폴더에 <b>자동 저장</b>돼요. 불러오기 칸에서 폴더를 고르면 그 경기의 기록과 경기 정보(부·팀 이름·명단)로 바뀌고(경기 정보에서 부를 정한 폴더는 남자부·여자부·부 미지정으로 묶여 보여요. 아래 <b>⭐ 우리팀</b>을 정하면 부마다 다시 우리팀 경기와 <b>기타</b>(다른 팀끼리의 경기)로 나뉘고, 새 경기의 우리팀 칸이 그 팀으로 채워져요. 우리팀이 🔴 상대팀 칸에 적힌 경기는 <b>⇄ 🔵 우리 쪽으로 바꾸기</b>로 두 팀을 통째로 바꾸고, 기타 경기의 종합 분석은 두 팀을 앞으로 만날 상대로 보고 정리해요), ✏️ 이름 바꾸기 · <b>📄 복제</b> · 🗑️ 삭제 · 🔗 조회 링크를 쓸 수 있어요. 조회 링크를 받은 사람은 비밀번호 없이 분석 화면을 바로 봐요(링크에 코드가 없어 방에는 못 들어와요). 조회 링크는 방마다 하나라서, 받은 사람은 이 방의 다른 경기 폴더와 포지션 명단도 볼 수 있어요. 개설자나 수정 권한 구성원이 <b>🔄 새 링크로 바꾸기</b>·<b>🚫 링크 끄기</b>를 하면 모든 폴더의 예전 링크가 함께 끊겨요. 폴더 없이 기록했다면 위에 뜨는 <b>📁 폴더에 저장</b>으로 새 폴더를 만들거나 기존 폴더에 덧붙여요. <b>📊 기록 내보내기</b>로 받은 파일은 <b>📥 기록 불러오기</b>로 다시 읽어 백업한 기록을 되살려요.',
+        text:'기록은 지금 화면의 폴더에 <b>자동 저장</b>돼요(코드 방은 서버 사용량을 아끼려고 기록을 모아 10~30초마다, 화면을 떠날 때는 바로 올려요). 불러오기 칸에서 폴더를 고르면 그 경기의 기록과 경기 정보(부·팀 이름·명단)로 바뀌고(경기 정보에서 부를 정한 폴더는 남자부·여자부·부 미지정으로 묶여 보여요. 아래 <b>⭐ 우리팀</b>을 정하면 부마다 다시 우리팀 경기와 <b>기타</b>(다른 팀끼리의 경기)로 나뉘고, 새 경기의 우리팀 칸이 그 팀으로 채워져요. 우리팀이 🔴 상대팀 칸에 적힌 경기는 <b>⇄ 🔵 우리 쪽으로 바꾸기</b>로 두 팀을 통째로 바꾸고, 기타 경기의 종합 분석은 두 팀을 앞으로 만날 상대로 보고 정리해요), ✏️ 이름 바꾸기 · <b>📄 복제</b> · 🗑️ 삭제 · 🔗 조회 링크를 쓸 수 있어요. 조회 링크를 받은 사람은 비밀번호 없이 분석 화면을 바로 봐요(링크에 코드가 없어 방에는 못 들어와요). 조회 링크는 방마다 하나라서, 받은 사람은 이 방의 다른 경기 폴더와 포지션 명단도 볼 수 있어요. 개설자나 수정 권한 구성원이 <b>🔄 새 링크로 바꾸기</b>·<b>🚫 링크 끄기</b>를 하면 모든 폴더의 예전 링크가 함께 끊겨요. 폴더 없이 기록했다면 위에 뜨는 <b>📁 폴더에 저장</b>으로 새 폴더를 만들거나 기존 폴더에 덧붙여요. <b>📊 기록 내보내기</b>로 받은 파일은 <b>📥 기록 불러오기</b>로 다시 읽어 백업한 기록을 되살려요.',
         scene:`<div class="mk-card"><div class="mk-h">저장된 폴더 불러오기</div><div class="mk-row"><span class="mk-btn big k-sel">📁 vs 한빛 0907 ▾</span><span class="mk-btn big">✏️</span><span class="mk-btn big k-copy">📄</span><span class="mk-btn big k-link">🔗</span></div>
           <div class="mk-lbl k-active">📂 지금 화면: vs 한빛 0907 · 기록 42줄 — 자동 저장 중</div></div><div class="mk-toast k-toast">"vs 한빛 0907 (복사본)"으로 복제했어요</div>`,
         script:[{click:'.k-copy', then:(el,sc)=>{ sc.querySelector('.k-toast').classList.add('show'); sc.querySelector('.k-active').textContent='📂 지금 화면: vs 한빛 0907 (복사본) · 기록 42줄'; }}, {wait:1200}, {fn:sc=>sc.querySelector('.k-toast').classList.remove('show')}, {wait:300}, {click:'.k-link', then:(el,sc)=>{ const t=sc.querySelector('.k-toast'); t.textContent='조회 링크를 복사했어요'; t.classList.add('show'); }}, {wait:1500} ] },
@@ -8380,6 +8403,7 @@
     if(!roomCode || (accessLevel!=='creator' && accessLevel!=='editor')) return;
     statusEl.textContent='저장하는 중...';
     try{
+      await flushServerSave();
       const data = await fetchRoomData();
       data.state = serializeRoomState();
       await Store.writeData(roomCode, data);
@@ -8402,7 +8426,7 @@
 
   document.getElementById('btnLogoutRoom').addEventListener('click', async ()=>{
     // flush any pending auto-save immediately so a last-second edit isn't lost by navigating away
-    if(autoSaveTimer){ clearTimeout(autoSaveTimer); autoSaveTimer=null; try{ await doAutoSave(); }catch(err){} }
+    try{ await flushServerSave(); }catch(err){}
     forgetDevice(roomCode);
     location.href = location.pathname;
   });
