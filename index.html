@@ -6575,7 +6575,8 @@
     layer.innerHTML = '';
     if(activeAttackZoneX==null) return;
     const bandHalf = 25;
-    const y0 = isOur(scenario) ? 385 : 22, y1 = isOur(scenario) ? 738 : 375;
+    // 공격 위치 범위는 네트 ~ 어택라인(코트 점선 y=260·500) 사이만 보여요(TJ 12-21: 어택라인 뒤는 필요 없음)
+    const y0 = isOur(scenario) ? 385 : 260, y1 = isOur(scenario) ? 500 : 375;
     // The "공격 위치" buttons/preview dropdown speak in the attacking team's own left/right
     // (always from their own perspective facing the net), exactly like applyScenarioCustom()
     // does when it actually places the attack. For an opponent scenario that means mirroring
