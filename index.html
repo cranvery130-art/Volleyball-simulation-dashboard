@@ -3869,7 +3869,7 @@
           <div id="atkWhoBox">
           <div class="field-note" style="margin-top:4px; margin-bottom:0;">⚡ 빠른 조합(A·빽A 페이크 → 앞차 시간차 등)은 <b>📂 대형 보관함</b>의 <b>공격 옵션 목록</b>에서 골라요. 고른 뒤 아래에서 공격하는 선수·페이크를 고쳐요.</div>
           <label class="field-label" style="margin-top:10px;">공격하는 선수</label>
-          <div class="field-note" style="margin-top:0; margin-bottom:6px;">이 공격을 누가 때릴지 골라요. 예) 빽A를 빽차나 라이트가 때리게 할 수 있어요. 뒤쪽 수비수(레백·센백·라백)는 공격·페이크 목록에 없어요. 누르면 바로 적용돼요.</div>
+          <div class="field-note" style="margin-top:0; margin-bottom:6px;">상대 공격일 때는 상황별 대형의 상대 공격과 같은 목록(레프트·B속공·앞차·A속공·빽A속공·빽차·라이트)이에요. 누르면 그 공격으로 바로 바뀌어요. 우리 공격일 때는 누가 때릴지 골라요(뒤쪽 수비수는 공격 목록에 없어요). 페이크 선수는 공격수만 빼고 모든 포지션에서 고를 수 있어요.</div>
           <div class="chip-pick" id="atkWhoChips"></div>
           <label class="field-label" style="margin-top:10px;">페이크(속이는 동작) 선수 <span class="fg-sub">여러 명 고를 수 있어요</span></label>
           <div class="field-note" style="margin-top:0; margin-bottom:6px;">고른 선수는 먼저 네트 앞 자리로 뛰어 들어가 공격하는 척 점프해요. 블로커는 가까운 페이크에 먼저 반응했다가 진짜 공격수 쪽으로 다시 따라가요. 페이크가 있으면 세터 토스가 한 박자 늦게 나가요.</div>
@@ -4876,6 +4876,9 @@
         x:225, pos:'FRONTSLIDE', attackerOpp:'e', approachFrom:[205,240], contact:[225,318], setterPos:'SETTER', setterOpp:'e', duration:2300,
         timing:{approach:0.32,peak:0.46,land:0.58,ballStart:0.46,ballEnd:0.64} }
   };
+
+  // 상대 공격 옵션(네트 왼쪽부터, TJ 12-21): 상황별 대형의 상대 공격과 공격 상황 편집의 '공격하는 선수'가 같이 써요
+  const OPP_ATK_OPTIONS = [['L','레프트'],['BQ','B속공'],['FRONT','앞차'],['C','A속공'],['BACKA','빽A속공'],['BACKSLIDE','빽차'],['R','라이트']];
 
   // 상대 서브: 상대 서버가 끝선 뒤에서 서브하면 공이 우리 코트 착지 칸으로 가고, 우리 팀은 서브 리시브 대형에서
   // 리시브할 선수가 공 쪽으로, 세터는 토스 자리로, 1선 공격수는 도움닫기 자리로 움직여요(블로킹 없음).
@@ -7273,8 +7276,21 @@
     // 예전에 뒤쪽 수비수를 공격·페이크로 저장해 뒀으면 그 선수만 남겨 보여줘요(눌러서 끌 수 있게)
     const players = attackTeamPlayers(our, true).filter(pl=>!BACK_TYPES.includes(pl.pos) || pl.id===atkId || fakeIds.includes(pl.id));
     const chip = (pl, on, kind) => `<button type="button" class="chip-btn${on?' on':''}" data-kind="${kind}" data-id="${pl.id}">${pl.label}<small>${our?'':'상대 '}${pl.num}번</small></button>`;
-    document.getElementById('atkWhoChips').innerHTML = players.map(pl=>chip(pl, pl.id===atkId, 'atk')).join('');
-    document.getElementById('fakeWhoChips').innerHTML = players.filter(pl=>pl.id!==atkId).map(pl=>chip(pl, fakeIds.includes(pl.id), 'fake')).join('');
+    // TJ 12-21: 상대 공격일 때 '공격하는 선수'는 상황별 대형의 상대 공격 옵션과 같은 목록·순서(레프트·B속공·앞차·A속공·빽A속공·빽차·라이트). 누르면 그 공격으로 바뀌어요
+    if(!our){
+      const optPl = k => { const a = ATTACKS[k]; const id = a ? oppAttackerId(a) : null; return id ? attackTeamPlayers(false, true).find(q=>q.id===id) : null; };
+      document.getElementById('atkWhoChips').innerHTML = OPP_ATK_OPTIONS.map(([k,l])=>{ const pl = optPl(k);
+        return `<button type="button" class="chip-btn${scenario===k?' on':''}" data-kind="opt" data-opt="${k}">${l}<small>${pl?`상대 ${pl.num}번`:''}</small></button>`; }).join('')
+        + (OPP_ATK_OPTIONS.some(([k])=>k===scenario) ? '' : players.filter(pl=>pl.id===atkId).map(pl=>chip(pl, true, 'atk')).join(''));
+    } else {
+      document.getElementById('atkWhoChips').innerHTML = players.map(pl=>chip(pl, pl.id===atkId, 'atk')).join('');
+    }
+    // 페이크 선수: 공격수만 빼고 모든 포지션(뒤쪽 수비수·세터 포함)
+    const allPl = (our ? IDS.map(String) : Object.keys(ORIGINAL_OPP_BASE)).map(id=>{
+      const pos = our ? POSITIONS[id] : OPP_POSITIONS[id], name = our ? PLAYER_NAMES[id] : OPP_PLAYER_NAMES[id], num = our ? id : OPP_NUM[id];
+      return {id, pos, label:(POS_DOT[pos]||pos||'')+(name?` · ${name}`:''), num};
+    }).filter(pl=>pl.pos && pl.pos!=='LIBERO' && pl.id!==atkId);
+    document.getElementById('fakeWhoChips').innerHTML = allPl.map(pl=>chip(pl, fakeIds.includes(pl.id), 'fake')).join('');
     const spotOpts = sel => Object.keys(FAKE_SPOTS).map(k=>`<option value="${k}"${k===sel?' selected':''}>${FAKE_SPOTS[k].label}</option>`).join('');
     document.getElementById('fakeSpotList').innerHTML = fakes.map((fk,i)=>{
       const pl = players.find(q=>q.id===fakeIds[i]);
@@ -7288,8 +7304,14 @@
   document.getElementById('atkWhoBox').addEventListener('click', e=>{
     if(e.target.closest('#btnAtkClearFakes')){ applyCombo({clear:true}); return; }
     const b = e.target.closest('button[data-kind]'); if(!b) return;
+    if(b.dataset.kind==='opt'){ // 상대 공격 옵션 고르기: 상황별 대형 조합 중이면 조합의 상대 공격도 같이 바뀌어요
+      const k = b.dataset.opt; if(k===scenario) return;
+      if(comboLive){ combo.atk = k; combo.chain = false; playing = false; comboShow(1); renderCombo(); updatePlayBtn(); }
+      else pickScenario(k);
+      renderAttackWho(); return;
+    }
     const atk = curAtk(), our = isOur(scenario);
-    const pl = attackTeamPlayers(our, true).find(q=>q.id===b.dataset.id); if(!pl) return;
+    const pl = attackTeamPlayers(our, true).concat((our ? IDS.map(String) : Object.keys(ORIGINAL_OPP_BASE)).map(id=>({id, pos: our ? POSITIONS[id] : OPP_POSITIONS[id], label: POS_DOT[our ? POSITIONS[id] : OPP_POSITIONS[id]] || id, num: our ? id : OPP_NUM[id]}))).find(q=>q.id===b.dataset.id); if(!pl) return;
     if(b.dataset.kind==='atk'){
       if(pl.id===currentAttackerId(atk, our)) return;
       setAttacker(atk, our, pl);
@@ -7491,7 +7513,7 @@
     '2-6-1':  {sub:'2명 리시브', pos:{LBACK:[125,640], RBACK:[275,640], LEFT:[38,482], QA:[98,472], FRONTSLIDE:[158,482], CBACK:[218,492], BACKSLIDE:[278,472], RIGHT:[358,482], SETTER:[300,410]}}
   };
   const COMBO_BLK = ['6-3','5-4','4-5','3-6','2-7','1-8'];
-  const COMBO_ATK = [['L','레프트'],['BQ','B속공'],['FRONT','앞차'],['C','A속공'],['BACKA','빽A속공'],['BACKSLIDE','빽차'],['R','라이트']]; // TJ 12-21: 네트 왼쪽부터 순서대로
+  const COMBO_ATK = OPP_ATK_OPTIONS;
   const COMBO_SEEN_KEY = 'vt:combo-seen';
   const COMBO_FOLDER = '대형 조합';
   const combo = {rec:'3-4-1-1', blk:'3-6', atk:'L', phase:0, chain:false};
