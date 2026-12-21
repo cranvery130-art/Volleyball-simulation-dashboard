@@ -74,7 +74,6 @@
     #simColumn:not([data-simtab="vault"]) #cardPresets{ display:none; }
     /* 세부 탭: 고른 묶음만 보여요 */
     #simColumn[data-simsub="pick"] [data-sub]:not([data-sub="pick"]),
-    #simColumn[data-simsub="save"] [data-sub]:not([data-sub="save"]),
     #simColumn[data-simsub="aim"] [data-sub]:not([data-sub="aim"]),
     #simColumn[data-simsub="who"] [data-sub]:not([data-sub="who"]),
     #simColumn[data-simsub="land"] [data-sub]:not([data-sub="land"]),
@@ -89,13 +88,33 @@
     .sim-subtabs button.active{ background:var(--navy, var(--accent-2)); border-color:var(--navy, var(--accent-2)); color:#fff; font-weight:700; }
     #cardCombo > h2, #cardCombo .combo-lead, #cardCombo .combo-note{ display:none; }
     #cardCombo .combo-step:first-of-type{ margin-top:0; }
+    /* 대형 고르기 + 조합표·저장 한 화면(TJ 12-21): PC에서는 조합표 칸을 눌러 리시브·블로킹을 같이 골라요 */
+    #cardCombo{ display:flex; flex-direction:column; }
+    #cardCombo > .combo-step[data-step="0"], #cardCombo > .combo-step[data-step="1"]{ display:none; }
+    #comboTableWrap{ order:1; }
+    #cardCombo > .combo-step[data-step="2"]{ order:2; }
+    #comboSum{ order:3; } #cardCombo > .combo-actions{ order:4; } #comboSaveBox{ order:5; }
+    #comboTableWrap .combo-head-plain{ margin:0 0 6px; }
+    #comboTableWrap .combo-head-plain::after{ content:' · 칸을 누르면 리시브·블로킹 대형이 같이 바뀌어요'; font-weight:500; font-size:12px; color:var(--text-dim); }
+    .combo-table th small{ display:block; font-size:10.5px; font-weight:500; color:var(--text-dim); line-height:1.2; }
+    .combo-table th.on{ background:var(--navy, var(--accent-2)); color:#fff; }
+    .combo-table th.on small{ color:rgba(255,255,255,.8); }
+    .combo-table th, .combo-table td{ height:38px; }
+    .combo-table td button{ min-height:36px; }
+    #cardCombo .combo-sum{ margin-top:6px; } #cardCombo .combo-actions{ margin-top:6px; }
+    #comboSaveBox{ margin-top:6px; padding-top:6px; border-top:1px solid var(--border); display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:4px 8px; align-items:center; }
+    #comboSaveBox > .field-label{ grid-column:1 / -1; margin:0; }
+    #comboSaveBox > select, #comboFolderNew{ margin:0; }
+    #comboFolderNew{ grid-column:1; }
+    #comboSaveBox > .preset-input-row{ grid-column:2; grid-row:2; }
+    #comboSaveBox > #comboSaveNote{ grid-column:1 / -1; margin:0; font-size:12px; }
     #attackFold > summary{ display:none; }
     #attackFold:not([open]) > #attackCustomControls{ display:block; }
     #cardPositions > .field-note{ font-size:12px; }
     /* 칸 안 스크롤 없애기(TJ 12-21): 고른 세부 탭에 없는 카드는 통째로 숨기고, 칩·여백을 한 단계 줄여요 */
     #simColumn[data-simsub="aim"] #cardCombo, #simColumn[data-simsub="who"] #cardCombo, #simColumn[data-simsub="land"] #cardCombo, #simColumn[data-simsub="apply"] #cardCombo,
     #simColumn[data-simsub="land"] #customPanel > .fgroup:first-child, #simColumn[data-simsub="apply"] #customPanel > .fgroup:first-child,
-    #simColumn[data-simsub="pick"] #sideLeft, #simColumn[data-simsub="save"] #sideLeft{ display:none; }
+    #simColumn[data-simsub="pick"] #sideLeft{ display:none; }
     #simPanel{ gap:10px; padding-bottom:4px; }
     #mainAppCol .app{ padding-bottom:12px; }
     #simPanel > #simSide > .card, #simPanel > #sideLeft > .card, #simPanel > #cardPositions, #simPanel > #cardPresets{ padding:12px 14px; margin:0; }
@@ -112,6 +131,35 @@
     #cardCombo .combo-actions{ margin-top:8px; }
     #customPanel .fgroup{ padding:10px 12px; margin-top:0; }
     #customPanel .field-note{ font-size:12px; line-height:1.45; }
+    /* 재생 카드를 코트 양옆 빈칸으로(TJ 12-21 B안): 왼쪽 = ▶·⟲, 오른쪽 = 편집 단추. 코트를 가리지 않고 코트가 더 커져요 */
+    #simStage{ display:grid; grid-template-columns:96px minmax(0,1fr) 124px; grid-template-rows:auto auto auto minmax(0,1fr) auto; column-gap:8px; }
+    #simStage .stage-top{ grid-column:1 / -1; grid-row:1; }
+    #simStage .court-wrap{ grid-column:2; grid-row:2 / 5; }
+    #simStage .timeline-bar{ display:contents; }
+    #simStage #btnPlay{ grid-column:1; grid-row:2; width:72px; height:72px; justify-self:center; margin-top:4px; border-radius:50%; font-size:22px; }
+    #simStage #btnReset{ grid-column:1; grid-row:3; width:52px; height:52px; justify-self:center; margin-top:10px; border-radius:50%; }
+    #simStage .timeline-bar .tl-mid{ grid-column:1; grid-row:4; min-height:0; display:flex; flex-direction:column; align-items:center; gap:8px; padding:12px 0 4px; }
+    #simStage .timeline-bar .tl-phase{ margin:0; font-size:11.5px; line-height:1.35; text-align:center; word-break:keep-all; }
+    #simStage #timeline{ writing-mode:vertical-lr; flex:1 1 0; min-height:60px; width:28px; margin:0; }
+    #simStage #quickEditSeg{ grid-column:3; grid-row:2 / 4; align-self:start; display:flex; flex-direction:column; gap:6px; border:0; padding:4px 0 0; margin:0; background:none; box-shadow:none; }
+    #simStage #quickEditSeg .qe-label{ display:block; font-size:12px; color:var(--text-dim); text-align:center; }
+    #simStage #quickEditSeg button, body.ys-mode #simStage #quickEditSeg button{ flex:none; min-height:56px; padding:6px 4px; border:1px solid var(--border-2); border-radius:12px; background:var(--panel); color:var(--text); white-space:normal; }
+    #simStage #quickEditSeg button + button{ border-left:1px solid var(--border-2); }
+    #simStage #quickEditSeg button::after{ display:none; }
+    #simStage #quickEditSeg button.active, body.ys-mode #simStage #quickEditSeg button.active{ background:var(--navy, var(--accent-2)); border-color:var(--navy, var(--accent-2)); color:#fff; }
+    #simStage .stage-legend{ grid-column:3; grid-row:4; align-self:end; display:flex; flex-direction:column; gap:5px; margin:0; padding:8px 0 4px; border-top:1px solid var(--border); font-size:11px; line-height:1.3; }
+    #simStage .stage-legend .row{ align-items:flex-start; white-space:normal; }
+    #simStage .stage-legend .row > span{ flex:none; margin-top:2px; }
+    /* 편집 중: 안내·초기화·저장은 오른쪽 칸 편집 단추 아래로(코트를 줄이지 않아요) */
+    #simStage #editModeSection{ grid-column:3; grid-row:4; align-self:start; margin:10px 0 0; padding:0; border:0; display:flex; flex-direction:column; gap:6px; min-width:0; }
+    #simStage #editModeSection[hidden]{ display:none; }
+    #simStage #editModeSection .edit-hint{ font-size:11.5px; line-height:1.4; margin:0; }
+    #simStage #editModeSection .btn{ width:100%; height:auto; min-height:44px; padding:6px 8px; font-size:12.5px; white-space:normal; line-height:1.3; word-break:keep-all; }
+    #simStage #editModeSection > div:has(> #btnResetCurrent){ display:flex; flex-direction:column; gap:6px; margin:0; }
+    #simStage:has(#editModeSection:not([hidden])) .stage-legend{ display:none; }
+    #simStage #playNote{ grid-column:1 / -1; grid-row:5; margin-top:6px; }
+    /* TJ 12-21: PC는 ▶·⟲·끔·시작 위치·도착 위치 단추만. 진행 막대·단계 글자·색 설명은 숨겨요 */
+    #simStage .timeline-bar .tl-mid, #simStage .stage-legend{ display:none; }
   }
   @media (max-width:899.98px){
     #simColumn > .sim-top{ display:grid; grid-template-columns:minmax(0, 56fr) minmax(0, 44fr); gap:8px; align-items:start; }
@@ -3460,7 +3508,7 @@
       <p>이 프로그램은 선수 한 명이 아니라 <b>포지션</b>에 기록을 쌓아요. 그 자리에 서는 사람이 누구든 같은 기록을 보고 같이 고민하자는 뜻이에요.</p>
       <p><b>할 수 있는 일</b></p>
       <ul class="feature-list">
-        <li><b>전술 시뮬레이션</b>상대 공격·서브와 우리 공격 커버까지 <b>13가지 상황</b>에서 대형이 어떻게 움직이는지 코트 비율 그대로 재생해요. <b>기본 대형 12가지</b>로 시작해서 공격 위치·템포·페이크·공 떨어지는 곳을 바꾸고, 내 대형으로 저장해요. <b>리시브 대형</b>(3-4-1-1 등)과 <b>블로킹 대형</b>(5-4 등)을 골라 서브 리시브 → 블로킹을 이어서 보는 <b>대형 조합</b>도 있어요.</li>
+        <li><b>전술 시뮬레이션</b>상대 공격·서브와 우리 공격 커버까지 <b>16가지 상황</b>에서 대형이 어떻게 움직이는지 코트 비율 그대로 재생해요. <b>기본 대형 12가지</b>로 시작해서 공격 위치·템포·페이크·공 떨어지는 곳을 바꾸고, 내 대형으로 저장해요. <b>리시브 대형</b>(3-4-1-1 등)과 <b>블로킹 대형</b>(5-4 등)을 골라 서브 리시브 → 블로킹을 이어서 보는 <b>대형 조합</b>도 있어요.</li>
         <li><b>블로킹</b>도트를 <b>네트 앞 블로킹 칸</b>에 놓아야 블로커로 쳐요. 공이 네트를 넘는 자리에 블로커가 <b>2명 이상이면 막힘</b>, <b>1명이면 터치</b>로 그려요.</li>
         <li><b>경기 분석(수동)</b>경기를 보며 <b>결과 → 코트에서 선수 → 그 선수가 한 일 → 기록하기</b> 순서로 1점씩 남겨요. 네트싸움처럼 상대 선수가 얽힌 장면은 양 팀 선수를 함께 눌러 <b>관련 선수</b>로 남겨요(점수는 1점만). 토스 순서·공 방향은 필요할 때만 더해요(PC는 키보드 단축키로 토스 순서와 결과를 바로 넣어요). 세트별 점수, 득점·실점 원인, 블로킹, 세터 배분을 그래프로 보여 주고, <b>경기마다 폴더</b>로 저장해요.</li>
         <li><b>팀 누적 분석</b>저장한 경기 폴더에서 <b>한 팀의 경기</b>를 모아 지금의 모습(<b>우리팀 분석</b>)과 경기가 쌓이며 달라진 것(<b>누적 경기 분석</b>)을 보여 줘요. 우리팀을 정해 두면 다른 팀은 상대 전력 분석으로 바뀌어요.</li>
@@ -3524,9 +3572,9 @@
         <button class="btn gd-more-btn" type="button">⚠️ 참고사항 더 보기 ▾</button>
         <div class="gd-more" style="display:none;">
         <div class="guide-note-box">⚠️ <b>참고</b><ul>
-          <li>화면 배치: 코트를 <b>세로로 세워</b> 한쪽에 두고 다른 쪽에서 편집해요. <b>PC</b>는 화면 왼쪽 절반을 코트가 채우고 그 아래에 재생 카드(▶ 재생·편집)가 있어요. 코트·재생 카드와 오른쪽 편집 칸이 <b>스크롤 없이 한 화면</b>에 들어가요. 오른쪽 탭에서 <b>상황별 대형</b>(대형 고르기 · 조합표·저장 · 위치·템포 · 선수·페이크 · 공 착지 · 적용) · <b>포지션</b> · <b>보관함·공유</b>(불러오기 · 고쳐 저장 · 공유)를 고르고, 그 아래 작은 단추로 한 묶음씩 보여 줘요. <b>휴대폰</b>은 위쪽 왼편에 코트, 오른편에 대형 조합 1·2·3 단계가 있고, 그 아래로 공격 상황 편집·포지션 배정·📂 대형 보관함(불러오기·저장) → 공유가 이어져요.</li>
-          <li><b>대형 조합</b>: ① <b>리시브 대형</b>(상대 서브 때 서는 자리: 3-4-1-1 기본형·3-2-3-1 수비형·3-5-1 3명 리시브·2-6-1 2명 리시브, 숫자는 뒤(서브 받는 줄)부터 네트 쪽으로 몇 명씩), ② <b>블로킹 대형</b>(상대 공격 때 '네트 앞에서 막는 사람 수 – 뒤에서 받는 사람 수': 6-3부터 1-8까지, 레백·센백·라백은 블로킹하지 않아요), ③ <b>상대 공격</b>(레프트·A 속공·라이트·시간차·빽차·빽A)을 고르고 <b>▶ 조합 재생</b>을 누르면 서브 리시브 → 블로킹을 이어서 보여 줘요. 코트 위 <b>① 서브 리시브 · ② 블로킹</b> 단추로 한 단계만 다시 볼 수 있고, <b>✕</b>나 <b>조합 끄기</b>를 누르면 원래 대형으로 돌아가요. 자리를 바꾸려면 재생 카드의 편집 줄에서 <b>시작 위치</b>(① 리시브 자리)나 <b>도착 위치</b>(② 블로킹·수비 자리)를 고르고 우리 팀 점을 끌어요. 네트 앞 블로킹 칸에 놓은 선수가 블로커가 되고, 뒤에서 받는 선수도 원하는 자리로 옮겨요. <b>고친 자리는 그 대형의 기본값</b>으로 남아(칩에 '고침' 표시) 다음에 골라도 그대로예요. 블로킹 자리는 블로킹 대형과 상대 공격마다 따로 남고, <b>현재 모드 초기화</b>를 누르면 처음 자리로 돌아가요. 보관함 대형은 저장할 때만 바뀌고, 보관함에서 대형을 불러오거나 코트 위 제목에서 상황을 바꾸면 조합이 꺼져요. PC의 <b>조합표</b>는 리시브 × 블로킹 칸을 눌러 바로 재생하고, 이 기기에서 한 번 재생해 본 조합에 ✓를 달아요. <b>조합 저장</b>에서 📂 대형 보관함 폴더를 고르고(<b>+ 새 폴더 만들기</b>도 돼요) 저장하면 '이름 · ① 서브 리시브'와 '이름 · ② (공격) 블로킹' 대형 2개로 저장돼요(블로킹 대형은 도착 위치까지). 그 폴더에 같은 이름이 있으면 <b>💾 덮어쓰기</b>, 없으면 <b>💾 새로 저장</b>이에요. 공격 위치·템포·공격 선수·페이크는 같은 <b>상황별 대형</b> 탭 아래 <b>공격 상황 편집</b>에서 고쳐요. 대형 자리는 9인제에서 널리 쓰는 모양을 바탕으로 한 출발점이니, 불러와서 팀에 맞게 고쳐 써요.</li>
-          <li><b>📂 대형 보관함</b>: 맨 위 폴더 칸 하나가 <b>불러올 목록이자 저장할 곳</b>이에요. 폴더를 고르면 그 폴더의 대형이 버튼으로 나오고, 누르면 바로 코트에 불러와요(지금 코트의 대형은 테두리로 표시돼요). 🔍 찾기 칸에 적으면 모든 폴더에서 대형·폴더 이름으로 찾아요. 폴더 이름 바꾸기·복사·삭제와 💡 폴더 이름 Tip은 폴더 칸 옆 <b>⋯ 폴더</b>에 있고, 새 폴더는 폴더 칸 맨 아래 <b>+ 새 폴더 만들기</b>로 만들어요. 불러온 대형은 목록 아래에서 <b>✏️ 이름</b>을 바꾸거나 <b>🗑️ 삭제</b>해요. 공격 옵션(레프트·A 속공 등)이나 공격 상황을 바꿔도 지금 고른 폴더를 그대로 지켜요: 그 폴더에 그 상황 대형이 있으면 그것을 불러오고, 없으면 지금 대형을 그대로 둬요(기본 대형 폴더일 때만 기본 대형으로 바뀌어요). 맨 아래 저장 줄은 위 <b>공격 옵션 목록</b>에서 이름을 고르거나(+ 새 공격 옵션 추가로 목록에 넣을 수 있어요) 칸에 적어요. 이름이 불러온 대형과 같으면 <b>💾 덮어쓰기</b>, 다르면 <b>💾 새로 저장</b>이 되고, <b>➕ 새 이름으로</b>는 불러온 대형은 그대로 두고 하나 더 저장해요. 도트를 고치면 '● 고쳤어요'가 뜨고, 저장하지 않고 다른 대형을 누르면 한 번 물어봐요. 편집 모드를 켜면 코트 아래 재생 카드에도 같은 💾 저장 버튼이 나와서 위로 올라가지 않아도 돼요.</li>
+          <li>화면 배치: 코트를 <b>세로로 세워</b> 한쪽에 두고 다른 쪽에서 편집해요. <b>PC</b>는 화면 왼쪽 절반을 코트가 채우고, 코트 <b>왼쪽 옆</b>에 ▶ 재생·⟲ 다시보기, <b>오른쪽 옆</b>에 편집(끔·시작 위치·도착 위치) 단추가 있어요(휴대폰은 코트 아래 재생 카드). 코트와 오른쪽 편집 칸이 <b>스크롤 없이 한 화면</b>에 들어가요. 오른쪽 탭에서 <b>상황별 대형</b>(대형 고르기·저장 · 위치·템포 · 선수·페이크 · 공 착지 · 적용) · <b>포지션</b> · <b>보관함·공유</b>(불러오기 · 고쳐 저장 · 공유)를 고르고, 그 아래 작은 단추로 한 묶음씩 보여 줘요. <b>휴대폰</b>은 위쪽 왼편에 코트, 오른편에 대형 조합 1·2·3 단계가 있고, 그 아래로 공격 상황 편집·포지션 배정·📂 대형 보관함(불러오기·저장) → 공유가 이어져요.</li>
+          <li><b>대형 조합</b>: ① <b>리시브 대형</b>(상대 서브 때 서는 자리: 3-4-1-1 기본형·3-2-3-1 수비형·3-5-1 3명 리시브·2-6-1 2명 리시브, 숫자는 뒤(서브 받는 줄)부터 네트 쪽으로 몇 명씩), ② <b>블로킹 대형</b>(상대 공격 때 '네트 앞에서 막는 사람 수 – 뒤에서 받는 사람 수': 6-3부터 1-8까지, 레백·센백·라백은 블로킹하지 않아요), ③ <b>상대 공격</b>(네트 왼쪽부터 레프트·C속공·B속공·앞차·A속공·빽A속공·빽차·라이트)을 고르고 <b>▶ 조합 재생</b>을 누르면 서브 리시브 → 블로킹을 이어서 보여 줘요. 코트 위 <b>① 서브 리시브 · ② 블로킹</b> 단추로 한 단계만 다시 볼 수 있고, <b>✕</b>나 <b>조합 끄기</b>를 누르면 원래 대형으로 돌아가요. 자리를 바꾸려면 편집 단추(PC는 코트 오른쪽 옆, 휴대폰은 코트 아래 재생 카드)에서 <b>시작 위치</b>(① 리시브 자리)나 <b>도착 위치</b>(② 블로킹·수비 자리)를 고르고 우리 팀 점을 끌어요. 네트 앞 블로킹 칸에 놓은 선수가 블로커가 되고, 뒤에서 받는 선수도 원하는 자리로 옮겨요. <b>고친 자리는 그 대형의 기본값</b>으로 남아(칩에 '고침' 표시) 다음에 골라도 그대로예요. 블로킹 자리는 블로킹 대형과 상대 공격마다 따로 남고, <b>현재 모드 초기화</b>를 누르면 처음 자리로 돌아가요. 보관함 대형은 저장할 때만 바뀌고, 보관함에서 대형을 불러오거나 코트 위 제목에서 상황을 바꾸면 조합이 꺼져요. PC의 <b>조합표</b>는 리시브 × 블로킹 칸을 눌러 바로 재생하고, 이 기기에서 한 번 재생해 본 조합에 ✓를 달아요. <b>조합 저장</b>에서 📂 대형 보관함 폴더를 고르고(<b>+ 새 폴더 만들기</b>도 돼요) 저장하면 '이름 · ① 서브 리시브'와 '이름 · ② (공격) 블로킹' 대형 2개로 저장돼요(블로킹 대형은 도착 위치까지). 그 폴더에 같은 이름이 있으면 <b>💾 덮어쓰기</b>, 없으면 <b>💾 새로 저장</b>이에요. 공격 위치·템포·공격 선수·페이크는 같은 <b>상황별 대형</b> 탭 아래 <b>공격 상황 편집</b>에서 고쳐요. 대형 자리는 9인제에서 널리 쓰는 모양을 바탕으로 한 출발점이니, 불러와서 팀에 맞게 고쳐 써요.</li>
+          <li><b>📂 대형 보관함</b>: 맨 위 폴더 칸 하나가 <b>불러올 목록이자 저장할 곳</b>이에요. 폴더를 고르면 그 폴더의 대형이 버튼으로 나오고, 누르면 바로 코트에 불러와요(지금 코트의 대형은 테두리로 표시돼요). 🔍 찾기 칸에 적으면 모든 폴더에서 대형·폴더 이름으로 찾아요. 폴더 이름 바꾸기·복사·삭제와 💡 폴더 이름 Tip은 폴더 칸 옆 <b>⋯ 폴더</b>에 있고, 새 폴더는 폴더 칸 맨 아래 <b>+ 새 폴더 만들기</b>로 만들어요. 불러온 대형은 목록 아래에서 <b>✏️ 이름</b>을 바꾸거나 <b>🗑️ 삭제</b>해요. 공격 옵션(레프트·A 속공 등)이나 공격 상황을 바꿔도 지금 고른 폴더를 그대로 지켜요: 그 폴더에 그 상황 대형이 있으면 그것을 불러오고, 없으면 지금 대형을 그대로 둬요(기본 대형 폴더일 때만 기본 대형으로 바뀌어요). 맨 아래 저장 줄은 위 <b>공격 옵션 목록</b>에서 이름을 고르거나(+ 새 공격 옵션 추가로 목록에 넣을 수 있어요) 칸에 적어요. 이름이 불러온 대형과 같으면 <b>💾 덮어쓰기</b>, 다르면 <b>💾 새로 저장</b>이 되고, <b>➕ 새 이름으로</b>는 불러온 대형은 그대로 두고 하나 더 저장해요. 도트를 고치면 '● 고쳤어요'가 뜨고, 저장하지 않고 다른 대형을 누르면 한 번 물어봐요. 편집 모드를 켜면 코트 아래 코트 옆 편집 단추 아래(휴대폰은 재생 카드)에도 같은 💾 저장 버튼이 나와서 위로 올라가지 않아도 돼요.</li>
           <li>처음 쓰는 사람(코드 없이 계속하기·새 코드 만들기)은 <b>기본 대형(3인블로킹 기준)</b> 폴더의 대형 12가지로 시작해요. 고쳐서 저장하면 그 방에서는 내 대형이 기준이 되고, 이미 대형을 저장해 둔 방은 그대로예요.</li>
           <li><b>기본 시작 대형</b>: 기본 대형 폴더의 12가지 상황은 모두 같은 자리에서 출발해요. 실제 경기에서 서브가 들어가고 공이 세터에게 가기 전 양 팀이 서 있는 자리예요(서브 상황은 서버만 끝선에서 시작해요). 공격 옵션을 고르면 이 자리에서 공격이 펼쳐지니, 도착 위치만 조금씩 고치면 돼요. 내가 따로 저장한 폴더의 대형은 바뀌지 않아요. 시작 위치 편집의 <b>현재 모드 초기화</b>를 누르면 이 자리로 돌아와요.</li>
           <li>이동 동선·착지 이동선·커버리지·블로킹 범위는 항상 코트에 함께 표시돼요.</li>
@@ -3748,7 +3796,7 @@
       <div class="sim-subtabs" id="simSubTabs" role="tablist" aria-label="세부 편집 고르기"></div>
       <div class="card" id="cardCombo">
         <h2>대형 조합 <span class="combo-h2-sub">리시브 대형 × 블로킹 대형</span></h2>
-        <div class="field-note combo-lead">상대 서브 때 설 <b>리시브 대형</b>과 상대 공격 때 설 <b>블로킹 대형</b>을 골라 <b>▶ 조합 재생</b>을 누르면 ① 서브 리시브 → ② 블로킹 순서로 이어서 보여 줘요. 자리를 바꾸려면 재생 카드의 편집 줄에서 <b>시작 위치</b>(리시브 자리)나 <b>도착 위치</b>(블로킹·수비 자리)를 고르고 우리 팀 점을 끌어요. 네트 앞 블로킹 칸에 놓은 선수가 블로커예요. 고친 자리는 그 대형의 기본값으로 남아요.</div>
+        <div class="field-note combo-lead">상대 서브 때 설 <b>리시브 대형</b>과 상대 공격 때 설 <b>블로킹 대형</b>을 골라 <b>▶ 조합 재생</b>을 누르면 ① 서브 리시브 → ② 블로킹 순서로 이어서 보여 줘요. 자리를 바꾸려면 편집 단추(PC는 코트 오른쪽 옆, 휴대폰은 코트 아래 재생 카드)에서 <b>시작 위치</b>(리시브 자리)나 <b>도착 위치</b>(블로킹·수비 자리)를 고르고 우리 팀 점을 끌어요. 네트 앞 블로킹 칸에 놓은 선수가 블로커예요. 고친 자리는 그 대형의 기본값으로 남아요.</div>
         <div class="combo-step" data-step="0">
           <div class="combo-head"><span class="combo-k">1</span>리시브 대형<b class="combo-pick" id="comboRecPick"></b></div>
           <div class="field-note combo-note">상대가 서브할 때 서는 자리예요. 숫자는 <b>뒤(서브 받는 줄)부터 네트 쪽으로</b> 몇 명씩 서는지예요.</div>
@@ -3877,6 +3925,9 @@
               <option value="TIMEDIFF">시간차 공격 (페이크 포함)</option>
               <option value="BACKSLIDE">빽차 공격 (백슬라이드)</option>
               <option value="BACKA">빽A 공격 (빽토스)</option>
+              <option value="CQ">상대 C속공</option>
+              <option value="BQ">상대 B속공</option>
+              <option value="FRONT">상대 앞차 공격</option>
               <option value="SERVE">상대 서브 → 우리 리시브</option>
             </optgroup>
             <optgroup label="우리 팀 공격 → 리시브·토스 커버">
@@ -3932,7 +3983,7 @@
 
         <button class="btn" id="btnPresetInfoToggle" style="width:100%; margin-top:10px;">ℹ️ 참고사항 ▾</button>
         <div id="presetInfoPanel" class="note-box" style="display:none; margin-top:8px;">
-          <p style="margin:0 0 8px;"><b>공격 상황 바꾸기</b> — 코트 위 <b>제목</b>(▾)을 눌러 공격 상황(상대 공격·우리 공격 → 레프트·A 속공·라이트·시간차·빽차·빽A, 상대 공격 쪽에는 서브도 있어요)을 고르면 지금 고른 폴더의 그 상황 대형(없으면 "시나리오별 대형" 폴더의 저장본, 그것도 없으면 "기본 대형(3인블로킹 기준)" 폴더의 대형)이 자동으로 불러와져요.</p>
+          <p style="margin:0 0 8px;"><b>공격 상황 바꾸기</b> — 코트 위 <b>제목</b>(▾)을 눌러 공격 상황(상대 공격·우리 공격 → 레프트·C속공·B속공·앞차·A 속공·빽A·빽차·라이트·시간차, 상대 공격 쪽에는 서브도 있어요)을 고르면 지금 고른 폴더의 그 상황 대형(없으면 "시나리오별 대형" 폴더의 저장본, 그것도 없으면 "기본 대형(3인블로킹 기준)" 폴더의 대형)이 자동으로 불러와져요.</p>
           <p style="margin:0 0 8px;"><b>📂 대형 보관함</b> — 폴더 칸 하나가 불러올 목록이자 저장할 곳이에요. 대형 버튼을 누르면 바로 불러오고, 고친 뒤 이름을 그대로 두면 <b>💾 덮어쓰기</b>, 하나 더 남기려면 <b>➕ 새 이름으로</b>를 눌러요. 폴더째 이름 바꾸기·복사·삭제와 💡 Tip은 <b>⋯ 폴더</b>에 있어요. 이름은 Tip의 머리말로 정리하면 찾기 쉬워요.</p>
           <p style="margin:0 0 8px;"><b>전술별 대형</b> — 같은 공격 옵션이라도 이름을 달리해 저장하면 대형마다 도착 위치·공격 과정이 따로 저장돼요. 고친 뒤 저장하지 않고 다른 전술을 불러오면 저장할지 물어봐요.</p>
         </div>
@@ -4817,7 +4868,17 @@
         timing:{approach:0.36,peak:0.5,land:0.62,ballStart:0.5,ballEnd:0.7} },
     BACKA:{ label:'빽A 공격 (빽토스)', flavor:'템포는 A퀵과 똑같이 빠르지만, 세터가 몸이 향한 방향과 반대로 등 뒤로 짧게 띄우는 "빽토스"를 올려 그 뒤쪽에서 때리는 공격이에요. 세터의 등 뒤에서 공이 오기 때문에 블로커는 훨씬 더 빠르게 반응해야 해요.',
         x:170, pos:'QBACKA', attackerOpp:'a', approachFrom:[145,320], contact:[170,320], setterPos:'SETTER', setterOpp:'b', backToss:true, duration:1750,
-        timing:{approach:0.32,peak:0.44,land:0.56,ballStart:0.44,ballEnd:0.64} }
+        timing:{approach:0.32,peak:0.44,land:0.56,ballStart:0.44,ballEnd:0.64} },
+    // TJ 12-21: 상대 공격 옵션을 네트 왼쪽부터 레프트·C속공·B속공·앞차·A속공·빽A·빽차·라이트 순서로(코트 x는 화면 기준, 상대 왼쪽 = 화면 오른쪽)
+    CQ:{ label:'상대 C속공', flavor:'세터에게서 가장 멀리, 레프트 쪽으로 짧고 빠르게 붙여 올려 속공수가 때리는 속공이에요. A·B속공보다 바깥이라 블로커가 옆으로 더 많이 움직여야 해요.',
+        x:290, pos:'QA', attackerOpp:'e', approachFrom:[280,238], contact:[290,318], setterPos:'SETTER', setterOpp:'e', duration:2200,
+        timing:{approach:0.3,peak:0.44,land:0.56,ballStart:0.44,ballEnd:0.62} },
+    BQ:{ label:'상대 B속공', flavor:'세터에게서 한두 걸음 떨어진 곳(A속공보다 레프트 쪽)으로 짧고 빠르게 올려 속공수가 때리는 속공이에요.',
+        x:255, pos:'QA', attackerOpp:'e', approachFrom:[245,238], contact:[255,318], setterPos:'SETTER', setterOpp:'e', duration:2150,
+        timing:{approach:0.3,peak:0.44,land:0.56,ballStart:0.44,ballEnd:0.62} },
+    FRONT:{ label:'상대 앞차 공격', flavor:'앞차 공격수가 A속공 자리 바로 옆(레프트 쪽)으로 달려들어 낮고 빠른 토스를 때리는 공격이에요. 페이크 없이 바로 때려요(페이크가 있는 것은 시간차 공격).',
+        x:225, pos:'FRONTSLIDE', attackerOpp:'e', approachFrom:[205,240], contact:[225,318], setterPos:'SETTER', setterOpp:'e', duration:2300,
+        timing:{approach:0.32,peak:0.46,land:0.58,ballStart:0.46,ballEnd:0.64} }
   };
 
   // 상대 서브: 상대 서버가 끝선 뒤에서 서브하면 공이 우리 코트 착지 칸으로 가고, 우리 팀은 서브 리시브 대형에서
@@ -5440,7 +5501,7 @@
   });
 
   // 공격 상황 짧은 이름(저장 줄 '공격 옵션 목록'에서도 써요)
-  const ATTACK_OPT_LABEL = {L:'레프트', C:'A 속공', R:'라이트', TIMEDIFF:'시간차(앞차)', BACKSLIDE:'빽차', BACKA:'빽A', SERVE:'서브'};
+  const ATTACK_OPT_LABEL = {L:'레프트', CQ:'C 속공', BQ:'B 속공', FRONT:'앞차', C:'A 속공', R:'라이트', TIMEDIFF:'시간차(앞차)', BACKSLIDE:'빽차', BACKA:'빽A', SERVE:'서브'};
   function updateTexts(){
     document.getElementById('scenarioTitle').textContent = SCEN_LABEL[scenario];
     document.getElementById('scenarioTitlePick').value = scenario;
@@ -5993,7 +6054,7 @@
     if(p.tactic && p.tactic.scen===scenario){ try{ if(JSON.stringify(tacticSnap(scenario))!==JSON.stringify(p.tactic)) return true; }catch(err){} }
     return false;
   }
-  // 저장 이름은 공격 옵션 목록에서 골라요(13가지 공격 상황 + 직접 추가한 옵션). 고른 이름이 아래 칸에 채워지고, 칸에서 더 고칠 수도 있어요
+  // 저장 이름은 공격 옵션 목록에서 골라요(16가지 공격 상황 + 직접 추가한 옵션). 고른 이름이 아래 칸에 채워지고, 칸에서 더 고칠 수도 있어요
   let customAtkNames = [];
   try{ customAtkNames = JSON.parse(localStorage.getItem('vt:atk-names')||'[]').filter(x=>typeof x==='string' && x.trim()); }catch(err){}
   const saveAtkNames = () => { try{ localStorage.setItem('vt:atk-names', JSON.stringify(customAtkNames)); }catch(err){} };
@@ -6575,7 +6636,8 @@
     layer.innerHTML = '';
     if(activeAttackZoneX==null) return;
     const bandHalf = 25;
-    const y0 = isOur(scenario) ? 385 : 22, y1 = isOur(scenario) ? 738 : 375;
+    // 공격 위치 범위는 네트 ~ 어택라인(코트 점선 y=260·500) 사이만 보여요(TJ 12-21: 어택라인 뒤는 필요 없음)
+    const y0 = isOur(scenario) ? 385 : 260, y1 = isOur(scenario) ? 500 : 375;
     // The "공격 위치" buttons/preview dropdown speak in the attacking team's own left/right
     // (always from their own perspective facing the net), exactly like applyScenarioCustom()
     // does when it actually places the attack. For an opponent scenario that means mirroring
@@ -7431,7 +7493,7 @@
     '2-6-1':  {sub:'2명 리시브', pos:{LBACK:[125,640], RBACK:[275,640], LEFT:[38,482], QA:[98,472], FRONTSLIDE:[158,482], CBACK:[218,492], BACKSLIDE:[278,472], RIGHT:[358,482], SETTER:[300,410]}}
   };
   const COMBO_BLK = ['6-3','5-4','4-5','3-6','2-7','1-8'];
-  const COMBO_ATK = [['L','레프트'],['C','A 속공'],['R','라이트'],['TIMEDIFF','시간차'],['BACKSLIDE','빽차'],['BACKA','빽A']];
+  const COMBO_ATK = [['L','레프트'],['CQ','C속공'],['BQ','B속공'],['FRONT','앞차'],['C','A속공'],['BACKA','빽A속공'],['BACKSLIDE','빽차'],['R','라이트']]; // TJ 12-21: 네트 왼쪽부터 순서대로
   const COMBO_SEEN_KEY = 'vt:combo-seen';
   const COMBO_FOLDER = '대형 조합';
   const combo = {rec:'3-4-1-1', blk:'3-6', atk:'L', phase:0, chain:false};
@@ -7442,7 +7504,7 @@
     Object.keys(ed).forEach(id=>{ if(b[id]) b[id] = ed[id].slice(); });
     return b;
   };
-  const comboAtkLabel = k => (COMBO_ATK.find(a=>a[0]===k)||[k,k])[1];
+  const comboAtkLabel = k => (COMBO_ATK.find(a=>a[0]===k)||[k, (typeof ATTACK_OPT_LABEL!=='undefined' && ATTACK_OPT_LABEL[k]) || k])[1];
   function comboDefaultName(){ return `${combo.rec} 리시브 + ${combo.blk} 블로킹`; }
 
   function comboEnter(){
@@ -7510,8 +7572,8 @@
     if(seg){ seg.hidden = !comboLive; seg.querySelectorAll('button').forEach(b=>b.classList.toggle('active', Number(b.dataset.cphase)===combo.phase)); }
     const recs = Object.keys(COMBO_REC);
     document.getElementById('comboTable').innerHTML =
-      `<thead><tr><th scope="col">리시브＼블로킹</th>${COMBO_BLK.map(b=>`<th scope="col">${b}</th>`).join('')}</tr></thead><tbody>`
-      + recs.map(r=>`<tr><th scope="row">${r}</th>${COMBO_BLK.map(b=>{ const k=r+'|'+b, on=combo.rec===r&&combo.blk===b;
+      `<thead><tr><th scope="col">리시브＼블로킹</th>${COMBO_BLK.map(b=>`<th scope="col" class="${combo.blk===b?'on':''}">${b}<small>${b.split('-')[0]}명 블로킹${blkEd(b)?' · 고침':''}</small></th>`).join('')}</tr></thead><tbody>`
+      + recs.map(r=>`<tr><th scope="row" class="${combo.rec===r?'on':''}">${r}<small>${COMBO_REC[r].sub}${recEd(r)?' · 고침':''}</small></th>${COMBO_BLK.map(b=>{ const k=r+'|'+b, on=combo.rec===r&&combo.blk===b;
           return `<td><button type="button" data-cell="${k}" class="${on?'active':comboSeen.has(k)?'seen':''}" aria-label="${r} 리시브, ${b} 블로킹">${on?'지금':comboSeen.has(k)?'✓':'·'}</button></td>`; }).join('')}</tr>`).join('')
       + '</tbody>';
     renderComboFolders();
@@ -7595,7 +7657,7 @@
   // PC: 오른쪽 편집 칸은 탭으로 하나씩 보여요(휴대폰은 위에서 아래로 모두)
   // PC: 탭 안 내용을 작은 세부 탭으로 나눠 오른쪽 칸도 스크롤 없이 한 화면에 들어가요(휴대폰은 모두 위에서 아래로)
   const SIM_SUBS = {
-    combo: [['pick','대형 고르기'],['save','조합표·저장'],['aim','위치·템포'],['who','선수·페이크'],['land','공 착지'],['apply','적용']],
+    combo: [['pick','대형 고르기·저장'],['aim','위치·템포'],['who','선수·페이크'],['land','공 착지'],['apply','적용']],
     pos: [],
     vault: [['vault','불러오기'],['vsave','고쳐 저장'],['share','공유']]
   };
@@ -7603,7 +7665,7 @@
   (function markSubs(){
     const mark = (el, sub) => { if(el) el.dataset.sub = sub; };
     document.querySelectorAll('#cardCombo > .combo-step, #comboSum, #cardCombo > .combo-actions').forEach(el=>mark(el,'pick'));
-    mark(document.getElementById('comboTableWrap'),'save'); mark(document.getElementById('comboSaveBox'),'save');
+    mark(document.getElementById('comboTableWrap'),'pick'); mark(document.getElementById('comboSaveBox'),'pick'); // 대형 고르기와 조합표·저장은 한 화면(TJ 12-21)
     const groups = document.querySelectorAll('#customPanel > .fgroup');
     if(groups[0]) [...groups[0].children].forEach(el=>mark(el, el.id==='atkWhoBox' ? 'who' : 'aim'));
     [...groups].slice(1).forEach(el=>mark(el, el.classList.contains('fgroup-save') ? 'apply' : 'land'));
@@ -8294,7 +8356,7 @@
         script:[ {click:'.k-combo', then:(el,sc)=>{ sc.querySelector('.k-a1').classList.remove('on'); sc.querySelector('.k-a2').classList.add('on'); sc.querySelector('.k-f1').classList.add('on'); sc.querySelector('.k-f2').classList.add('on'); sc.querySelector('.k-toast').classList.add('show'); }},
                  {wait:1800} ] },
       { title:'폴더를 정해서 저장해요',
-        text:'공격 과정을 정하고 도트 위치를 고쳤으면 <b>📂 대형 보관함</b> 맨 아래 저장 줄에서 저장해요(편집 중이면 코트 아래 재생 카드의 💾 저장도 같아요). 새 폴더는 폴더 칸의 <b>+ 새 폴더 만들기</b>를 고르고, <b>⋯ 폴더 → 💡 폴더 이름 정하는 Tip</b>의 머리말(우리팀·상대팀·의견·디테일)을 누르면 이름이 바로 채워져요. 저장 줄 위 목록에서 <b>공격 옵션</b>(레프트·A 속공·시간차(앞차)·빽A 등과 공격 상황 이름)을 고르면 대형 이름이 채워지고(필요하면 아래 칸에서 더 고쳐요, 목록에 없으면 <b>+ 새 공격 옵션 추가</b>로 넣어 두면 다음에도 고를 수 있어요) <b>💾 새로 저장</b>을 누르면 그 폴더 목록에 버튼으로 생겨요. 처음에는 기본 대형(3인블로킹 기준) 폴더가 들어 있어요.',
+        text:'공격 과정을 정하고 도트 위치를 고쳤으면 <b>📂 대형 보관함</b> 맨 아래 저장 줄에서 저장해요(편집 중이면 편집 단추 아래(PC는 코트 오른쪽 옆, 휴대폰은 코트 아래 재생 카드)의 💾 저장도 같아요). 새 폴더는 폴더 칸의 <b>+ 새 폴더 만들기</b>를 고르고, <b>⋯ 폴더 → 💡 폴더 이름 정하는 Tip</b>의 머리말(우리팀·상대팀·의견·디테일)을 누르면 이름이 바로 채워져요. 저장 줄 위 목록에서 <b>공격 옵션</b>(레프트·A 속공·시간차(앞차)·빽A 등과 공격 상황 이름)을 고르면 대형 이름이 채워지고(필요하면 아래 칸에서 더 고쳐요, 목록에 없으면 <b>+ 새 공격 옵션 추가</b>로 넣어 두면 다음에도 고를 수 있어요) <b>💾 새로 저장</b>을 누르면 그 폴더 목록에 버튼으로 생겨요. 처음에는 기본 대형(3인블로킹 기준) 폴더가 들어 있어요.',
         scene:`<div class="mk-card"><div class="mk-lbl">💡 폴더 이름 정하는 Tip</div>
           <div class="mk-row"><span class="mk-btn">우리팀 · </span><span class="mk-btn">상대팀 · </span><span class="mk-btn k-op">의견 · 민수</span><span class="mk-btn">디테일 · </span></div>
           <div class="mk-row"><span class="mk-lbl" style="width:40px;">폴더</span><div class="mk-input k-folder" data-ph="새 폴더 이름"></div></div>
