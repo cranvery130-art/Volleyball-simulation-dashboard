@@ -1421,6 +1421,15 @@
   .chip-btn:disabled{ opacity:.55; cursor:default; }
   /* 공격 동작: 공격하는 선수·페이크 선수 칩, 페이크 자리 고르기 */
   #atkWhoChips .chip-btn, #fakeWhoChips .chip-btn{ min-height:34px; padding:5px 9px; font-size:12px; }
+  /* TJ 12-21: 공격하는 선수와 페이크 선수 칸을 반씩 나란히 */
+  .who-split{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 10px; align-items:start; }
+  .who-split .chip-pick{ gap:4px; }
+  .who-split .chip-btn{ flex:1 1 100%; justify-content:flex-start; text-align:left; }
+  @media (min-width:900px){ #atkWhoBox .who-split .chip-btn{ flex:1 1 calc(50% - 4px); flex-direction:row; align-items:baseline; justify-content:space-between; gap:4px; min-height:30px; padding:4px 8px; } } /* PC: 칸마다 두 줄씩이라 스크롤 없이 한 화면 */
+  .who-split #btnViaToggle{ width:100%; font-size:12px; padding:6px 8px; }
+  .who-split #viaNote{ font-size:11.5px; }
+  .who-split #btnAtkClearFakes{ width:100%; font-size:12px; padding:6px 8px; }
+  .who-split .fake-spot-row{ flex-wrap:wrap; }
   #fakeWhoChips .chip-btn.on{ border-color:#C7A23A; background:color-mix(in srgb, #F3DFA2 30%, var(--panel)); }
   .fake-spot-row{ display:flex; align-items:center; gap:6px; margin-top:6px; font-size:12px; }
   .fake-spot-row b{ min-width:64px; }
@@ -3587,8 +3596,8 @@
         <button class="btn gd-more-btn" type="button">⚠️ 참고사항 더 보기 ▾</button>
         <div class="gd-more" style="display:none;">
         <div class="guide-note-box">⚠️ <b>참고</b><ul>
-          <li>화면 배치: 코트를 <b>세로로 세워</b> 한쪽에 두고 다른 쪽에서 편집해요. <b>PC</b>는 화면 왼쪽 절반을 코트가 채우고, 코트 <b>오른쪽 옆</b>에 위에서부터 ▶ 재생·⟲ 다시보기, 편집(끔·시작 위치·도착 위치) 단추가 있고, <b>공격 과정</b> 탭에서는 그 아래 <b>공 착지·적용</b> 단추가 더 보여요(누르면 공 떨어지는 칸과 적용이 나오고, 다시 누르면 공격 과정으로 돌아가요). 휴대폰은 코트 아래 재생 카드예요. 코트와 오른쪽 편집 칸이 <b>스크롤 없이 한 화면</b>에 들어가요. 오른쪽 탭에서 <b>상황별 대형</b>(대형 고르기·저장 · 공격 과정(상대 공격·위치·템포·공격 선수·페이크, 공 착지·적용은 코트 옆 단추)) · <b>포지션</b> · <b>보관함·공유</b>(불러오기 · 고쳐 저장 · 공유)를 고르고, 그 아래 작은 단추로 한 묶음씩 보여 줘요. <b>휴대폰</b>은 위쪽 왼편에 코트, 오른편에 대형 조합 1·2·3 단계가 있고, 그 아래로 공격 상황 편집·포지션 배정·📂 대형 보관함(불러오기·저장) → 공유가 이어져요.</li>
-          <li><b>대형 조합</b>: ① <b>리시브 대형</b>(상대 서브 때 서는 자리: 3-4-1-1 기본형·3-2-3-1 수비형·3-5-1 3명 리시브·2-6-1 2명 리시브, 숫자는 뒤(서브 받는 줄)부터 네트 쪽으로 몇 명씩), ② <b>블로킹 대형</b>(상대 공격 때 '네트 앞에서 막는 사람 수 – 뒤에서 받는 사람 수': 6-3부터 1-8까지, 레백·센백·라백은 블로킹하지 않아요), ③ <b>상대 공격</b>(네트 왼쪽부터 레프트·B속공·앞차·시간차·A속공·백A속공·백차·라이트)을 고르고 <b>▶ 조합 재생</b>을 누르면 서브 리시브 → 블로킹을 이어서 보여 줘요. ③ 상대 공격은 <b>공격 과정</b> 탭(휴대폰은 공격 상황 편집 카드) 맨 위 띠에 있고, 누르면 고른 리시브·블로킹 대형으로 그 공격이 바로 재생돼요. 그 아래에서 공격 위치·템포·페이크를 고쳐 보면 돼요. 시작 위치를 고르면 ① 서브 리시브 장면, 도착 위치를 고르면 ② 블로킹 장면이 나오고, <b>조합 끄기</b>를 누르면 원래 대형으로 돌아가요. 자리를 바꾸려면 편집 단추(PC는 코트 오른쪽 옆, 휴대폰은 코트 아래 재생 카드)에서 <b>시작 위치</b>(① 리시브 자리)나 <b>도착 위치</b>(② 블로킹·수비 자리)를 고르고 우리 팀·상대 팀 점을 끌어요(상대 공격수·페이크 공격수의 도착은 공격 과정이 정해요). 네트 앞 블로킹 칸에 놓은 선수가 블로커가 되고, 뒤에서 받는 선수도 원하는 자리로 옮겨요. <b>고친 자리는 그 대형의 기본값</b>으로 남아(칩에 '고침' 표시) 다음에 골라도 그대로예요. 블로킹 자리는 블로킹 대형과 상대 공격마다 따로 남고, <b>현재 모드 초기화</b>를 누르면 처음 자리로 돌아가요. 보관함 대형은 저장할 때만 바뀌고, 보관함에서 대형을 불러오거나 코트 위 제목에서 상황을 바꾸면 조합이 꺼져요. PC의 <b>조합표</b>는 리시브 × 블로킹 칸을 눌러 바로 재생하고, 이 기기에서 한 번 재생해 본 조합에 ✓를 달아요. <b>조합 저장</b>에서 📂 대형 보관함 폴더를 고르고(<b>+ 새 폴더 만들기</b>도 돼요) 저장하면 '이름 · ① 서브 리시브'와 '이름 · ② (공격) 블로킹' 대형 2개로 저장돼요(블로킹 대형은 도착 위치까지). 그 폴더에 같은 이름이 있으면 <b>💾 덮어쓰기</b>, 없으면 <b>💾 새로 저장</b>이에요. 공격 위치·템포·공격 선수·페이크는 같은 <b>상황별 대형</b> 탭 아래 <b>공격 상황 편집</b>에서 고쳐요. 대형 자리는 9인제에서 널리 쓰는 모양을 바탕으로 한 출발점이니, 불러와서 팀에 맞게 고쳐 써요.</li>
+          <li>화면 배치: 코트를 <b>세로로 세워</b> 한쪽에 두고 다른 쪽에서 편집해요. <b>PC</b>는 화면 왼쪽 절반을 코트가 채우고, 코트 <b>오른쪽 옆</b>에 위에서부터 ▶ 재생·⟲ 다시보기, 편집(끔·시작 위치·도착 위치) 단추가 있고, <b>공격 과정</b> 탭에서는 그 아래 <b>공 착지·적용</b> 단추가 더 보여요(누르면 공 떨어지는 칸과 적용이 나오고, 다시 누르면 공격 과정으로 돌아가요). 휴대폰은 코트 아래 재생 카드예요. 코트와 오른쪽 편집 칸이 <b>스크롤 없이 한 화면</b>에 들어가요. 오른쪽 탭에서 <b>상황별 대형</b>(공격 과정(상대 공격·위치·템포·공격 선수·페이크, 공 착지·적용은 코트 옆 단추) · 대형 고르기·저장. 공격 과정을 먼저 정하고 대형을 바꿔 가며 그 공격을 돌려 보면 좋아요) · <b>포지션</b> · <b>보관함·공유</b>(불러오기 · 고쳐 저장 · 공유)를 고르고, 그 아래 작은 단추로 한 묶음씩 보여 줘요. <b>휴대폰</b>은 위쪽 왼편에 코트, 오른편에 대형 조합 1·2·3 단계가 있고, 그 아래로 공격 상황 편집·포지션 배정·📂 대형 보관함(불러오기·저장) → 공유가 이어져요.</li>
+          <li><b>대형 조합</b>: ① <b>리시브 대형</b>(상대 서브 때 서는 자리: 3-4-1-1 기본형·3-2-3-1 수비형·3-5-1 3명 리시브·2-6-1 2명 리시브, 숫자는 뒤(서브 받는 줄)부터 네트 쪽으로 몇 명씩), ② <b>블로킹 대형</b>(상대 공격 때 '네트 앞에서 막는 사람 수 – 뒤에서 받는 사람 수': 6-3부터 1-8까지, 레백·센백·라백은 블로킹하지 않아요), ③ <b>상대 공격</b>(네트 왼쪽부터 레프트·B속공·앞차·시간차·A속공·백A속공·백차·라이트)을 고르고 <b>▶ 조합 재생</b>을 누르면 서브 리시브 → 블로킹을 이어서 보여 줘요. ③ 상대 공격은 <b>공격 과정</b> 탭(휴대폰은 공격 상황 편집 카드) 맨 위 띠에 있고, 누르면 고른 리시브·블로킹 대형으로 그 공격이 바로 재생돼요. 그 아래 <b>공격 동작</b>에서 공격 위치·템포와 <b>공격하는 선수</b>(왼쪽)·<b>페이크 선수</b>(오른쪽)를 고쳐 보면 돼요. 상대 공격도 누가 때릴지 바꿀 수 있어요. 시작 위치를 고르면 ① 서브 리시브 장면, 도착 위치를 고르면 ② 블로킹 장면이 나오고, <b>조합 끄기</b>를 누르면 원래 대형으로 돌아가요. 자리를 바꾸려면 편집 단추(PC는 코트 오른쪽 옆, 휴대폰은 코트 아래 재생 카드)에서 <b>시작 위치</b>(① 리시브 자리)나 <b>도착 위치</b>(② 블로킹·수비 자리)를 고르고 우리 팀·상대 팀 점을 끌어요(상대 공격수·페이크 공격수의 도착은 공격 과정이 정해요). 네트 앞 블로킹 칸에 놓은 선수가 블로커가 되고, 뒤에서 받는 선수도 원하는 자리로 옮겨요. <b>고친 자리는 그 대형의 기본값</b>으로 남아(칩에 '고침' 표시) 다음에 골라도 그대로예요. 블로킹 자리는 블로킹 대형과 상대 공격마다 따로 남고, <b>현재 모드 초기화</b>를 누르면 처음 자리로 돌아가요. 보관함 대형은 저장할 때만 바뀌고, 보관함에서 대형을 불러오거나 코트 위 제목에서 상황을 바꾸면 조합이 꺼져요. PC의 <b>조합표</b>는 리시브 × 블로킹 칸을 눌러 바로 재생하고, 이 기기에서 한 번 재생해 본 조합에 ✓를 달아요. <b>조합 저장</b>에서 📂 대형 보관함 폴더를 고르고(<b>+ 새 폴더 만들기</b>도 돼요) 저장하면 '이름 · ① 서브 리시브'와 '이름 · ② (공격) 블로킹' 대형 2개로 저장돼요(블로킹 대형은 도착 위치까지). 그 폴더에 같은 이름이 있으면 <b>💾 덮어쓰기</b>, 없으면 <b>💾 새로 저장</b>이에요. 공격 위치·템포·공격 선수·페이크는 같은 <b>상황별 대형</b> 탭 아래 <b>공격 상황 편집</b>에서 고쳐요. 대형 자리는 9인제에서 널리 쓰는 모양을 바탕으로 한 출발점이니, 불러와서 팀에 맞게 고쳐 써요.</li>
           <li><b>📂 대형 보관함</b>: 맨 위 폴더 칸 하나가 <b>불러올 목록이자 저장할 곳</b>이에요. 폴더를 고르면 그 폴더의 대형이 버튼으로 나오고, 누르면 바로 코트에 불러와요(지금 코트의 대형은 테두리로 표시돼요). 🔍 찾기 칸에 적으면 모든 폴더에서 대형·폴더 이름으로 찾아요. 폴더 이름 바꾸기·복사·삭제와 💡 폴더 이름 Tip은 폴더 칸 옆 <b>⋯ 폴더</b>에 있고, 새 폴더는 폴더 칸 맨 아래 <b>+ 새 폴더 만들기</b>로 만들어요. 불러온 대형은 목록 아래에서 <b>✏️ 이름</b>을 바꾸거나 <b>🗑️ 삭제</b>해요. 공격 옵션(레프트·A 속공 등)이나 공격 상황을 바꿔도 지금 고른 폴더를 그대로 지켜요: 그 폴더에 그 상황 대형이 있으면 그것을 불러오고, 없으면 지금 대형을 그대로 둬요(기본 대형 폴더일 때만 기본 대형으로 바뀌어요). 맨 아래 저장 줄은 위 <b>공격 옵션 목록</b>에서 이름을 고르거나(+ 새 공격 옵션 추가로 목록에 넣을 수 있어요) 칸에 적어요. 이름이 불러온 대형과 같으면 <b>💾 덮어쓰기</b>, 다르면 <b>💾 새로 저장</b>이 되고, <b>➕ 새 이름으로</b>는 불러온 대형은 그대로 두고 하나 더 저장해요. 도트를 고치면 '● 고쳤어요'가 뜨고, 저장하지 않고 다른 대형을 누르면 한 번 물어봐요. 편집 모드를 켜면 코트 아래 코트 옆 편집 단추 아래(휴대폰은 재생 카드)에도 같은 💾 저장 버튼이 나와서 위로 올라가지 않아도 돼요.</li>
           <li>처음 쓰는 사람(코드 없이 계속하기·새 코드 만들기)은 <b>기본 대형(3인블로킹 기준)</b> 폴더의 대형 12가지로 시작해요. 고쳐서 저장하면 그 방에서는 내 대형이 기준이 되고, 이미 대형을 저장해 둔 방은 그대로예요.</li>
           <li><b>기본 시작 대형</b>: 기본 대형 폴더의 12가지 상황은 모두 같은 자리에서 출발해요. 실제 경기에서 서브가 들어가고 공이 세터에게 가기 전 양 팀이 서 있는 자리예요(서브 상황은 서버만 끝선에서 시작해요). 공격 옵션을 고르면 이 자리에서 공격이 펼쳐지니, 도착 위치만 조금씩 고치면 돼요. 내가 따로 저장한 폴더의 대형은 바뀌지 않아요. 시작 위치 편집의 <b>현재 모드 초기화</b>를 누르면 이 자리로 돌아와요.</li>
@@ -3884,19 +3893,23 @@
           </div>
           <div id="atkWhoBox">
           <div class="field-note" style="margin-top:4px; margin-bottom:0;">⚡ 빠른 조합(A·백A 페이크 → 앞차 시간차 등)은 <b>📂 대형 보관함</b>의 <b>공격 옵션 목록</b>에서 골라요. 고른 뒤 아래에서 공격하는 선수·페이크를 고쳐요.</div>
+          <div class="who-split">
           <div id="atkWhoPick">
           <label class="field-label" style="margin-top:10px;">공격하는 선수</label>
-          <div class="field-note" style="margin-top:0; margin-bottom:6px;">우리 공격일 때 누가 때릴지 골라요(뒤쪽 수비수는 공격 목록에 없어요). 상대 공격은 맨 위 <b>상대 공격</b> 띠에서 골라요. 페이크 선수는 공격수만 빼고 모든 포지션에서 고를 수 있어요.</div>
+          <div class="field-note" style="margin-top:0; margin-bottom:6px;">누가 때릴지 골라요. 우리 공격·상대 공격 모두 바꿀 수 있어요(뒤쪽 수비수는 공격 목록에 없어요). 상대 공격 종류는 맨 위 <b>상대 공격</b> 띠에서 골라요.</div>
           <div class="chip-pick" id="atkWhoChips"></div>
+          <label class="field-label" style="margin-top:10px;">돌아 들어가는 길(경유점)</label>
+          <div class="btn-row" style="margin:0;"><button class="btn" id="btnViaToggle" type="button">↪️ 경유점 넣기</button></div>
+          <div class="field-note" id="viaNote" style="margin-top:4px;">경유점을 넣으면 코트에 노란 ◆가 생겨요. ◆를 끌어 옮기면 공격수가 그 자리를 거쳐 공격 위치로 들어가요(예: 앞차가 백A 뒤로 돌아 들어가기).</div>
           </div>
-          <label class="field-label" style="margin-top:10px;">페이크(속이는 동작) 선수 <span class="fg-sub">여러 명 고를 수 있어요</span></label>
+          <div id="fakeWhoPick">
+          <label class="field-label" style="margin-top:10px;">페이크 선수 <span class="fg-sub">여러 명</span></label>
           <div class="field-note" style="margin-top:0; margin-bottom:6px;">고른 선수는 먼저 네트 앞 자리로 뛰어 들어가 공격하는 척 점프해요. 블로커는 가까운 페이크에 먼저 반응했다가 진짜 공격수 쪽으로 다시 따라가요. 페이크가 있으면 세터 토스가 한 박자 늦게 나가요.</div>
           <div class="chip-pick" id="fakeWhoChips"></div>
           <button class="btn" id="btnAtkClearFakes" type="button" style="margin-top:6px;">페이크·경유점 모두 끄기</button>
           <div id="fakeSpotList"></div>
-          <label class="field-label" style="margin-top:10px;">돌아 들어가는 길(경유점)</label>
-          <div class="btn-row"><button class="btn" id="btnViaToggle" type="button">↪️ 경유점 넣기</button></div>
-          <div class="field-note" id="viaNote" style="margin-top:4px;">경유점을 넣으면 코트에 노란 ◆가 생겨요. ◆를 끌어 옮기면 공격수가 그 자리를 거쳐 공격 위치로 들어가요(예: 앞차가 백A 뒤로 돌아 들어가기).</div>
+          </div>
+          </div>
           </div>
 
           </div>
@@ -7300,15 +7313,8 @@
     const chip = (pl, on, kind) => `<button type="button" class="chip-btn${on?' on':''}" data-kind="${kind}" data-id="${pl.id}">${pl.label}<small>${our?'':'상대 '}${pl.num}번</small></button>`;
     // TJ 12-21: 상대 공격일 때 '공격하는 선수'는 상황별 대형의 상대 공격 옵션과 같은 목록·순서(레프트·B속공·앞차·시간차·A속공·백A속공·백차·라이트). 누르면 그 공격으로 바뀌어요
     // TJ 12-21: 상대 공격 옵션은 공격 과정 탭 맨 위 '상대 공격' 띠에서 골라요. 여기 목록은 우리 공격일 때만 보여요
-    document.getElementById('atkWhoPick').hidden = !our && OPP_ATK_OPTIONS.some(([k])=>k===scenario);
-    if(!our){
-      const optPl = k => { const a = ATTACKS[k]; const id = a ? oppAttackerId(a) : null; return id ? attackTeamPlayers(false, true).find(q=>q.id===id) : null; };
-      document.getElementById('atkWhoChips').innerHTML = OPP_ATK_OPTIONS.map(([k,l])=>{ const pl = optPl(k);
-        return `<button type="button" class="chip-btn${scenario===k?' on':''}" data-kind="opt" data-opt="${k}">${l}<small>${pl?`상대 ${pl.num}번`:''}</small></button>`; }).join('')
-        + (OPP_ATK_OPTIONS.some(([k])=>k===scenario) ? '' : players.filter(pl=>pl.id===atkId).map(pl=>chip(pl, true, 'atk')).join(''));
-    } else {
-      document.getElementById('atkWhoChips').innerHTML = players.map(pl=>chip(pl, pl.id===atkId, 'atk')).join('');
-    }
+    // TJ 12-21(2차): 상대 공격일 때도 공격 동작에서 공격하는 선수를 골라요(공격 종류는 맨 위 띠, 누가 때릴지는 여기)
+    document.getElementById('atkWhoChips').innerHTML = players.map(pl=>chip(pl, pl.id===atkId, 'atk')).join('');
     // 페이크 선수: 공격수만 빼고 모든 포지션(뒤쪽 수비수·세터 포함)
     const allPl = (our ? IDS.map(String) : Object.keys(ORIGINAL_OPP_BASE)).map(id=>{
       const pos = our ? POSITIONS[id] : OPP_POSITIONS[id], name = our ? PLAYER_NAMES[id] : OPP_PLAYER_NAMES[id], num = our ? id : OPP_NUM[id];
@@ -7721,11 +7727,11 @@
   // PC: 오른쪽 편집 칸은 탭으로 하나씩 보여요(휴대폰은 위에서 아래로 모두)
   // PC: 탭 안 내용을 작은 세부 탭으로 나눠 오른쪽 칸도 스크롤 없이 한 화면에 들어가요(휴대폰은 모두 위에서 아래로)
   const SIM_SUBS = {
-    combo: [['pick','대형 고르기·저장'],['proc','공격 과정']], // TJ 12-21: 공 착지·적용은 탭 대신 코트 옆 '도착 위치' 아래 단추(공격 과정에서만 보여요)
+    combo: [['proc','공격 과정'],['pick','대형 고르기·저장']], // TJ 12-21(2차): 공격 과정을 먼저 정하고 대형을 바꿔 가며 돌려 봐요 // TJ 12-21: 공 착지·적용은 탭 대신 코트 옆 '도착 위치' 아래 단추(공격 과정에서만 보여요)
     pos: [],
     vault: [['vault','불러오기'],['vsave','고쳐 저장'],['share','공유']]
   };
-  const simSubPick = {combo:'pick', pos:'', vault:'vault'};
+  const simSubPick = {combo:'proc', pos:'', vault:'vault'};
   let simBallOpen = false; // 공격 과정 안에서 '공 착지·적용' 단추로 여는 칸
   (function markSubs(){
     const mark = (el, sub) => { if(el) el.dataset.sub = sub; };
