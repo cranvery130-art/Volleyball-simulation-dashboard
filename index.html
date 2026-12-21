@@ -35,6 +35,12 @@
   .combo-chip small{ display:block; font-size:11.5px; color:var(--text-dim); }
   .combo-chip.active{ background:var(--navy, var(--accent-2)); border-color:var(--navy, var(--accent-2)); color:#fff; }
   .combo-chip.active small{ color:rgba(255,255,255,.8); }
+  /* 상대 공격 띠(공격 과정 탭 맨 위, TJ 12-21) */
+  .atk-banner{ margin:0 0 10px; border-color:var(--accent); }
+  .atk-banner .atk-banner-note{ margin:0 0 6px; }
+  .atk-banner .combo-chips{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; }
+  .atk-banner .combo-chip{ padding:4px 6px; text-align:center; }
+  .atk-banner .combo-chip b{ font-size:14px; white-space:nowrap; }
   .combo-sum{ margin-top:12px; padding:10px 12px; border-left:3px solid var(--navy, var(--accent-2)); background:var(--panel-2); font-size:14px; line-height:1.55; }
   .combo-actions{ display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
   .combo-actions .btn{ min-height:44px; }
@@ -170,6 +176,8 @@
     #simStage{ grid-column:1; grid-row:1; position:sticky; top:6px; z-index:3; }
     #simSide{ grid-column:2; grid-row:1; min-width:0; }
     #simPanel > #sideLeft, #simPanel > #cardPositions, #simPanel > #cardPresets{ grid-column:1 / -1; min-width:0; }
+    /* 아래쪽 넓은 카드는 코트 위로 올라오며 덮어요(전에는 붙어 있는 코트가 카드 왼쪽 절반을 가렸어요) */
+    #simPanel > #sideLeft, #simPanel > #cardPositions, #simPanel > #cardPresets{ position:relative; z-index:4; background:var(--bg); }
     #simStage .stage-top{ margin-bottom:6px; }
     #simStage .stage-top .scenario-title{ font-size:14px; }
     #simStage .court-wrap{ padding:6px; border-radius:12px; }
@@ -3575,7 +3583,7 @@
         <div class="gd-more" style="display:none;">
         <div class="guide-note-box">⚠️ <b>참고</b><ul>
           <li>화면 배치: 코트를 <b>세로로 세워</b> 한쪽에 두고 다른 쪽에서 편집해요. <b>PC</b>는 화면 왼쪽 절반을 코트가 채우고, 코트 <b>왼쪽 옆</b>에 ▶ 재생·⟲ 다시보기, <b>오른쪽 옆</b>에 편집(끔·시작 위치·도착 위치) 단추가 있어요(휴대폰은 코트 아래 재생 카드). 코트와 오른쪽 편집 칸이 <b>스크롤 없이 한 화면</b>에 들어가요. 오른쪽 탭에서 <b>상황별 대형</b>(대형 고르기·저장 · 공격 과정(위치·템포·공격 선수·페이크) · 공 착지·적용) · <b>포지션</b> · <b>보관함·공유</b>(불러오기 · 고쳐 저장 · 공유)를 고르고, 그 아래 작은 단추로 한 묶음씩 보여 줘요. <b>휴대폰</b>은 위쪽 왼편에 코트, 오른편에 대형 조합 1·2·3 단계가 있고, 그 아래로 공격 상황 편집·포지션 배정·📂 대형 보관함(불러오기·저장) → 공유가 이어져요.</li>
-          <li><b>대형 조합</b>: ① <b>리시브 대형</b>(상대 서브 때 서는 자리: 3-4-1-1 기본형·3-2-3-1 수비형·3-5-1 3명 리시브·2-6-1 2명 리시브, 숫자는 뒤(서브 받는 줄)부터 네트 쪽으로 몇 명씩), ② <b>블로킹 대형</b>(상대 공격 때 '네트 앞에서 막는 사람 수 – 뒤에서 받는 사람 수': 6-3부터 1-8까지, 레백·센백·라백은 블로킹하지 않아요), ③ <b>상대 공격</b>(네트 왼쪽부터 레프트·B속공·앞차·시간차·A속공·빽A속공·빽차·라이트)을 고르고 <b>▶ 조합 재생</b>을 누르면 서브 리시브 → 블로킹을 이어서 보여 줘요. 시작 위치를 고르면 ① 서브 리시브 장면, 도착 위치를 고르면 ② 블로킹 장면이 나오고, <b>조합 끄기</b>를 누르면 원래 대형으로 돌아가요. 자리를 바꾸려면 편집 단추(PC는 코트 오른쪽 옆, 휴대폰은 코트 아래 재생 카드)에서 <b>시작 위치</b>(① 리시브 자리)나 <b>도착 위치</b>(② 블로킹·수비 자리)를 고르고 우리 팀·상대 팀 점을 끌어요(상대 공격수·페이크 공격수의 도착은 공격 과정이 정해요). 네트 앞 블로킹 칸에 놓은 선수가 블로커가 되고, 뒤에서 받는 선수도 원하는 자리로 옮겨요. <b>고친 자리는 그 대형의 기본값</b>으로 남아(칩에 '고침' 표시) 다음에 골라도 그대로예요. 블로킹 자리는 블로킹 대형과 상대 공격마다 따로 남고, <b>현재 모드 초기화</b>를 누르면 처음 자리로 돌아가요. 보관함 대형은 저장할 때만 바뀌고, 보관함에서 대형을 불러오거나 코트 위 제목에서 상황을 바꾸면 조합이 꺼져요. PC의 <b>조합표</b>는 리시브 × 블로킹 칸을 눌러 바로 재생하고, 이 기기에서 한 번 재생해 본 조합에 ✓를 달아요. <b>조합 저장</b>에서 📂 대형 보관함 폴더를 고르고(<b>+ 새 폴더 만들기</b>도 돼요) 저장하면 '이름 · ① 서브 리시브'와 '이름 · ② (공격) 블로킹' 대형 2개로 저장돼요(블로킹 대형은 도착 위치까지). 그 폴더에 같은 이름이 있으면 <b>💾 덮어쓰기</b>, 없으면 <b>💾 새로 저장</b>이에요. 공격 위치·템포·공격 선수·페이크는 같은 <b>상황별 대형</b> 탭 아래 <b>공격 상황 편집</b>에서 고쳐요. 대형 자리는 9인제에서 널리 쓰는 모양을 바탕으로 한 출발점이니, 불러와서 팀에 맞게 고쳐 써요.</li>
+          <li><b>대형 조합</b>: ① <b>리시브 대형</b>(상대 서브 때 서는 자리: 3-4-1-1 기본형·3-2-3-1 수비형·3-5-1 3명 리시브·2-6-1 2명 리시브, 숫자는 뒤(서브 받는 줄)부터 네트 쪽으로 몇 명씩), ② <b>블로킹 대형</b>(상대 공격 때 '네트 앞에서 막는 사람 수 – 뒤에서 받는 사람 수': 6-3부터 1-8까지, 레백·센백·라백은 블로킹하지 않아요), ③ <b>상대 공격</b>(네트 왼쪽부터 레프트·B속공·앞차·시간차·A속공·빽A속공·빽차·라이트)을 고르고 <b>▶ 조합 재생</b>을 누르면 서브 리시브 → 블로킹을 이어서 보여 줘요. ③ 상대 공격은 <b>공격 과정</b> 탭(휴대폰은 공격 상황 편집 카드) 맨 위 띠에 있고, 누르면 고른 리시브·블로킹 대형으로 그 공격이 바로 재생돼요. 그 아래에서 공격 위치·템포·페이크를 고쳐 보면 돼요. 시작 위치를 고르면 ① 서브 리시브 장면, 도착 위치를 고르면 ② 블로킹 장면이 나오고, <b>조합 끄기</b>를 누르면 원래 대형으로 돌아가요. 자리를 바꾸려면 편집 단추(PC는 코트 오른쪽 옆, 휴대폰은 코트 아래 재생 카드)에서 <b>시작 위치</b>(① 리시브 자리)나 <b>도착 위치</b>(② 블로킹·수비 자리)를 고르고 우리 팀·상대 팀 점을 끌어요(상대 공격수·페이크 공격수의 도착은 공격 과정이 정해요). 네트 앞 블로킹 칸에 놓은 선수가 블로커가 되고, 뒤에서 받는 선수도 원하는 자리로 옮겨요. <b>고친 자리는 그 대형의 기본값</b>으로 남아(칩에 '고침' 표시) 다음에 골라도 그대로예요. 블로킹 자리는 블로킹 대형과 상대 공격마다 따로 남고, <b>현재 모드 초기화</b>를 누르면 처음 자리로 돌아가요. 보관함 대형은 저장할 때만 바뀌고, 보관함에서 대형을 불러오거나 코트 위 제목에서 상황을 바꾸면 조합이 꺼져요. PC의 <b>조합표</b>는 리시브 × 블로킹 칸을 눌러 바로 재생하고, 이 기기에서 한 번 재생해 본 조합에 ✓를 달아요. <b>조합 저장</b>에서 📂 대형 보관함 폴더를 고르고(<b>+ 새 폴더 만들기</b>도 돼요) 저장하면 '이름 · ① 서브 리시브'와 '이름 · ② (공격) 블로킹' 대형 2개로 저장돼요(블로킹 대형은 도착 위치까지). 그 폴더에 같은 이름이 있으면 <b>💾 덮어쓰기</b>, 없으면 <b>💾 새로 저장</b>이에요. 공격 위치·템포·공격 선수·페이크는 같은 <b>상황별 대형</b> 탭 아래 <b>공격 상황 편집</b>에서 고쳐요. 대형 자리는 9인제에서 널리 쓰는 모양을 바탕으로 한 출발점이니, 불러와서 팀에 맞게 고쳐 써요.</li>
           <li><b>📂 대형 보관함</b>: 맨 위 폴더 칸 하나가 <b>불러올 목록이자 저장할 곳</b>이에요. 폴더를 고르면 그 폴더의 대형이 버튼으로 나오고, 누르면 바로 코트에 불러와요(지금 코트의 대형은 테두리로 표시돼요). 🔍 찾기 칸에 적으면 모든 폴더에서 대형·폴더 이름으로 찾아요. 폴더 이름 바꾸기·복사·삭제와 💡 폴더 이름 Tip은 폴더 칸 옆 <b>⋯ 폴더</b>에 있고, 새 폴더는 폴더 칸 맨 아래 <b>+ 새 폴더 만들기</b>로 만들어요. 불러온 대형은 목록 아래에서 <b>✏️ 이름</b>을 바꾸거나 <b>🗑️ 삭제</b>해요. 공격 옵션(레프트·A 속공 등)이나 공격 상황을 바꿔도 지금 고른 폴더를 그대로 지켜요: 그 폴더에 그 상황 대형이 있으면 그것을 불러오고, 없으면 지금 대형을 그대로 둬요(기본 대형 폴더일 때만 기본 대형으로 바뀌어요). 맨 아래 저장 줄은 위 <b>공격 옵션 목록</b>에서 이름을 고르거나(+ 새 공격 옵션 추가로 목록에 넣을 수 있어요) 칸에 적어요. 이름이 불러온 대형과 같으면 <b>💾 덮어쓰기</b>, 다르면 <b>💾 새로 저장</b>이 되고, <b>➕ 새 이름으로</b>는 불러온 대형은 그대로 두고 하나 더 저장해요. 도트를 고치면 '● 고쳤어요'가 뜨고, 저장하지 않고 다른 대형을 누르면 한 번 물어봐요. 편집 모드를 켜면 코트 아래 코트 옆 편집 단추 아래(휴대폰은 재생 카드)에도 같은 💾 저장 버튼이 나와서 위로 올라가지 않아도 돼요.</li>
           <li>처음 쓰는 사람(코드 없이 계속하기·새 코드 만들기)은 <b>기본 대형(3인블로킹 기준)</b> 폴더의 대형 12가지로 시작해요. 고쳐서 저장하면 그 방에서는 내 대형이 기준이 되고, 이미 대형을 저장해 둔 방은 그대로예요.</li>
           <li><b>기본 시작 대형</b>: 기본 대형 폴더의 12가지 상황은 모두 같은 자리에서 출발해요. 실제 경기에서 서브가 들어가고 공이 세터에게 가기 전 양 팀이 서 있는 자리예요(서브 상황은 서버만 끝선에서 시작해요). 공격 옵션을 고르면 이 자리에서 공격이 펼쳐지니, 도착 위치만 조금씩 고치면 돼요. 내가 따로 저장한 폴더의 대형은 바뀌지 않아요. 시작 위치 편집의 <b>현재 모드 초기화</b>를 누르면 이 자리로 돌아와요.</li>
@@ -3798,7 +3806,7 @@
       <div class="sim-subtabs" id="simSubTabs" role="tablist" aria-label="세부 편집 고르기"></div>
       <div class="card" id="cardCombo">
         <h2>대형 조합 <span class="combo-h2-sub">리시브 대형 × 블로킹 대형</span></h2>
-        <div class="field-note combo-lead">상대 서브 때 설 <b>리시브 대형</b>과 상대 공격 때 설 <b>블로킹 대형</b>을 골라 <b>▶ 조합 재생</b>을 누르면 ① 서브 리시브 → ② 블로킹 순서로 이어서 보여 줘요. 자리를 바꾸려면 편집 단추(PC는 코트 오른쪽 옆, 휴대폰은 코트 아래 재생 카드)에서 <b>시작 위치</b>(리시브 자리)나 <b>도착 위치</b>(블로킹·수비 자리)를 고르고 우리 팀·상대 팀 점을 끌어요. 네트 앞 블로킹 칸에 놓은 선수가 블로커예요. 고친 자리는 그 대형의 기본값으로 남아요.</div>
+        <div class="field-note combo-lead">상대 서브 때 설 <b>리시브 대형</b>과 상대 공격 때 설 <b>블로킹 대형</b>을 골라 <b>▶ 조합 재생</b>을 누르면 ① 서브 리시브 → ② 블로킹 순서로 이어서 보여 줘요. 상대 공격은 아래 <b>공격 상황 편집</b> 맨 위 띠에서 골라요. 자리를 바꾸려면 편집 단추(PC는 코트 오른쪽 옆, 휴대폰은 코트 아래 재생 카드)에서 <b>시작 위치</b>(리시브 자리)나 <b>도착 위치</b>(블로킹·수비 자리)를 고르고 우리 팀·상대 팀 점을 끌어요. 네트 앞 블로킹 칸에 놓은 선수가 블로커예요. 고친 자리는 그 대형의 기본값으로 남아요.</div>
         <div class="combo-step" data-step="0">
           <div class="combo-head"><span class="combo-k">1</span>리시브 대형<b class="combo-pick" id="comboRecPick"></b></div>
           <div class="field-note combo-note">상대가 서브할 때 서는 자리예요. 숫자는 <b>뒤(서브 받는 줄)부터 네트 쪽으로</b> 몇 명씩 서는지예요.</div>
@@ -3808,11 +3816,6 @@
           <div class="combo-head"><span class="combo-k">2</span>블로킹 대형<b class="combo-pick" id="comboBlkPick"></b></div>
           <div class="field-note combo-note">상대가 공격할 때 <b>네트 앞에서 막는 사람 수 – 뒤에서 받는 사람 수</b>예요. 레백·센백·라백은 블로킹하지 않아서 6명까지예요.</div>
           <div class="combo-chips" id="comboBlkChips"></div>
-        </div>
-        <div class="combo-step" data-step="2">
-          <div class="combo-head"><span class="combo-k">3</span>상대 공격<b class="combo-pick" id="comboAtkPick"></b></div>
-          <div class="field-note combo-note">공격 위치·템포·공격 선수·페이크·착지는 아래 <b>공격 상황 편집</b>에서 고쳐요(지금 코트의 공격에 바로 적용돼요).</div>
-          <div class="combo-chips" id="comboAtkChips"></div>
         </div>
         <div class="combo-sum" id="comboSum"></div>
         <div class="combo-actions">
@@ -3836,9 +3839,14 @@
 <div id="sideLeft" class="side-left">
 <div class="card" id="cardAttack">
         <details class="attack-fold" id="attackFold" open>
-        <summary><h2>공격 상황 편집</h2><span class="attack-fold-sub">① 코트 위 제목(▾)에서 공격 상황을 고르고 공격 과정(위치·템포·공격 선수·페이크·착지)을 정해요 → 📂 대형 보관함에서 저장</span></summary>
+        <summary><h2>공격 상황 편집</h2><span class="attack-fold-sub">맨 위 상대 공격 띠(우리 공격은 코트 위 제목 ▾)에서 공격을 고르고 공격 과정(위치·템포·공격 선수·페이크·착지)을 정해요 → 📂 대형 보관함에서 저장</span></summary>
 
         <div id="attackCustomControls">
+        <div class="combo-step atk-banner" id="comboAtkBanner" data-step="2">
+          <div class="combo-head"><span class="combo-k">3</span>상대 공격<b class="combo-pick" id="comboAtkPick"></b></div>
+          <div class="field-note atk-banner-note">누르면 고른 리시브·블로킹 대형으로 그 공격을 바로 재생해요. 아래에서 공격 위치·템포·페이크를 고쳐요.</div>
+          <div class="combo-chips" id="comboAtkChips"></div>
+        </div>
         <div id="customPanel">
           <div class="fgroup">
           <div class="fgroup-head"><span class="fg-ic">⚡</span><span class="fg-title">공격 동작</span><span class="fg-sub">어디서·얼마나 빠르게·누가 공격할지 정해요</span></div>
@@ -3870,9 +3878,11 @@
           </div>
           <div id="atkWhoBox">
           <div class="field-note" style="margin-top:4px; margin-bottom:0;">⚡ 빠른 조합(A·빽A 페이크 → 앞차 시간차 등)은 <b>📂 대형 보관함</b>의 <b>공격 옵션 목록</b>에서 골라요. 고른 뒤 아래에서 공격하는 선수·페이크를 고쳐요.</div>
+          <div id="atkWhoPick">
           <label class="field-label" style="margin-top:10px;">공격하는 선수</label>
-          <div class="field-note" style="margin-top:0; margin-bottom:6px;">상대 공격일 때는 상황별 대형의 상대 공격과 같은 목록(레프트·B속공·앞차·시간차·A속공·빽A속공·빽차·라이트)이에요. 누르면 그 공격으로 바로 바뀌어요. 우리 공격일 때는 누가 때릴지 골라요(뒤쪽 수비수는 공격 목록에 없어요). 페이크 선수는 공격수만 빼고 모든 포지션에서 고를 수 있어요.</div>
+          <div class="field-note" style="margin-top:0; margin-bottom:6px;">우리 공격일 때 누가 때릴지 골라요(뒤쪽 수비수는 공격 목록에 없어요). 상대 공격은 맨 위 <b>상대 공격</b> 띠에서 골라요. 페이크 선수는 공격수만 빼고 모든 포지션에서 고를 수 있어요.</div>
           <div class="chip-pick" id="atkWhoChips"></div>
+          </div>
           <label class="field-label" style="margin-top:10px;">페이크(속이는 동작) 선수 <span class="fg-sub">여러 명 고를 수 있어요</span></label>
           <div class="field-note" style="margin-top:0; margin-bottom:6px;">고른 선수는 먼저 네트 앞 자리로 뛰어 들어가 공격하는 척 점프해요. 블로커는 가까운 페이크에 먼저 반응했다가 진짜 공격수 쪽으로 다시 따라가요. 페이크가 있으면 세터 토스가 한 박자 늦게 나가요.</div>
           <div class="chip-pick" id="fakeWhoChips"></div>
@@ -7283,6 +7293,8 @@
     const players = attackTeamPlayers(our, true).filter(pl=>!BACK_TYPES.includes(pl.pos) || pl.id===atkId || fakeIds.includes(pl.id));
     const chip = (pl, on, kind) => `<button type="button" class="chip-btn${on?' on':''}" data-kind="${kind}" data-id="${pl.id}">${pl.label}<small>${our?'':'상대 '}${pl.num}번</small></button>`;
     // TJ 12-21: 상대 공격일 때 '공격하는 선수'는 상황별 대형의 상대 공격 옵션과 같은 목록·순서(레프트·B속공·앞차·시간차·A속공·빽A속공·빽차·라이트). 누르면 그 공격으로 바뀌어요
+    // TJ 12-21: 상대 공격 옵션은 공격 과정 탭 맨 위 '상대 공격' 띠에서 골라요. 여기 목록은 우리 공격일 때만 보여요
+    document.getElementById('atkWhoPick').hidden = !our && OPP_ATK_OPTIONS.some(([k])=>k===scenario);
     if(!our){
       const optPl = k => { const a = ATTACKS[k]; const id = a ? oppAttackerId(a) : null; return id ? attackTeamPlayers(false, true).find(q=>q.id===id) : null; };
       document.getElementById('atkWhoChips').innerHTML = OPP_ATK_OPTIONS.map(([k,l])=>{ const pl = optPl(k);
@@ -7673,12 +7685,24 @@
     const b = e.target.closest('button'); if(!b) return;
     if(b.dataset.rec){ combo.rec = b.dataset.rec; combo.chain = false; playing = false; comboShow(0); }
     else if(b.dataset.blk){ combo.blk = b.dataset.blk; combo.chain = false; playing = false; comboShow(1); }
-    else if(b.dataset.atk){ combo.atk = b.dataset.atk; combo.chain = false; playing = false; comboShow(1); }
     else if(b.dataset.cell){ [combo.rec, combo.blk] = b.dataset.cell.split('|'); comboPlay(); }
     else if(b.id==='btnComboPlay') comboPlay();
     else if(b.id==='btnComboOff') comboExit();
     else if(b.id==='btnComboSave') comboSave();
     updatePlayBtn();
+  });
+  // 상대 공격 띠(공격 과정 탭 맨 위, TJ 12-21): 누르면 고른 리시브·블로킹 대형으로 그 공격을 처음부터 바로 재생해요
+  document.getElementById('comboAtkBanner').addEventListener('click', e=>{
+    const b = e.target.closest('button[data-atk]'); if(!b) return;
+    combo.atk = b.dataset.atk; combo.chain = false;
+    comboShow(1); renderAttackWho();
+    progress = 0; playing = true; updatePlayBtn();
+    // 휴대폰: 코트가 다 보이고 바로 아래에 이 띠가 오게 화면을 맞춰요
+    if(innerWidth < 900){
+      const st = document.getElementById('simStage'), bn = document.getElementById('comboAtkBanner');
+      const want = st.offsetHeight + 12, top = bn.getBoundingClientRect().top;
+      if(top < want) scrollBy({top: top - want, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    }
   });
   document.getElementById('comboName').addEventListener('input', e=>{ e.target.dataset.auto = e.target.value.trim() ? '0' : '1'; updateComboSaveLabel(); });
   document.getElementById('comboFolder').addEventListener('change', e=>{ const nw = document.getElementById('comboFolderNew'); nw.hidden = e.target.value!=='__new__'; if(!nw.hidden) nw.focus(); updateComboSaveLabel(); });
@@ -7699,6 +7723,7 @@
   (function markSubs(){
     const mark = (el, sub) => { if(el) el.dataset.sub = sub; };
     document.querySelectorAll('#cardCombo > .combo-step, #comboSum, #cardCombo > .combo-actions').forEach(el=>mark(el,'pick'));
+    mark(document.getElementById('comboAtkBanner'),'aim'); // 상대 공격 띠는 공격 과정 탭 맨 위(TJ 12-21)
     mark(document.getElementById('comboTableWrap'),'pick'); mark(document.getElementById('comboSaveBox'),'pick'); // 대형 고르기와 조합표·저장은 한 화면(TJ 12-21)
     const groups = document.querySelectorAll('#customPanel > .fgroup');
     if(groups[0]) [...groups[0].children].forEach(el=>mark(el, el.id==='atkWhoBox' ? 'who' : 'aim'));
@@ -8407,7 +8432,7 @@
                  {drag:'.k-own2', to:[54,50], then:(el,sc)=>sc.querySelector('.k-zone').classList.add('hot')},
                  {wait:1500} ] },
       { title:'리시브·블로킹 대형을 조합해요',
-        text:'<b>대형 조합</b>에서 ① <b>리시브 대형</b>(3-4-1-1·3-2-3-1·3-5-1·2-6-1)과 ② <b>블로킹 대형</b>(6-3 ~ 1-8, 앞 숫자 = 네트 앞에서 막는 사람 수), ③ <b>상대 공격</b>을 고르고 <b>▶ 조합 재생</b>을 누르면 서브 리시브 → 블로킹을 이어서 보여 줘요. 편집 줄의 <b>시작 위치·도착 위치</b>로 점을 끌면 고친 자리가 그 대형의 기본값이 되고, <b>조합 저장</b>에서 보관함 폴더를 골라 대형 2개로 저장해요.',
+        text:'<b>대형 조합</b>에서 ① <b>리시브 대형</b>(3-4-1-1·3-2-3-1·3-5-1·2-6-1)과 ② <b>블로킹 대형</b>(6-3 ~ 1-8, 앞 숫자 = 네트 앞에서 막는 사람 수), <b>▶ 조합 재생</b>을 누르면 서브 리시브 → 블로킹을 이어서 보여 줘요. ③ <b>상대 공격</b>은 <b>공격 과정</b> 탭 맨 위 띠에서 고르면 그 공격이 바로 재생돼요. 편집 줄의 <b>시작 위치·도착 위치</b>로 점을 끌면 고친 자리가 그 대형의 기본값이 되고, <b>조합 저장</b>에서 보관함 폴더를 골라 대형 2개로 저장해요.',
         scene:`<div class="mk-card"><div class="mk-lbl">1 리시브 대형</div>
           <div class="mk-row"><span class="mk-btn on k-r1">3-4-1-1</span><span class="mk-btn">3-2-3-1</span><span class="mk-btn">3-5-1</span><span class="mk-btn k-r2">2-6-1</span></div>
           <div class="mk-lbl">2 블로킹 대형</div>
