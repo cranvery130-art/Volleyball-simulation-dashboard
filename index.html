@@ -48,10 +48,11 @@
   @media (min-width:900px){
     #simColumn{ display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); column-gap:22px; row-gap:14px; align-items:start; } /* 코트 칸이 화면 절반(TJ 12-21) */
     #simColumn > .sim-top{ display:contents; }
-    #simStage{ grid-column:1; grid-row:1 / span 8; position:sticky; top:12px; display:flex; flex-direction:column; height:calc(100vh - 24px); height:calc(100dvh - 24px); }
+    /* 코트가 왼쪽 절반 폭을 꽉 채우고 재생 카드는 코트 아래(TJ 12-21). 화면보다 길면 내릴 때 아래쪽(재생 카드)이 화면 밑에 붙어요(top은 스크립트가 맞춰요) */
+    #simStage{ grid-column:1; grid-row:1 / span 8; position:sticky; top:12px; display:flex; flex-direction:column; }
     #simStage .stage-top{ margin-bottom:8px; }
-    #simStage .court-wrap{ flex:1 1 0; min-height:0; padding:10px; }
-    #simStage svg#court{ height:100%; max-height:none; }
+    #simStage .court-wrap{ padding:10px; }
+    #simStage svg#court{ width:100%; height:auto; max-height:none; }
     #simStage .timeline-bar{ margin-top:8px; padding:10px 12px; }
     #simStage .stage-legend{ font-size:11.5px; }
     #simSide, #simColumn > #sideLeft, #simColumn > #cardPositions, #simColumn > #cardPresets{ grid-column:2; min-width:0; }
@@ -62,21 +63,6 @@
     #simColumn:not([data-simtab="attack"]) > #sideLeft,
     #simColumn:not([data-simtab="pos"]) > #cardPositions,
     #simColumn:not([data-simtab="vault"]) > #cardPresets{ display:none; }
-  }
-  /* 넓은 PC: 코트는 왼쪽 절반의 높이를 다 쓰고, 재생·편집 줄과 범례는 코트 오른쪽에 세로로 둬요 */
-  @media (min-width:1180px){
-    #simStage{ display:grid; grid-template-columns:auto minmax(0, 1fr); grid-template-rows:auto auto minmax(0, 1fr); column-gap:14px; align-content:start; }
-    #simStage .stage-top{ grid-column:1 / -1; }
-    #simStage .court-wrap{ grid-column:1; grid-row:2 / span 2; align-self:start; }
-    #simStage svg#court{ width:auto; max-width:none; height:min(calc(100vh - 110px), calc((50vw - 300px) * 1.9)); height:min(calc(100dvh - 110px), calc((50vw - 300px) * 1.9)); }
-    #simStage .timeline-bar{ grid-column:2; grid-row:2; margin-top:0; align-self:start; }
-    #simStage .timeline-bar .tl-mid{ flex:1 1 100%; order:-1; }
-    #simStage #quickEditSeg{ flex-direction:column; align-items:stretch; }
-    #simStage #quickEditSeg .qe-label{ padding:2px 0 4px; }
-    #simStage #quickEditSeg button{ flex:none; flex-direction:row; justify-content:space-between; padding:8px 10px; gap:8px; }
-    #simStage #quickEditSeg button + button{ border-left:0; border-top:1px solid var(--border); }
-    #simStage #quickEditSeg button::after{ left:0; right:auto; top:18%; bottom:18%; width:3px; height:auto; border-radius:0 3px 3px 0; }
-    #simStage .stage-legend{ grid-column:2; grid-row:3; align-self:start; flex-direction:column; gap:6px; margin-top:10px; border-top:0; padding-top:0; }
   }
   @media (max-width:899.98px){
     #simColumn > .sim-top{ display:grid; grid-template-columns:minmax(0, 56fr) minmax(0, 44fr); gap:8px; align-items:start; }
@@ -3474,7 +3460,7 @@
         <button class="btn gd-more-btn" type="button">⚠️ 참고사항 더 보기 ▾</button>
         <div class="gd-more" style="display:none;">
         <div class="guide-note-box">⚠️ <b>참고</b><ul>
-          <li>화면 배치: 코트를 <b>세로로 세워</b> 한쪽에 두고 다른 쪽에서 편집해요. <b>PC</b>는 화면 왼쪽 절반에 코트가 늘 보이고(넓은 화면은 코트 오른쪽에 재생·편집 줄과 범례), 오른쪽 탭에서 <b>대형 조합 · 공격 상황 · 포지션 · 보관함·공유</b>를 하나씩 골라 편집해요. <b>휴대폰</b>은 위쪽 왼편에 코트, 오른편에 대형 조합 1·2·3 단계가 있고, 그 아래로 공격 상황 편집·포지션 배정·📂 대형 보관함(불러오기·저장) → 공유가 이어져요.</li>
+          <li>화면 배치: 코트를 <b>세로로 세워</b> 한쪽에 두고 다른 쪽에서 편집해요. <b>PC</b>는 화면 왼쪽 절반을 코트가 채우고 그 아래에 재생 카드(▶ 재생·편집)가 있어요. 화면을 내려도 코트 아래쪽과 재생 카드는 화면에 남아요. 오른쪽 탭에서 <b>대형 조합 · 공격 상황 · 포지션 · 보관함·공유</b>를 하나씩 골라 편집해요. <b>휴대폰</b>은 위쪽 왼편에 코트, 오른편에 대형 조합 1·2·3 단계가 있고, 그 아래로 공격 상황 편집·포지션 배정·📂 대형 보관함(불러오기·저장) → 공유가 이어져요.</li>
           <li><b>대형 조합</b>: ① <b>리시브 대형</b>(상대 서브 때 서는 자리: 3-4-1-1 기본형·3-2-3-1 수비형·3-5-1 3명 리시브·2-6-1 2명 리시브, 숫자는 뒤(서브 받는 줄)부터 네트 쪽으로 몇 명씩), ② <b>블로킹 대형</b>(상대 공격 때 '네트 앞에서 막는 사람 수 – 뒤에서 받는 사람 수': 6-3부터 1-8까지, 레백·센백·라백은 블로킹하지 않아요), ③ <b>상대 공격</b>(레프트·A 속공·라이트·시간차·빽차·빽A)을 고르고 <b>▶ 조합 재생</b>을 누르면 서브 리시브 → 블로킹을 이어서 보여 줘요. 코트 위 <b>① 서브 리시브 · ② 블로킹</b> 단추로 한 단계만 다시 볼 수 있고, <b>✕</b>나 <b>조합 끄기</b>를 누르면 원래 대형으로 돌아가요. 고르고 재생만 해서는 보관함 대형이 바뀌지 않아요(편집 줄에서 시작·도착 위치를 고르거나 보관함에서 대형을 불러와도 조합이 꺼져요). PC의 <b>조합표</b>는 리시브 × 블로킹 칸을 눌러 바로 재생하고, 이 기기에서 한 번 재생해 본 조합에 ✓를 달아요. <b>💾 저장</b>을 누르면 📂 <b>대형 조합</b> 폴더에 '이름 · ① 서브 리시브'와 '이름 · ② (공격) 블로킹' 대형 2개로 저장돼요(블로킹 대형은 도착 위치까지). 대형 자리는 9인제에서 널리 쓰는 모양을 바탕으로 한 출발점이니, 불러와서 팀에 맞게 고쳐 써요.</li>
           <li><b>📂 대형 보관함</b>: 맨 위 폴더 칸 하나가 <b>불러올 목록이자 저장할 곳</b>이에요. 폴더를 고르면 그 폴더의 대형이 버튼으로 나오고, 누르면 바로 코트에 불러와요(지금 코트의 대형은 테두리로 표시돼요). 🔍 찾기 칸에 적으면 모든 폴더에서 대형·폴더 이름으로 찾아요. 폴더 이름 바꾸기·복사·삭제와 💡 폴더 이름 Tip은 폴더 칸 옆 <b>⋯ 폴더</b>에 있고, 새 폴더는 폴더 칸 맨 아래 <b>+ 새 폴더 만들기</b>로 만들어요. 불러온 대형은 목록 아래에서 <b>✏️ 이름</b>을 바꾸거나 <b>🗑️ 삭제</b>해요. 공격 옵션(레프트·A 속공 등)이나 공격 상황을 바꿔도 지금 고른 폴더를 그대로 지켜요: 그 폴더에 그 상황 대형이 있으면 그것을 불러오고, 없으면 지금 대형을 그대로 둬요(기본 대형 폴더일 때만 기본 대형으로 바뀌어요). 맨 아래 저장 줄은 위 <b>공격 옵션 목록</b>에서 이름을 고르거나(+ 새 공격 옵션 추가로 목록에 넣을 수 있어요) 칸에 적어요. 이름이 불러온 대형과 같으면 <b>💾 덮어쓰기</b>, 다르면 <b>💾 새로 저장</b>이 되고, <b>➕ 새 이름으로</b>는 불러온 대형은 그대로 두고 하나 더 저장해요. 도트를 고치면 '● 고쳤어요'가 뜨고, 저장하지 않고 다른 대형을 누르면 한 번 물어봐요. 편집 모드를 켜면 코트 아래 재생 카드에도 같은 💾 저장 버튼이 나와서 위로 올라가지 않아도 돼요.</li>
           <li>처음 쓰는 사람(코드 없이 계속하기·새 코드 만들기)은 <b>기본 대형(3인블로킹 기준)</b> 폴더의 대형 12가지로 시작해요. 고쳐서 저장하면 그 방에서는 내 대형이 기준이 되고, 이미 대형을 저장해 둔 방은 그대로예요.</li>
@@ -7500,6 +7486,13 @@
   });
   renderCombo();
 
+  // PC: 코트 칸이 화면보다 길면 아래쪽(재생 카드)이 화면 밑에 붙도록 sticky top을 맞춰요
+  (function(){
+    const st = document.getElementById('simStage'); if(!st) return;
+    const fit = () => { if(innerWidth < 900){ st.style.top = ''; return; } st.style.top = Math.min(12, innerHeight - st.offsetHeight - 12) + 'px'; };
+    if(window.ResizeObserver) new ResizeObserver(fit).observe(st);
+    addEventListener('resize', fit); fit();
+  })();
   applyOrientation();
   requestAnimationFrame(tick);
 
