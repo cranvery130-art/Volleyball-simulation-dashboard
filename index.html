@@ -44,28 +44,82 @@
   .combo-table td button.seen{ color:var(--good); font-weight:700; }
   .combo-table td button.active{ background:var(--navy, var(--accent-2)); color:#fff; font-weight:700; }
   .combo-save{ margin-top:14px; }
-  .combo-save input[type=text]{ font-size:16px; }
+  .combo-save input[type=text], .combo-save select{ font-size:16px; }
+  .combo-save select, #comboFolderNew{ width:100%; min-height:44px; margin:4px 0 6px; padding:0 10px; border-radius:var(--radius-md); border:1px solid var(--border-2); background:var(--panel-2); color:var(--text); font-family:inherit; }
+  #comboFolderNew[hidden]{ display:none; }
   @media (min-width:900px){
-    #simColumn{ display:grid; grid-template-columns:minmax(300px, 400px) minmax(0, 1fr); column-gap:22px; row-gap:14px; align-items:start; }
-    #simColumn > .sim-top{ display:contents; }
-    #simStage{ grid-column:1; grid-row:1 / span 8; position:sticky; top:12px; display:flex; flex-direction:column; height:calc(100vh - 24px); height:calc(100dvh - 24px); }
-    #simStage .stage-top{ margin-bottom:8px; }
-    #simStage .court-wrap{ flex:1 1 0; min-height:0; padding:10px; }
-    #simStage svg#court{ height:100%; max-height:none; }
-    #simStage .timeline-bar{ margin-top:8px; padding:10px 12px; }
-    #simStage .stage-legend{ font-size:11.5px; }
-    #simSide, #simColumn > #sideLeft, #simColumn > #cardPositions, #simColumn > #cardPresets{ grid-column:2; min-width:0; }
-    .sim-tabs{ display:flex; gap:2px; border-bottom:1px solid var(--border-2); margin-bottom:12px; overflow-x:auto; }
+    /* PC(TJ 12-21): 왼쪽 절반 = 코트 + 재생 카드, 오른쪽 절반 = 편집 탭. 둘 다 한 화면 높이 안에 들어가고, 오른쪽은 칸 안에서만 내려가요(높이는 스크립트가 남은 화면에 맞춰요) */
+    #mainAppCol .app > .topbar{ display:none; }
+    #simColumn > .sim-top{ display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); column-gap:22px; height:calc(100vh - 24px); height:var(--sim-h, calc(100dvh - 24px)); min-height:560px; }
+    #simStage{ display:flex; flex-direction:column; min-height:0; }
+    #simStage .stage-top{ margin-bottom:6px; }
+    #simStage .court-wrap{ flex:1 1 0; min-height:0; padding:8px; }
+    #simStage svg#court{ height:100%; width:auto; max-width:100%; max-height:none; }
+    #simStage .timeline-bar{ margin-top:8px; padding:8px 10px; gap:8px; flex-wrap:wrap; }
+    #simStage .timeline-bar .tl-mid{ flex:1 1 140px; }
+    #simStage .timeline-bar .tl-phase{ margin-bottom:4px; }
+    #simStage #quickEditSeg{ flex:1 1 280px; border-top:0; padding-top:0; }
+    #simStage #quickEditSeg .qe-label, #simStage #quickEditSeg .qe-sub{ display:none; }
+    #simStage #quickEditSeg button{ min-height:44px; padding:6px 4px 8px; }
+    #simStage .stage-legend{ font-size:11px; gap:4px 12px; margin-top:6px; padding-top:6px; }
+    #simPanel{ min-width:0; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:0 4px 16px 0; display:flex; flex-direction:column; gap:14px; }
+    .sim-tabs{ display:flex; flex:none; gap:2px; border-bottom:1px solid var(--border-2); overflow-x:auto; background:var(--bg); }
+    #simSide .sim-tabs{ margin-bottom:12px; }
     .sim-tabs button{ min-height:48px; padding:0 16px; border:0; border-bottom:3px solid transparent; background:none; color:var(--text-dim); font:inherit; font-size:15px; cursor:pointer; white-space:nowrap; }
     .sim-tabs button.active{ color:var(--text); font-weight:700; border-bottom-color:var(--accent); }
+    #simSide{ display:contents; }
     #simColumn:not([data-simtab="combo"]) #cardCombo,
-    #simColumn:not([data-simtab="attack"]) > #sideLeft,
-    #simColumn:not([data-simtab="pos"]) > #cardPositions,
-    #simColumn:not([data-simtab="vault"]) > #cardPresets{ display:none; }
+    #simColumn:not([data-simtab="combo"]) #sideLeft,
+    #simColumn:not([data-simtab="pos"]) #cardPositions,
+    #simColumn:not([data-simtab="vault"]) #cardPresets{ display:none; }
+    /* 세부 탭: 고른 묶음만 보여요 */
+    #simColumn[data-simsub="pick"] [data-sub]:not([data-sub="pick"]),
+    #simColumn[data-simsub="save"] [data-sub]:not([data-sub="save"]),
+    #simColumn[data-simsub="aim"] [data-sub]:not([data-sub="aim"]),
+    #simColumn[data-simsub="who"] [data-sub]:not([data-sub="who"]),
+    #simColumn[data-simsub="land"] [data-sub]:not([data-sub="land"]),
+    #simColumn[data-simsub="apply"] [data-sub]:not([data-sub="apply"]),
+    #simColumn[data-simsub="vsave"] [data-sub]:not([data-sub="vsave"]):not(#grpPresetLoad),
+    #simColumn[data-simsub="vsave"] #grpPresetLoad > :not(#vaultSaveBox):not(.fgroup-head):not(#vaultItemActions),
+    #simColumn[data-simsub="vault"] [data-sub]:not([data-sub="vault"]),
+    #simColumn[data-simsub="share"] [data-sub]:not([data-sub="share"]){ display:none !important; }
+    .sim-subtabs{ display:flex; flex-wrap:wrap; gap:6px; margin:-2px 0 12px; }
+    .sim-subtabs[hidden]{ display:none; }
+    .sim-subtabs button{ min-height:40px; padding:0 14px; border:1px solid var(--border-2); border-radius:999px; background:var(--panel); color:var(--text-dim); font:inherit; font-size:14px; cursor:pointer; }
+    .sim-subtabs button.active{ background:var(--navy, var(--accent-2)); border-color:var(--navy, var(--accent-2)); color:#fff; font-weight:700; }
+    #cardCombo > h2, #cardCombo .combo-lead, #cardCombo .combo-note{ display:none; }
+    #cardCombo .combo-step:first-of-type{ margin-top:0; }
+    #attackFold > summary{ display:none; }
+    #attackFold:not([open]) > #attackCustomControls{ display:block; }
+    #cardPositions > .field-note{ font-size:12px; }
+    /* 칸 안 스크롤 없애기(TJ 12-21): 고른 세부 탭에 없는 카드는 통째로 숨기고, 칩·여백을 한 단계 줄여요 */
+    #simColumn[data-simsub="aim"] #cardCombo, #simColumn[data-simsub="who"] #cardCombo, #simColumn[data-simsub="land"] #cardCombo, #simColumn[data-simsub="apply"] #cardCombo,
+    #simColumn[data-simsub="land"] #customPanel > .fgroup:first-child, #simColumn[data-simsub="apply"] #customPanel > .fgroup:first-child,
+    #simColumn[data-simsub="pick"] #sideLeft, #simColumn[data-simsub="save"] #sideLeft{ display:none; }
+    #simPanel{ gap:10px; padding-bottom:4px; }
+    #mainAppCol .app{ padding-bottom:12px; }
+    #simPanel > #simSide > .card, #simPanel > #sideLeft > .card, #simPanel > #cardPositions, #simPanel > #cardPresets{ padding:12px 14px; margin:0; }
+    .sim-tabs button{ min-height:44px; }
+    #simSide .sim-tabs{ margin-bottom:8px; }
+    .sim-subtabs{ margin:0 0 8px; }
+    #cardCombo .combo-step{ margin-top:8px; padding:8px 10px; }
+    #cardCombo .combo-head{ margin-bottom:6px; font-size:14px; }
+    #cardCombo .combo-chips{ gap:5px; }
+    #cardCombo .combo-chip{ min-height:44px; padding:4px 10px; display:inline-flex; flex-direction:column; justify-content:center; }
+    #cardCombo .combo-chip b{ font-size:14px; }
+    #cardCombo .combo-chip small{ font-size:11px; }
+    #cardCombo .combo-sum{ margin-top:8px; padding:8px 10px; font-size:13.5px; }
+    #cardCombo .combo-actions{ margin-top:8px; }
+    #customPanel .fgroup{ padding:10px 12px; margin-top:0; }
+    #customPanel .field-note{ font-size:12px; line-height:1.45; }
   }
   @media (max-width:899.98px){
     #simColumn > .sim-top{ display:grid; grid-template-columns:minmax(0, 56fr) minmax(0, 44fr); gap:8px; align-items:start; }
-    #simStage{ position:sticky; top:6px; z-index:3; }
+    #simPanel{ display:contents; }
+    .sim-subtabs{ display:none; }
+    #simStage{ grid-column:1; grid-row:1; position:sticky; top:6px; z-index:3; }
+    #simSide{ grid-column:2; grid-row:1; min-width:0; }
+    #simPanel > #sideLeft, #simPanel > #cardPositions, #simPanel > #cardPresets{ grid-column:1 / -1; min-width:0; }
     #simStage .stage-top{ margin-bottom:6px; }
     #simStage .stage-top .scenario-title{ font-size:14px; }
     #simStage .court-wrap{ padding:6px; border-radius:12px; }
@@ -1325,6 +1379,17 @@
     #appModeSeg{ grid-row:2; grid-column:1 / -1; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:4px; }
     #appModeSeg button{ justify-content:center; }
     .topbar{ margin-bottom:14px; padding-bottom:12px; }
+  }
+  /* 넓은 PC(1101px 이상): 위 메뉴를 한 줄로 줄여 코트·편집 칸에 높이를 더 줘요(TJ 12-21 '한 화면에') */
+  @media (min-width:1101px){
+    .mode-seg-wrap{ flex-wrap:nowrap; padding:8px 12px; margin-bottom:12px; gap:8px; }
+    #appModeSeg{ flex-wrap:nowrap; min-width:0; }
+    #appModeSeg button{ padding:10px 10px; }
+    #themeSeg{ flex:none; }
+  }
+  @media (min-width:1101px) and (max-width:1439.98px){
+    #themeSeg button{ font-size:0; padding-left:10px; padding-right:10px; }
+    #themeSeg button::first-letter{ font-size:15px; }
   }
   /* 가로로 눕힌 휴대폰(세로 높이가 낮음): 위쪽 여백을 줄여 코트·기록 칸이 바로 보이게 */
   @media (orientation:landscape) and (max-height:500px){
@@ -3459,8 +3524,8 @@
         <button class="btn gd-more-btn" type="button">⚠️ 참고사항 더 보기 ▾</button>
         <div class="gd-more" style="display:none;">
         <div class="guide-note-box">⚠️ <b>참고</b><ul>
-          <li>화면 배치: 코트를 <b>세로로 세워</b> 한쪽에 두고 다른 쪽에서 편집해요. <b>PC</b>는 왼쪽에 코트·재생 카드(▶ 재생·편집)가 늘 보이고, 오른쪽 탭에서 <b>대형 조합 · 공격 상황 · 포지션 · 보관함·공유</b>를 하나씩 골라 편집해요. <b>휴대폰</b>은 위쪽 왼편에 코트, 오른편에 대형 조합 1·2·3 단계가 있고, 그 아래로 공격 상황 편집·포지션 배정·📂 대형 보관함(불러오기·저장) → 공유가 이어져요.</li>
-          <li><b>대형 조합</b>: ① <b>리시브 대형</b>(상대 서브 때 서는 자리: 3-4-1-1 기본형·3-2-3-1 수비형·3-5-1 3명 리시브·2-6-1 2명 리시브, 숫자는 뒤(서브 받는 줄)부터 네트 쪽으로 몇 명씩), ② <b>블로킹 대형</b>(상대 공격 때 '네트 앞에서 막는 사람 수 – 뒤에서 받는 사람 수': 6-3부터 1-8까지, 레백·센백·라백은 블로킹하지 않아요), ③ <b>상대 공격</b>(레프트·A 속공·라이트·시간차·빽차·빽A)을 고르고 <b>▶ 조합 재생</b>을 누르면 서브 리시브 → 블로킹을 이어서 보여 줘요. 코트 위 <b>① 서브 리시브 · ② 블로킹</b> 단추로 한 단계만 다시 볼 수 있고, <b>✕</b>나 <b>조합 끄기</b>를 누르면 원래 대형으로 돌아가요. 고르고 재생만 해서는 보관함 대형이 바뀌지 않아요(편집 줄에서 시작·도착 위치를 고르거나 보관함에서 대형을 불러와도 조합이 꺼져요). PC의 <b>조합표</b>는 리시브 × 블로킹 칸을 눌러 바로 재생하고, 이 기기에서 한 번 재생해 본 조합에 ✓를 달아요. <b>💾 저장</b>을 누르면 📂 <b>대형 조합</b> 폴더에 '이름 · ① 서브 리시브'와 '이름 · ② (공격) 블로킹' 대형 2개로 저장돼요(블로킹 대형은 도착 위치까지). 대형 자리는 9인제에서 널리 쓰는 모양을 바탕으로 한 출발점이니, 불러와서 팀에 맞게 고쳐 써요.</li>
+          <li>화면 배치: 코트를 <b>세로로 세워</b> 한쪽에 두고 다른 쪽에서 편집해요. <b>PC</b>는 화면 왼쪽 절반을 코트가 채우고 그 아래에 재생 카드(▶ 재생·편집)가 있어요. 코트·재생 카드와 오른쪽 편집 칸이 <b>스크롤 없이 한 화면</b>에 들어가요. 오른쪽 탭에서 <b>상황별 대형</b>(대형 고르기 · 조합표·저장 · 위치·템포 · 선수·페이크 · 공 착지 · 적용) · <b>포지션</b> · <b>보관함·공유</b>(불러오기 · 고쳐 저장 · 공유)를 고르고, 그 아래 작은 단추로 한 묶음씩 보여 줘요. <b>휴대폰</b>은 위쪽 왼편에 코트, 오른편에 대형 조합 1·2·3 단계가 있고, 그 아래로 공격 상황 편집·포지션 배정·📂 대형 보관함(불러오기·저장) → 공유가 이어져요.</li>
+          <li><b>대형 조합</b>: ① <b>리시브 대형</b>(상대 서브 때 서는 자리: 3-4-1-1 기본형·3-2-3-1 수비형·3-5-1 3명 리시브·2-6-1 2명 리시브, 숫자는 뒤(서브 받는 줄)부터 네트 쪽으로 몇 명씩), ② <b>블로킹 대형</b>(상대 공격 때 '네트 앞에서 막는 사람 수 – 뒤에서 받는 사람 수': 6-3부터 1-8까지, 레백·센백·라백은 블로킹하지 않아요), ③ <b>상대 공격</b>(레프트·A 속공·라이트·시간차·빽차·빽A)을 고르고 <b>▶ 조합 재생</b>을 누르면 서브 리시브 → 블로킹을 이어서 보여 줘요. 코트 위 <b>① 서브 리시브 · ② 블로킹</b> 단추로 한 단계만 다시 볼 수 있고, <b>✕</b>나 <b>조합 끄기</b>를 누르면 원래 대형으로 돌아가요. 자리를 바꾸려면 재생 카드의 편집 줄에서 <b>시작 위치</b>(① 리시브 자리)나 <b>도착 위치</b>(② 블로킹·수비 자리)를 고르고 우리 팀 점을 끌어요. 네트 앞 블로킹 칸에 놓은 선수가 블로커가 되고, 뒤에서 받는 선수도 원하는 자리로 옮겨요. <b>고친 자리는 그 대형의 기본값</b>으로 남아(칩에 '고침' 표시) 다음에 골라도 그대로예요. 블로킹 자리는 블로킹 대형과 상대 공격마다 따로 남고, <b>현재 모드 초기화</b>를 누르면 처음 자리로 돌아가요. 보관함 대형은 저장할 때만 바뀌고, 보관함에서 대형을 불러오거나 코트 위 제목에서 상황을 바꾸면 조합이 꺼져요. PC의 <b>조합표</b>는 리시브 × 블로킹 칸을 눌러 바로 재생하고, 이 기기에서 한 번 재생해 본 조합에 ✓를 달아요. <b>조합 저장</b>에서 📂 대형 보관함 폴더를 고르고(<b>+ 새 폴더 만들기</b>도 돼요) 저장하면 '이름 · ① 서브 리시브'와 '이름 · ② (공격) 블로킹' 대형 2개로 저장돼요(블로킹 대형은 도착 위치까지). 그 폴더에 같은 이름이 있으면 <b>💾 덮어쓰기</b>, 없으면 <b>💾 새로 저장</b>이에요. 공격 위치·템포·공격 선수·페이크는 같은 <b>상황별 대형</b> 탭 아래 <b>공격 상황 편집</b>에서 고쳐요. 대형 자리는 9인제에서 널리 쓰는 모양을 바탕으로 한 출발점이니, 불러와서 팀에 맞게 고쳐 써요.</li>
           <li><b>📂 대형 보관함</b>: 맨 위 폴더 칸 하나가 <b>불러올 목록이자 저장할 곳</b>이에요. 폴더를 고르면 그 폴더의 대형이 버튼으로 나오고, 누르면 바로 코트에 불러와요(지금 코트의 대형은 테두리로 표시돼요). 🔍 찾기 칸에 적으면 모든 폴더에서 대형·폴더 이름으로 찾아요. 폴더 이름 바꾸기·복사·삭제와 💡 폴더 이름 Tip은 폴더 칸 옆 <b>⋯ 폴더</b>에 있고, 새 폴더는 폴더 칸 맨 아래 <b>+ 새 폴더 만들기</b>로 만들어요. 불러온 대형은 목록 아래에서 <b>✏️ 이름</b>을 바꾸거나 <b>🗑️ 삭제</b>해요. 공격 옵션(레프트·A 속공 등)이나 공격 상황을 바꿔도 지금 고른 폴더를 그대로 지켜요: 그 폴더에 그 상황 대형이 있으면 그것을 불러오고, 없으면 지금 대형을 그대로 둬요(기본 대형 폴더일 때만 기본 대형으로 바뀌어요). 맨 아래 저장 줄은 위 <b>공격 옵션 목록</b>에서 이름을 고르거나(+ 새 공격 옵션 추가로 목록에 넣을 수 있어요) 칸에 적어요. 이름이 불러온 대형과 같으면 <b>💾 덮어쓰기</b>, 다르면 <b>💾 새로 저장</b>이 되고, <b>➕ 새 이름으로</b>는 불러온 대형은 그대로 두고 하나 더 저장해요. 도트를 고치면 '● 고쳤어요'가 뜨고, 저장하지 않고 다른 대형을 누르면 한 번 물어봐요. 편집 모드를 켜면 코트 아래 재생 카드에도 같은 💾 저장 버튼이 나와서 위로 올라가지 않아도 돼요.</li>
           <li>처음 쓰는 사람(코드 없이 계속하기·새 코드 만들기)은 <b>기본 대형(3인블로킹 기준)</b> 폴더의 대형 12가지로 시작해요. 고쳐서 저장하면 그 방에서는 내 대형이 기준이 되고, 이미 대형을 저장해 둔 방은 그대로예요.</li>
           <li><b>기본 시작 대형</b>: 기본 대형 폴더의 12가지 상황은 모두 같은 자리에서 출발해요. 실제 경기에서 서브가 들어가고 공이 세터에게 가기 전 양 팀이 서 있는 자리예요(서브 상황은 서버만 끝선에서 시작해요). 공격 옵션을 고르면 이 자리에서 공격이 펼쳐지니, 도착 위치만 조금씩 고치면 돼요. 내가 따로 저장한 폴더의 대형은 바뀌지 않아요. 시작 위치 편집의 <b>현재 모드 초기화</b>를 누르면 이 자리로 돌아와요.</li>
@@ -3673,16 +3738,17 @@
         <div class="row"><span class="ring setter"></span>토스(세터)</div>
       </div>
     </div>
+    <div id="simPanel">
     <div id="simSide">
       <div class="sim-tabs" id="simTabs" role="tablist" aria-label="편집할 것 고르기">
-        <button type="button" role="tab" data-simtab="combo" class="active">대형 조합</button>
-        <button type="button" role="tab" data-simtab="attack">공격 상황</button>
+        <button type="button" role="tab" data-simtab="combo" class="active">상황별 대형</button>
         <button type="button" role="tab" data-simtab="pos">포지션</button>
         <button type="button" role="tab" data-simtab="vault">보관함·공유</button>
       </div>
+      <div class="sim-subtabs" id="simSubTabs" role="tablist" aria-label="세부 편집 고르기"></div>
       <div class="card" id="cardCombo">
         <h2>대형 조합 <span class="combo-h2-sub">리시브 대형 × 블로킹 대형</span></h2>
-        <div class="field-note combo-lead">상대 서브 때 설 <b>리시브 대형</b>과 상대 공격 때 설 <b>블로킹 대형</b>을 골라 <b>▶ 조합 재생</b>을 누르면 ① 서브 리시브 → ② 블로킹 순서로 이어서 보여 줘요. 고르기만 해서는 보관함의 대형이 바뀌지 않아요.</div>
+        <div class="field-note combo-lead">상대 서브 때 설 <b>리시브 대형</b>과 상대 공격 때 설 <b>블로킹 대형</b>을 골라 <b>▶ 조합 재생</b>을 누르면 ① 서브 리시브 → ② 블로킹 순서로 이어서 보여 줘요. 자리를 바꾸려면 재생 카드의 편집 줄에서 <b>시작 위치</b>(리시브 자리)나 <b>도착 위치</b>(블로킹·수비 자리)를 고르고 우리 팀 점을 끌어요. 네트 앞 블로킹 칸에 놓은 선수가 블로커예요. 고친 자리는 그 대형의 기본값으로 남아요.</div>
         <div class="combo-step" data-step="0">
           <div class="combo-head"><span class="combo-k">1</span>리시브 대형<b class="combo-pick" id="comboRecPick"></b></div>
           <div class="field-note combo-note">상대가 서브할 때 서는 자리예요. 숫자는 <b>뒤(서브 받는 줄)부터 네트 쪽으로</b> 몇 명씩 서는지예요.</div>
@@ -3695,6 +3761,7 @@
         </div>
         <div class="combo-step" data-step="2">
           <div class="combo-head"><span class="combo-k">3</span>상대 공격<b class="combo-pick" id="comboAtkPick"></b></div>
+          <div class="field-note combo-note">공격 위치·템포·공격 선수·페이크·착지는 아래 <b>공격 상황 편집</b>에서 고쳐요(지금 코트의 공격에 바로 적용돼요).</div>
           <div class="combo-chips" id="comboAtkChips"></div>
         </div>
         <div class="combo-sum" id="comboSum"></div>
@@ -3708,13 +3775,14 @@
           <table class="combo-table" id="comboTable"></table>
         </div>
         <div class="combo-save" id="comboSaveBox">
-          <label class="field-label" for="comboName">조합 저장</label>
-          <div class="preset-input-row"><input type="text" id="comboName" maxlength="40" placeholder="예: 3-4-1-1 리시브 + 3-6 블로킹" autocomplete="off"><button type="button" class="btn" id="btnComboSave">💾 저장</button></div>
-          <div class="field-note combo-note" id="comboSaveNote">📂 대형 보관함의 <b>대형 조합</b> 폴더에 서브 리시브 대형과 블로킹 대형, 2개로 저장돼요.</div>
+          <label class="field-label" for="comboFolder">조합 저장 <span class="combo-h2-sub">📂 대형 보관함 폴더에</span></label>
+          <select id="comboFolder" aria-label="저장할 보관함 폴더"></select>
+          <input type="text" id="comboFolderNew" maxlength="30" placeholder="새 폴더 이름" autocomplete="off" hidden>
+          <div class="preset-input-row"><input type="text" id="comboName" maxlength="40" placeholder="예: 3-4-1-1 리시브 + 3-6 블로킹" autocomplete="off" aria-label="조합 이름"><button type="button" class="btn" id="btnComboSave">💾 새로 저장</button></div>
+          <div class="field-note combo-note" id="comboSaveNote">고른 폴더에 서브 리시브 대형과 블로킹 대형, 2개로 저장돼요. 같은 이름이 있으면 덮어써요.</div>
         </div>
       </div>
     </div>
-</div>
 <div id="sideLeft" class="side-left">
 <div class="card" id="cardAttack">
         <details class="attack-fold" id="attackFold" open>
@@ -3963,6 +4031,8 @@
           </div>
         </div>
       </div>
+</div><!-- /simPanel -->
+</div><!-- /sim-top -->
     </div>
 </div>
 </div>
@@ -5073,6 +5143,7 @@
     return null;
   }
 
+  let COMBO_EDITS = {rec:{}, blk:{}}; // 대형 조합에서 고친 자리(그 대형의 새 기본값): rec[리시브 대형] = {번호:[x,y]} 시작 자리, blk['블로킹 대형|공격'] = {번호:[x,y]} 도착 자리
   let comboLive = false, comboBlockCount = 3; // 대형 조합 미리보기(아래 '대형 조합' 묶음)가 켜져 있으면 고른 블로킹 인원으로 수비 대형을 만들어요
   const BASELINE_BLOCK_COUNT = 2; // fixed reference used only to compute the auto-generated starting formation (roles for near-cover/line/cross/etc. on everyone who ISN'T dragged); the *effective*, on-screen blocker count is derived separately from where dots actually sit, and must never feed back into this line — otherwise dragging one dot into the zone changes blockCount, which changes the baseline, which can pull in more dots next frame, snowballing.
 
@@ -5109,7 +5180,7 @@
     }
     if(atk.landingOverride) f.ballLanding = atk.landingOverride;
     // 대형 조합 미리보기 중에는 저장된 도착 위치를 쓰지 않고 고른 블로킹 대형 그대로 보여 줘요
-    const ov = comboLive ? null : TARGET_OVERRIDES[comboKey()];
+    const ov = comboLive ? (COMBO_EDITS.blk[combo.blk+'|'+scenario] || null) : TARGET_OVERRIDES[comboKey()];
     if(ov){ Object.keys(ov).forEach(id=>{ f.targets[id]=ov[id]; }); }
     const ballOv = comboLive ? null : BALL_OVERRIDES[comboKey()];
     if(ballOv) f.ballLanding = ballOv;
@@ -5421,6 +5492,7 @@
     oppLayer.appendChild(g); oppLabelLayer.appendChild(text); oppEls[id]={g,ring,dring,sring,body,hand1,hand2,text};
 
     g.addEventListener('pointerdown', e=>{
+      if(comboLive) return; // 대형 조합에서는 우리 팀 자리만 고쳐요
       if(editMode && editTeamFilter!=='own'){
         draggingId=id; g.setPointerCapture(e.pointerId);
         e.preventDefault(); e.stopPropagation();
@@ -5462,6 +5534,11 @@
       } else if(editMode){
         const x=clip(loc[0],40,360), y=clip(loc[1],392,735);
         CUSTOM_BASE[draggingId]=[x,y]; current[draggingId]=[x,y];
+        if(comboLive){ (COMBO_EDITS.rec[combo.rec] = COMBO_EDITS.rec[combo.rec] || {})[draggingId] = [x,y]; } // 고친 리시브 자리는 그 대형의 기본값이 돼요
+      } else if(overrideMode && comboLive){
+        if(Object.prototype.hasOwnProperty.call(CUSTOM_OPP_BASE, draggingId)) return;
+        const x=clip(loc[0],40,360), y=clip(loc[1],392,735), key=combo.blk+'|'+scenario;
+        (COMBO_EDITS.blk[key] = COMBO_EDITS.blk[key] || {})[draggingId] = [x,y]; current[draggingId]=[x,y]; // 고친 블로킹·수비 자리는 그 대형의 기본값이 돼요
       } else if(overrideMode){
         const isOppDrag = Object.prototype.hasOwnProperty.call(CUSTOM_OPP_BASE, draggingId);
         const x=clip(loc[0],40,360);
@@ -5482,7 +5559,7 @@
       const wasDragging = draggingId!==null;
       draggingId=null;
       render();
-      if(wasDragging && (editMode||overrideMode)) scheduleAutoSave();
+      if(wasDragging && (editMode||overrideMode)){ scheduleAutoSave(); if(comboLive) renderCombo(); }
     });
   });
 
@@ -5894,6 +5971,7 @@
     if(presets.length===0){ /* nothing saved yet — search results function will show its own empty message */ }
     renderPresetSearchResults();
     renderShareTargets();
+    try{ renderComboFolders(); }catch(err){} // 대형 조합 저장 칸의 폴더 목록도 같이 맞춰요(시작할 때는 아직 없을 수 있어요)
   }
 
 
@@ -5969,7 +6047,7 @@
       : t ? `'${name}'에 지금 코트의 대형을 덮어써요(${where}).`
       : `${where}에 ${name ? `'${name}'(으)로 ` : ''}새 대형을 저장해요.`;
     const q = document.getElementById('btnEditQuickSave');
-    if(q){ q.hidden = !(editMode || overrideMode || dirty); q.textContent = t ? `💾 '${t.name}' 덮어쓰기` : '💾 새로 저장'; }
+    if(q){ q.hidden = !(editMode || overrideMode || dirty); q.textContent = comboLive ? '💾 조합 저장' : t ? `💾 '${t.name}' 덮어쓰기` : '💾 새로 저장'; }
   }
   function renderVault(){
     const list = document.getElementById('vaultList'); if(!list) return;
@@ -6016,7 +6094,8 @@
     input.value = nm;
     document.getElementById('btnSavePreset').click();
   });
-  document.getElementById('btnEditQuickSave').addEventListener('click', ()=>{
+  document.getElementById('btnEditQuickSave').addEventListener('click', e=>{
+    if(comboLive){ e.stopImmediatePropagation(); comboSave(); return; } // 대형 조합 중에는 조합 저장(고른 보관함 폴더)과 같아요
     if(!document.getElementById('presetName').value.trim()){
       const box = document.getElementById('vaultSaveBox'); box.scrollIntoView({behavior:'smooth', block:'center'});
       document.getElementById('presetName').focus(); return;
@@ -6583,7 +6662,7 @@
   }
 
   function setEditMode(mode){
-    if(mode!=='off' && comboLive) comboExit();
+    if(comboLive){ combo.chain = false; if(mode==='edit' && combo.phase!==0) comboShow(0); if(mode==='override' && combo.phase!==1) comboShow(1); }
     editMode = mode==='edit'; overrideMode = mode==='override';
     playing=false; updatePlayBtn();
     if(editMode){ progress=0; IDS.forEach(id=>current[id]=CUSTOM_BASE[id].slice()); }
@@ -6663,6 +6742,10 @@
   }
 
   document.getElementById('btnResetCurrent').addEventListener('click', ()=>{
+    if(comboLive){
+      if(editMode) delete COMBO_EDITS.rec[combo.rec]; else if(overrideMode) delete COMBO_EDITS.blk[combo.blk+'|'+scenario];
+      comboShow(combo.phase); scheduleAutoSave(); return;
+    }
     if(editMode){
       // 시작 위치 초기화 = 기본 시작 대형(사진 속 자리)으로 되돌려요
       const sb = startOwnBase(), so = startOppBase(scenario);
@@ -7354,7 +7437,11 @@
   const combo = {rec:'3-4-1-1', blk:'3-6', atk:'L', phase:0, chain:false};
   let comboSnap = null;
   const comboSeen = new Set((()=>{ try{ return JSON.parse(localStorage.getItem(COMBO_SEEN_KEY)||'[]'); }catch(err){ return []; } })());
-  const comboRecBase = rec => startBaseFor(POSITIONS, COMBO_REC[rec].pos, ORIGINAL_BASE);
+  const comboRecBase = rec => {
+    const b = startBaseFor(POSITIONS, COMBO_REC[rec].pos, ORIGINAL_BASE), ed = COMBO_EDITS.rec[rec] || {};
+    Object.keys(ed).forEach(id=>{ if(b[id]) b[id] = ed[id].slice(); });
+    return b;
+  };
   const comboAtkLabel = k => (COMBO_ATK.find(a=>a[0]===k)||[k,k])[1];
   function comboDefaultName(){ return `${combo.rec} 리시브 + ${combo.blk} 블로킹`; }
 
@@ -7406,8 +7493,10 @@
   }
   function renderCombo(){
     const card = document.getElementById('cardCombo'); if(!card) return;
-    document.getElementById('comboRecChips').innerHTML = Object.keys(COMBO_REC).map(k=>comboChipHTML('rec', k, k, COMBO_REC[k].sub, combo.rec===k)).join('');
-    document.getElementById('comboBlkChips').innerHTML = COMBO_BLK.map(k=>comboChipHTML('blk', k, k, `${k.split('-')[0]}명 블로킹`, combo.blk===k)).join('');
+    const recEd = k => COMBO_EDITS.rec[k] && Object.keys(COMBO_EDITS.rec[k]).length;
+    const blkEd = k => Object.keys(COMBO_EDITS.blk).some(x=>x.split('|')[0]===k && Object.keys(COMBO_EDITS.blk[x]||{}).length);
+    document.getElementById('comboRecChips').innerHTML = Object.keys(COMBO_REC).map(k=>comboChipHTML('rec', k, k, COMBO_REC[k].sub + (recEd(k)?' · 고침':''), combo.rec===k)).join('');
+    document.getElementById('comboBlkChips').innerHTML = COMBO_BLK.map(k=>comboChipHTML('blk', k, k, `${k.split('-')[0]}명 블로킹` + (blkEd(k)?' · 고침':''), combo.blk===k)).join('');
     document.getElementById('comboAtkChips').innerHTML = COMBO_ATK.map(([k,l])=>comboChipHTML('atk', k, l, '', combo.atk===k)).join('');
     document.getElementById('comboRecPick').textContent = combo.rec;
     document.getElementById('comboBlkPick').textContent = combo.blk;
@@ -7425,13 +7514,35 @@
       + recs.map(r=>`<tr><th scope="row">${r}</th>${COMBO_BLK.map(b=>{ const k=r+'|'+b, on=combo.rec===r&&combo.blk===b;
           return `<td><button type="button" data-cell="${k}" class="${on?'active':comboSeen.has(k)?'seen':''}" aria-label="${r} 리시브, ${b} 블로킹">${on?'지금':comboSeen.has(k)?'✓':'·'}</button></td>`; }).join('')}</tr>`).join('')
       + '</tbody>';
+    renderComboFolders();
     const nameEl = document.getElementById('comboName');
     if(nameEl && document.activeElement!==nameEl && (!nameEl.value || nameEl.dataset.auto==='1')){ nameEl.value = comboDefaultName(); nameEl.dataset.auto = '1'; }
   }
-  // 저장: '대형 조합' 폴더에 ① 서브 리시브 대형, ② 블로킹 대형을 따로 저장해요(블로킹 대형은 도착 위치까지)
+  function comboFolderValue(){
+    const sel = document.getElementById('comboFolder');
+    if(sel.value==='__new__') return (document.getElementById('comboFolderNew').value || '').trim() || COMBO_FOLDER;
+    return sel.value || COMBO_FOLDER;
+  }
+  function renderComboFolders(){
+    const sel = document.getElementById('comboFolder'); if(!sel) return;
+    const prev = sel.value || COMBO_FOLDER;
+    const names = [...new Set([COMBO_FOLDER].concat(presets.map(p=>p.folder||'').filter(Boolean)))];
+    sel.innerHTML = names.map(n=>`<option value="${escHtmlCombo(n)}">📁 ${escHtmlCombo(n)}</option>`).join('') + '<option value="__new__">+ 새 폴더 만들기...</option>';
+    sel.value = names.includes(prev) || prev==='__new__' ? prev : COMBO_FOLDER;
+    document.getElementById('comboFolderNew').hidden = sel.value!=='__new__';
+    updateComboSaveLabel();
+  }
+  function updateComboSaveLabel(){
+    const btn = document.getElementById('btnComboSave'), nameEl = document.getElementById('comboName'); if(!btn || !nameEl) return;
+    const name = (nameEl.value||'').trim() || comboDefaultName(), folder = comboFolderValue();
+    const exists = presets.some(p=>(p.folder||'')===folder && (p.name===`${name} · ① 서브 리시브` || p.name.startsWith(`${name} · ② `)));
+    btn.textContent = exists ? '💾 덮어쓰기' : '💾 새로 저장';
+  }
+  // 저장: 고른 보관함 폴더에 ① 서브 리시브 대형, ② 블로킹 대형을 따로 저장해요(블로킹 대형은 도착 위치까지)
   function comboSave(){
     const nameEl = document.getElementById('comboName');
     const name = (nameEl.value || '').trim() || comboDefaultName();
+    const folder = comboFolderValue();
     const wasLive = comboLive, keepPhase = combo.phase, keepChain = combo.chain;
     comboEnter();
     combo.chain = false; playing = false; updatePlayBtn();
@@ -7439,8 +7550,8 @@
     const keepTO = JSON.parse(JSON.stringify(TARGET_OVERRIDES)), keepFO = JSON.parse(JSON.stringify(FAKE_TARGET_OVERRIDES)), keepBO = JSON.parse(JSON.stringify(BALL_OVERRIDES));
     const put = (pname, scen, to) => {
       const tactic = tacticSnap(scen); tactic.to = to ? {[scen]: to} : {}; tactic.fake = {}; tactic.ball = {};
-      let t = presets.find(p=>p.name===pname && (p.folder||'')===COMBO_FOLDER);
-      const data = {name:pname, folder:COMBO_FOLDER, base: JSON.parse(JSON.stringify(base)), oppBase: JSON.parse(JSON.stringify(oppCopy)), scenario:scen, tactic, startV:START_V, combo:{rec:combo.rec, blk:combo.blk, atk:combo.atk}};
+      let t = presets.find(p=>p.name===pname && (p.folder||'')===folder);
+      const data = {name:pname, folder, base: JSON.parse(JSON.stringify(base)), oppBase: JSON.parse(JSON.stringify(oppCopy)), scenario:scen, tactic, startV:START_V, combo:{rec:combo.rec, blk:combo.blk, atk:combo.atk}};
       if(t) Object.assign(t, data); else presets.push(data);
     };
     put(`${name} · ① 서브 리시브`, 'SERVE', null);
@@ -7456,7 +7567,9 @@
     renderPresets(); updateTexts(); scheduleAutoSave();
     if(!wasLive) comboExit(); else { combo.phase = keepPhase; combo.chain = keepChain; comboShow(keepPhase); }
     const note = document.getElementById('comboSaveNote');
-    if(note) note.innerHTML = `💾 📂 <b>${COMBO_FOLDER}</b> 폴더에 '${escHtmlCombo(name)}' 대형 2개를 저장했어요. 보관함·공유에서 불러오거나 링크로 보낼 수 있어요.`;
+    if(note) note.innerHTML = `💾 📂 <b>${escHtmlCombo(folder)}</b> 폴더에 '${escHtmlCombo(name)}' 대형 2개를 저장했어요. 보관함·공유에서 불러오거나 링크로 보낼 수 있어요.`;
+    const sel = document.getElementById('comboFolder'); if(sel && sel.value==='__new__'){ renderComboFolders(); sel.value = folder; document.getElementById('comboFolderNew').hidden = true; }
+    updateComboSaveLabel();
   }
   function escHtmlCombo(t){ return String(t).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
@@ -7471,20 +7584,69 @@
     else if(b.id==='btnComboSave') comboSave();
     updatePlayBtn();
   });
-  document.getElementById('comboName').addEventListener('input', e=>{ e.target.dataset.auto = e.target.value.trim() ? '0' : '1'; });
+  document.getElementById('comboName').addEventListener('input', e=>{ e.target.dataset.auto = e.target.value.trim() ? '0' : '1'; updateComboSaveLabel(); });
+  document.getElementById('comboFolder').addEventListener('change', e=>{ const nw = document.getElementById('comboFolderNew'); nw.hidden = e.target.value!=='__new__'; if(!nw.hidden) nw.focus(); updateComboSaveLabel(); });
+  document.getElementById('comboFolderNew').addEventListener('input', updateComboSaveLabel);
   document.getElementById('comboPhaseSeg').addEventListener('click', e=>{
     const b = e.target.closest('button[data-cphase]'); if(!b) return;
     combo.chain = false; playing = false; comboShow(Number(b.dataset.cphase)); updatePlayBtn();
   });
   document.getElementById('comboPhaseOff').addEventListener('click', comboExit);
   // PC: 오른쪽 편집 칸은 탭으로 하나씩 보여요(휴대폰은 위에서 아래로 모두)
+  // PC: 탭 안 내용을 작은 세부 탭으로 나눠 오른쪽 칸도 스크롤 없이 한 화면에 들어가요(휴대폰은 모두 위에서 아래로)
+  const SIM_SUBS = {
+    combo: [['pick','대형 고르기'],['save','조합표·저장'],['aim','위치·템포'],['who','선수·페이크'],['land','공 착지'],['apply','적용']],
+    pos: [],
+    vault: [['vault','불러오기'],['vsave','고쳐 저장'],['share','공유']]
+  };
+  const simSubPick = {combo:'pick', pos:'', vault:'vault'};
+  (function markSubs(){
+    const mark = (el, sub) => { if(el) el.dataset.sub = sub; };
+    document.querySelectorAll('#cardCombo > .combo-step, #comboSum, #cardCombo > .combo-actions').forEach(el=>mark(el,'pick'));
+    mark(document.getElementById('comboTableWrap'),'save'); mark(document.getElementById('comboSaveBox'),'save');
+    const groups = document.querySelectorAll('#customPanel > .fgroup');
+    if(groups[0]) [...groups[0].children].forEach(el=>mark(el, el.id==='atkWhoBox' ? 'who' : 'aim'));
+    [...groups].slice(1).forEach(el=>mark(el, el.classList.contains('fgroup-save') ? 'apply' : 'land'));
+    mark(document.getElementById('btnAttackInfoToggle'),'apply'); mark(document.getElementById('attackInfoPanel'),'apply');
+    [...document.getElementById('cardPresets').children].forEach(el=>mark(el, el.id==='shareFormationSection' ? 'share' : el.tagName==='H2' ? 'vh' : 'vault'));
+    const vs = document.getElementById('vaultSaveBox'); if(vs) mark(vs,'vsave');
+  })();
+  function renderSimSubTabs(){
+    const col = document.getElementById('simColumn'), tab = col.dataset.simtab || 'combo', bar = document.getElementById('simSubTabs');
+    const subs = SIM_SUBS[tab] || [];
+    if(!subs.some(x=>x[0]===simSubPick[tab])) simSubPick[tab] = subs.length ? subs[0][0] : '';
+    col.dataset.simsub = simSubPick[tab];
+    bar.innerHTML = subs.map(([k,l])=>`<button type="button" role="tab" data-simsub="${k}" class="${simSubPick[tab]===k?'active':''}" aria-selected="${simSubPick[tab]===k}">${l}</button>`).join('');
+    bar.hidden = !subs.length;
+  }
   document.getElementById('simTabs').addEventListener('click', e=>{
     const b = e.target.closest('button[data-simtab]'); if(!b) return;
     document.getElementById('simColumn').dataset.simtab = b.dataset.simtab;
     document.querySelectorAll('#simTabs button').forEach(x=>{ const on = x===b; x.classList.toggle('active', on); x.setAttribute('aria-selected', on); });
+    renderSimSubTabs();
   });
+  document.getElementById('simSubTabs').addEventListener('click', e=>{
+    const b = e.target.closest('button[data-simsub]'); if(!b) return;
+    const tab = document.getElementById('simColumn').dataset.simtab || 'combo';
+    simSubPick[tab] = b.dataset.simsub; renderSimSubTabs();
+  });
+  renderSimSubTabs();
   renderCombo();
 
+  // PC: 코트·재생 카드·편집 칸이 스크롤 없이 한 화면에 들어가도록 남은 화면 높이에 맞춰요
+  (function(){
+    const top = document.querySelector('#simColumn > .sim-top'); if(!top) return;
+    const fit = () => {
+      if(innerWidth < 900){ top.style.removeProperty('--sim-h'); return; }
+      const r = top.getBoundingClientRect(), y = r.top + scrollY;
+      const host = document.getElementById('desktopSplit') || document.getElementById('mainAppCol');
+      const below = host ? Math.max(0, host.getBoundingClientRect().bottom - r.bottom) : 24; // 코트 칸 아래 여백(카드 바깥 여백)만큼 빼서 페이지가 내려가지 않게
+      top.style.setProperty('--sim-h', Math.max(520, innerHeight - y - below - 2) + 'px');
+    };
+    addEventListener('resize', fit); fit();
+    if(window.ResizeObserver){ const ro = new ResizeObserver(()=>requestAnimationFrame(fit)); ro.observe(top); const bar = document.querySelector('.mode-seg-wrap'); if(bar) ro.observe(bar); } // 로그인 뒤 보이게 될 때·위 메뉴 높이가 바뀔 때
+    window.fitSimHeight = fit;
+  })();
   applyOrientation();
   requestAnimationFrame(tick);
 
@@ -7656,6 +7818,7 @@
       customBase: (comboLive && comboSnap) ? comboSnap.base : CUSTOM_BASE, customOppBase: CUSTOM_OPP_BASE,
       presets: presets,
       targetOverrides: TARGET_OVERRIDES, fakeTargetOverrides: FAKE_TARGET_OVERRIDES, ballOverrides: BALL_OVERRIDES,
+      comboEdits: COMBO_EDITS,
       attacks: JSON.parse(JSON.stringify(ATTACKS)), ourAttacks: JSON.parse(JSON.stringify(OUR_ATTACKS)),
       videoAnalysis: window.getVideoAnalysisState ? window.getVideoAnalysisState() : undefined
     };
@@ -7671,6 +7834,7 @@
       if(state.customOppBase) CUSTOM_OPP_BASE = state.customOppBase;
       if(state.presets) presets = state.presets;
       if(state.targetOverrides) TARGET_OVERRIDES = state.targetOverrides;
+      if(state.comboEdits && typeof state.comboEdits==='object') COMBO_EDITS = {rec: state.comboEdits.rec || {}, blk: state.comboEdits.blk || {}};
       if(state.fakeTargetOverrides) FAKE_TARGET_OVERRIDES = state.fakeTargetOverrides;
       if(state.ballOverrides) BALL_OVERRIDES = state.ballOverrides;
       if(state.attacks) Object.keys(state.attacks).forEach(k=>{ if(ATTACKS[k]) Object.assign(ATTACKS[k], state.attacks[k]); });
@@ -8146,7 +8310,7 @@
                  {drag:'.k-own2', to:[54,50], then:(el,sc)=>sc.querySelector('.k-zone').classList.add('hot')},
                  {wait:1500} ] },
       { title:'리시브·블로킹 대형을 조합해요',
-        text:'<b>대형 조합</b>에서 ① <b>리시브 대형</b>(3-4-1-1·3-2-3-1·3-5-1·2-6-1)과 ② <b>블로킹 대형</b>(6-3 ~ 1-8, 앞 숫자 = 네트 앞에서 막는 사람 수), ③ <b>상대 공격</b>을 고르고 <b>▶ 조합 재생</b>을 누르면 서브 리시브 → 블로킹을 이어서 보여 줘요. 고르기만 해서는 보관함 대형이 바뀌지 않고, <b>💾 저장</b>을 누르면 <b>대형 조합</b> 폴더에 대형 2개로 남아요.',
+        text:'<b>대형 조합</b>에서 ① <b>리시브 대형</b>(3-4-1-1·3-2-3-1·3-5-1·2-6-1)과 ② <b>블로킹 대형</b>(6-3 ~ 1-8, 앞 숫자 = 네트 앞에서 막는 사람 수), ③ <b>상대 공격</b>을 고르고 <b>▶ 조합 재생</b>을 누르면 서브 리시브 → 블로킹을 이어서 보여 줘요. 편집 줄의 <b>시작 위치·도착 위치</b>로 점을 끌면 고친 자리가 그 대형의 기본값이 되고, <b>조합 저장</b>에서 보관함 폴더를 골라 대형 2개로 저장해요.',
         scene:`<div class="mk-card"><div class="mk-lbl">1 리시브 대형</div>
           <div class="mk-row"><span class="mk-btn on k-r1">3-4-1-1</span><span class="mk-btn">3-2-3-1</span><span class="mk-btn">3-5-1</span><span class="mk-btn k-r2">2-6-1</span></div>
           <div class="mk-lbl">2 블로킹 대형</div>
