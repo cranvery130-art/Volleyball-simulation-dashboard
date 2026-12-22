@@ -391,6 +391,8 @@
   .vault-item small{ font-size:11px; color:var(--muted); line-height:1.25; width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .vault-item:hover{ border-color:var(--accent); }
   .vault-item.active{ border:2px solid var(--accent); background:var(--accent-soft, var(--panel-2)); padding:6px 8px; }
+  .vault-group{ grid-column:1/-1; font-size:11.5px; font-weight:800; color:var(--muted); margin:6px 2px 0; }
+  .vault-group:first-child{ margin-top:0; }
   .vault-empty{ grid-column:1/-1; font-size:12px; color:var(--muted); padding:6px 2px; }
   .vault-item-actions{ display:flex; align-items:center; gap:6px; margin-top:8px; }
   .vault-item-actions .vault-cur{ flex:1 1 auto; min-width:0; font-size:12px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -3719,7 +3721,7 @@
 <div class="sim-top">
     <div id="simStage">
       <div class="stage-top">
-        <div class="scenario-title-wrap" title="눌러서 공격 상황 바꾸기"><div class="scenario-title" id="scenarioTitle">상대 좌측(L) 오픈 공격</div><select id="scenarioTitlePick" class="scenario-title-pick" aria-label="공격 상황 고르기"></select></div>
+        <div class="scenario-title-wrap" title="눌러서 공격 상황 바꾸기"><div class="scenario-title" id="scenarioTitle">상대 레프트 공격</div><select id="scenarioTitlePick" class="scenario-title-pick" aria-label="공격 상황 고르기"></select></div>
         <div class="combo-phase" id="comboPhaseSeg" hidden role="group" aria-label="대형 조합 단계"><button type="button" data-cphase="0">① 서브 리시브</button><button type="button" data-cphase="1">② 블로킹</button><button type="button" id="comboPhaseOff" class="combo-phase-off" aria-label="조합 끄기" title="조합 끄고 원래 대형으로">✕</button></div>
       </div>
       <div class="court-wrap">
@@ -3952,23 +3954,23 @@
           <div class="field-note" style="margin:0 0 8px;" id="customSaveTarget">지금 코트에 보이는 공격 상황에 적용돼요.</div>
           <select id="customTargetSelect" style="display:none;">
             <optgroup label="상대 공격 → 우리 팀 수비">
-              <option value="L">상대 좌측(L) 오픈 공격</option>
+              <option value="L">상대 레프트 공격</option>
               <option value="C">상대 A속공</option>
-              <option value="R">상대 우측(R) 공격</option>
-              <option value="TIMEDIFF">시간차 공격 (페이크 포함)</option>
-              <option value="BACKSLIDE">백차 공격 (백슬라이드)</option>
-              <option value="BACKA">백A 공격 (백토스)</option>
+              <option value="R">상대 라이트 공격</option>
+              <option value="TIMEDIFF">상대 시간차 공격 (페이크 포함)</option>
+              <option value="BACKSLIDE">상대 백차 공격</option>
+              <option value="BACKA">상대 백A속공</option>
               <option value="BQ">상대 B속공</option>
               <option value="FRONT">상대 앞차 공격</option>
               <option value="SERVE">상대 서브 → 우리 리시브</option>
             </optgroup>
             <optgroup label="우리 팀 공격 → 리시브·토스 커버">
-              <option value="OUR_L">좌측(L) 공격 시 커버</option>
+              <option value="OUR_L">레프트 공격 시 커버</option>
               <option value="OUR_C">A속공 시 커버</option>
-              <option value="OUR_R">우측(R) 공격 시 커버</option>
+              <option value="OUR_R">라이트 공격 시 커버</option>
               <option value="OUR_TIMEDIFF">시간차 공격 시 커버</option>
               <option value="OUR_BACKSLIDE">백차 공격 시 커버</option>
-              <option value="OUR_BACKA">백A 공격 시 커버</option>
+              <option value="OUR_BACKA">백A속공 시 커버</option>
             </optgroup>
           </select>
           <div class="btn-row" style="margin-top:8px;">
@@ -4016,7 +4018,7 @@
         <button class="btn" id="btnPresetInfoToggle" style="width:100%; margin-top:10px;">ℹ️ 참고사항 ▾</button>
         <div id="presetInfoPanel" class="note-box" style="display:none; margin-top:8px;">
           <p style="margin:0 0 8px;"><b>공격 상황 바꾸기</b> — 코트 위 <b>제목</b>(▾)을 눌러 공격 상황(상대 공격·우리 공격 → 레프트·앞차·백차·라이트·B속공·시간차·A 속공·백A, 상대 공격 쪽에는 서브도 있어요)을 고르면 지금 고른 폴더의 그 상황 대형(없으면 "시나리오별 대형" 폴더의 저장본, 그것도 없으면 "기본 대형(3인블로킹 기준)" 폴더의 대형)이 자동으로 불러와져요.</p>
-          <p style="margin:0 0 8px;"><b>📂 대형 보관함</b> — 폴더 칸 하나가 불러올 목록이자 저장할 곳이에요. 대형 버튼을 누르면 바로 불러오고, 고친 뒤 이름을 그대로 두면 <b>💾 덮어쓰기</b>, 하나 더 남기려면 <b>➕ 새 이름으로</b>를 눌러요. 폴더째 이름 바꾸기·복사·삭제와 💡 Tip은 <b>⋯ 폴더</b>에 있어요. 이름은 Tip의 머리말로 정리하면 찾기 쉬워요.</p>
+          <p style="margin:0 0 8px;"><b>📂 대형 보관함</b> — 폴더 칸 하나가 불러올 목록이자 저장할 곳이에요. 대형은 <b>상대가 공격할 때</b>·<b>우리가 공격할 때</b>로 나뉘어 보이고, 버튼을 누르면 바로 불러오고, 고친 뒤 이름을 그대로 두면 <b>💾 덮어쓰기</b>, 하나 더 남기려면 <b>➕ 새 이름으로</b>를 눌러요. 폴더째 이름 바꾸기·복사·삭제와 💡 Tip은 <b>⋯ 폴더</b>에 있어요. 이름은 Tip의 머리말로 정리하면 찾기 쉬워요.</p>
           <p style="margin:0 0 8px;"><b>전술별 대형</b> — 같은 공격 옵션이라도 이름을 달리해 저장하면 대형마다 도착 위치·공격 과정이 따로 저장돼요. 고친 뒤 저장하지 않고 다른 전술을 불러오면 저장할지 물어봐요.</p>
         </div>
       </div>
@@ -4882,23 +4884,23 @@
   // so their own LEFT appears on screen-RIGHT from our top-down viewing angle.
   // Each attacker/decoy/setter is an explicit opponent dot id so their run-up is always visible and deliberate.
   const ATTACKS = {
-    L:{ label:'상대 좌측(L) 오픈 공격', flavor:'세터가 왼쪽으로 공을 올려주면 레프트가 크게 도움닫기를 하는 오픈 공격이에요. 타이밍이 비교적 일정해서 수비 대형을 갖출 시간이 있어요.',
+    L:{ label:'상대 레프트 공격', flavor:'세터가 왼쪽으로 공을 올려주면 레프트가 크게 도움닫기를 하는 오픈 공격이에요. 타이밍이 비교적 일정해서 수비 대형을 갖출 시간이 있어요.',
         x:320, pos:'LEFT', attackerOpp:'f', approachFrom:[300,246], contact:[320,320], setterPos:'SETTER', setterOpp:'e', duration:3000,
         timing:{approach:0.34,peak:0.48,land:0.6,ballStart:0.48,ballEnd:0.7} },
     C:{ label:'상대 A속공', flavor:'세터가 짧고 빠르게 붙여 올려주면 센터 선수가 뒤에서부터 달려들어와 때리는 속공이에요. 타이밍이 매우 빨라 블로킹 타이밍을 맞추기 어려워요.',
         x:200, pos:'QA', attackerOpp:'e', approachFrom:[200,238], contact:[200,318], setterPos:'SETTER', setterOpp:'e', duration:2100,
         timing:{approach:0.3,peak:0.44,land:0.56,ballStart:0.44,ballEnd:0.62} },
-    R:{ label:'상대 우측(R) 공격', flavor:'세터가 오른쪽으로 공을 올려주면 라이트가 공격하는 상황이에요. 원리는 왼쪽 공격과 같지만 좌우가 반대예요.',
+    R:{ label:'상대 라이트 공격', flavor:'세터가 오른쪽으로 공을 올려주면 라이트가 공격하는 상황이에요. 원리는 왼쪽 공격과 같지만 좌우가 반대예요.',
         x:80, pos:'RIGHT', attackerOpp:'d', approachFrom:[100,246], contact:[80,320], setterPos:'SETTER', setterOpp:'e', duration:3000,
         timing:{approach:0.34,peak:0.48,land:0.6,ballStart:0.48,ballEnd:0.7} },
-    TIMEDIFF:{ label:'시간차 공격', flavor:'속공 담당 선수가 먼저 네트 앞에 붙어 속공을 하는 척 블로커를 속이고, 세터가 공을 늦게 붙잡고 있다가 뒤에 있던 다른 선수에게 한 박자 늦게 올려줘서 시간차로 공격해요. 블로커가 먼저 속공 쪽으로 반응했다가 뒤늦게 자리를 고쳐야 해요.',
+    TIMEDIFF:{ label:'상대 시간차 공격', flavor:'속공 담당 선수가 먼저 네트 앞에 붙어 속공을 하는 척 블로커를 속이고, 세터가 공을 늦게 붙잡고 있다가 뒤에 있던 다른 선수에게 한 박자 늦게 올려줘서 시간차로 공격해요. 블로커가 먼저 속공 쪽으로 반응했다가 뒤늦게 자리를 고쳐야 해요.',
         x:260, pos:'FRONTSLIDE', attackerOpp:'e', approachFrom:[228,238], contact:[260,320], fakePos:'QA', fakeOpp:'b', fakeContact:[200,320],
         setterPos:'SETTER', setterOpp:'e', duration:4400,
         timing:{approach:0.66,peak:0.78,land:0.88,ballStart:0.78,ballEnd:0.94} },
-    BACKSLIDE:{ label:'백차 공격 (백슬라이드)', flavor:'세터가 공을 띄워주면 반대쪽에 있던 선수가 세터 뒤로 길게 미끄러지듯 대각선으로 이동해 때리는 백차(백슬라이드) 공격이에요. 이동 거리가 길어 타이밍을 읽기 어려워요.',
+    BACKSLIDE:{ label:'상대 백차 공격', flavor:'세터가 공을 띄워주면 반대쪽에 있던 선수가 세터 뒤로 길게 미끄러지듯 대각선으로 이동해 때리는 백차(백슬라이드) 공격이에요. 이동 거리가 길어 타이밍을 읽기 어려워요.',
         x:140, pos:'BACKSLIDE', attackerOpp:'f', approachFrom:[220,214], contact:[140,320], setterPos:'SETTER', setterOpp:'e', duration:2500,
         timing:{approach:0.36,peak:0.5,land:0.62,ballStart:0.5,ballEnd:0.7} },
-    BACKA:{ label:'백A 공격 (백토스)', flavor:'템포는 A퀵과 똑같이 빠르지만, 세터가 몸이 향한 방향과 반대로 등 뒤로 짧게 띄우는 "백토스"를 올려 그 뒤쪽에서 때리는 공격이에요. 세터의 등 뒤에서 공이 오기 때문에 블로커는 훨씬 더 빠르게 반응해야 해요.',
+    BACKA:{ label:'상대 백A속공', flavor:'템포는 A퀵과 똑같이 빠르지만, 세터가 몸이 향한 방향과 반대로 등 뒤로 짧게 띄우는 "백토스"를 올려 그 뒤쪽에서 때리는 공격이에요. 세터의 등 뒤에서 공이 오기 때문에 블로커는 훨씬 더 빠르게 반응해야 해요.',
         x:170, pos:'QBACKA', attackerOpp:'a', approachFrom:[145,320], contact:[170,320], setterPos:'SETTER', setterOpp:'b', backToss:true, duration:1750,
         timing:{approach:0.32,peak:0.44,land:0.56,ballStart:0.44,ballEnd:0.64} },
     // TJ 12-21: 상대 공격 옵션을 네트 왼쪽부터 레프트·B속공·앞차·시간차·A속공·백A·백차·라이트 순서로(C속공은 TJ가 뺌)(코트 x는 화면 기준, 상대 왼쪽 = 화면 오른쪽)
@@ -4922,12 +4924,12 @@
   // ---------- our attack scenarios (we face up toward the net, so our own left = screen-left) ----------
   // phase.pass: back-row receive -> setter finishes; phase.toss: setter -> attacker (set) finishes; phase.hit: attacker contact -> flight finishes.
   const OUR_ATTACKS = {
-    OUR_L:{ label:'좌측(L) 공격 시 커버', flavor:'뒤에서 리시브를 받은 공이 세터에게 연결되는 동안 1선의 레프트가 네트에서 한 걸음 물러나 도움닫기를 준비하고, 세터의 토스에 맞춰 다시 네트로 달려들어와 공격하는 상황이에요.', x:80, duration:3000, phase:{pass:0.18,toss:0.44,hit:0.76}, pos:'LEFT', approachOffset:[-18,95] },
+    OUR_L:{ label:'레프트 공격 시 커버', flavor:'뒤에서 리시브를 받은 공이 세터에게 연결되는 동안 1선의 레프트가 네트에서 한 걸음 물러나 도움닫기를 준비하고, 세터의 토스에 맞춰 다시 네트로 달려들어와 공격하는 상황이에요.', x:80, duration:3000, phase:{pass:0.18,toss:0.44,hit:0.76}, pos:'LEFT', approachOffset:[-18,95] },
     OUR_C:{ label:'A속공 시 커버', flavor:'뒤에서 리시브를 받은 공이 세터에게 연결되고, 세터가 센터에게 짧고 빠르게 속공을 올리는 상황이에요.', x:200, duration:2200, phase:{pass:0.2,toss:0.4,hit:0.68}, pos:'QA', approachOffset:[0,40] },
-    OUR_R:{ label:'우측(R) 공격 시 커버', flavor:'뒤에서 리시브를 받은 공이 세터에게 연결되는 동안 1선의 라이트가 네트에서 한 걸음 물러나 도움닫기를 준비하고, 세터의 토스에 맞춰 다시 네트로 달려들어와 공격하는 상황이에요.', x:320, duration:3000, phase:{pass:0.18,toss:0.44,hit:0.76}, pos:'RIGHT', approachOffset:[18,95] },
+    OUR_R:{ label:'라이트 공격 시 커버', flavor:'뒤에서 리시브를 받은 공이 세터에게 연결되는 동안 1선의 라이트가 네트에서 한 걸음 물러나 도움닫기를 준비하고, 세터의 토스에 맞춰 다시 네트로 달려들어와 공격하는 상황이에요.', x:320, duration:3000, phase:{pass:0.18,toss:0.44,hit:0.76}, pos:'RIGHT', approachOffset:[18,95] },
     OUR_TIMEDIFF:{ label:'시간차 공격 시 커버', flavor:'뒤에서 리시브를 받은 공이 세터에게 연결된 뒤, 우리 팀이 속공을 하는 척 상대를 속이고 다른 선수가 한 박자 늦게 시간차로 공격하는 상황이에요.', x:140, fakeX:200, duration:4200, phase:{pass:0.14,toss:0.62,hit:0.86}, pos:'FRONTSLIDE', approachOffset:[30,55] },
     OUR_BACKSLIDE:{ label:'백차 공격 시 커버', flavor:'뒤에서 리시브를 받은 공이 세터에게 연결되고, 세터 뒤로 미끄러지듯 이동한 선수가 백차(백슬라이드) 공격을 하는 상황이에요.', x:260, duration:2400, phase:{pass:0.16,toss:0.42,hit:0.72}, pos:'BACKSLIDE', approachOffset:[-75,45] },
-    OUR_BACKA:{ label:'백A 공격 시 커버', flavor:'뒤에서 리시브를 받은 공이 세터에게 연결되고, 세터가 등 뒤로 백토스를 올려 그 뒤쪽에서 짧고 빠르게 백A 공격을 하는 상황이에요.', x:170, duration:2100, phase:{pass:0.16,toss:0.38,hit:0.66}, pos:'QBACKA', approachOffset:[22,35] }
+    OUR_BACKA:{ label:'백A속공 시 커버', flavor:'뒤에서 리시브를 받은 공이 세터에게 연결되고, 세터가 등 뒤로 백토스를 올려 그 뒤쪽에서 짧고 빠르게 백A 공격을 하는 상황이에요.', x:170, duration:2100, phase:{pass:0.16,toss:0.38,hit:0.66}, pos:'QBACKA', approachOffset:[22,35] }
   };
 
 
@@ -5480,9 +5482,28 @@
   const SCEN_LABEL = {};
   Object.keys(ATTACKS).forEach(k=>SCEN_LABEL[k]=ATTACKS[k].label);
   Object.keys(OUR_ATTACKS).forEach(k=>SCEN_LABEL[k]=OUR_ATTACKS[k].label);
-  // TJ 12-21: '상대 중앙(C) 속공' → '상대 A속공'. 예전 이름으로 저장된 시나리오별 대형도 같은 상황으로 찾아요
-  const SCEN_OLD_LABEL = {C:'상대 중앙(C) 속공', OUR_C:'중앙(C) 속공 시 커버', BACKA:'빽A 공격 (빽토스)', BACKSLIDE:'빽차 공격 (백슬라이드)', OUR_BACKA:'빽A 공격 시 커버', OUR_BACKSLIDE:'빽차 공격 시 커버'}; // 우리 쪽도 A속공으로, 빽 → 백으로 이름을 맞춤(TJ 12-21)
-  const scenNameIs = (name, key) => name===SCEN_LABEL[key] || (SCEN_OLD_LABEL[key] && name===SCEN_OLD_LABEL[key]);
+  // TJ 12-21·12-22: 상황 이름을 상황별 대형의 상대 공격 칩(레프트·앞차·백차·라이트·B속공·시간차·A속공·백A속공)에 맞췄어요.
+  // 예전 이름으로 저장된 대형·방도 같은 상황으로 찾고, 보관함 이름도 새 이름으로 바꿔요(migrateScenNames)
+  const SCEN_OLD_LABEL = {
+    L:['상대 좌측(L) 오픈 공격','상대 좌측(L) 공격','상대 좌측(L) 오픈 공격 대비'], R:['상대 우측(R) 공격'], C:['상대 중앙(C) 속공'],
+    TIMEDIFF:['시간차 공격'], BACKSLIDE:['백차 공격 (백슬라이드)','빽차 공격 (백슬라이드)'], BACKA:['백A 공격 (백토스)','빽A 공격 (빽토스)'],
+    OUR_L:['좌측(L) 공격 시 커버'], OUR_R:['우측(R) 공격 시 커버'], OUR_C:['중앙(C) 속공 시 커버'],
+    OUR_BACKSLIDE:['빽차 공격 시 커버'], OUR_BACKA:['백A 공격 시 커버','빽A 공격 시 커버']
+  };
+  const scenNameIs = (name, key) => name===SCEN_LABEL[key] || !!(SCEN_OLD_LABEL[key] && SCEN_OLD_LABEL[key].includes(name));
+  // 보관함에서 예전 상황 이름 그대로인 대형은 새 이름으로 바꿔요(같은 폴더에 새 이름이 이미 있으면 그대로 둬요). 바꾼 게 있으면 true
+  function migrateScenNames(list){
+    let changed = false;
+    (list||[]).forEach(p=>{
+      if(!p || !p.name) return;
+      const key = Object.keys(SCEN_OLD_LABEL).find(k=>SCEN_OLD_LABEL[k].includes(p.name)); if(!key) return;
+      if(p.scenario && p.scenario!==key) return; // 다른 상황에 쓴 이름이면 사용자가 붙인 이름이라 그대로 둬요
+      const nm = SCEN_LABEL[key];
+      if(list.some(q=>q!==p && q.name===nm && (q.folder||'')===(p.folder||''))) return;
+      p.name = nm; if(!p.scenario) p.scenario = key; changed = true;
+    });
+    return changed;
+  }
 
   const PRESET_SCENARIO_FOLDER = '시나리오별 대형';
   // 코드 없이 쓰는 로컬 모드는 혼자 쓰니 개설자와 같아요. (accessLevel/roomCode는 더 아래에서 선언돼서, 시작 직후 첫 그리기 때는 아직 접근할 수 없어요)
@@ -5537,7 +5558,7 @@
   });
 
   // 공격 상황 짧은 이름(저장 줄 '공격 옵션 목록'에서도 써요)
-  const ATTACK_OPT_LABEL = {L:'레프트', BQ:'B 속공', FRONT:'앞차', C:'A 속공', R:'라이트', TIMEDIFF:'시간차(앞차)', BACKSLIDE:'백차', BACKA:'백A', SERVE:'서브'};
+  const ATTACK_OPT_LABEL = {L:'레프트', BQ:'B속공', FRONT:'앞차', C:'A속공', R:'라이트', TIMEDIFF:'시간차', BACKSLIDE:'백차', BACKA:'백A속공', SERVE:'서브'}; // TJ 12-22: 상황별 대형 상대 공격 칩과 같은 이름
   function updateTexts(){
     document.getElementById('scenarioTitle').textContent = SCEN_LABEL[scenario];
     document.getElementById('scenarioTitlePick').value = scenario;
@@ -6157,11 +6178,15 @@
     let items;
     if(q) items = presets.filter(p=>(p.name||'').toLowerCase().includes(q) || (p.folder||'').toLowerCase().includes(q));
     else items = presets.filter(p=>(p.folder||'')===folder);
-    list.innerHTML = items.length ? items.map(p=>{
+    // TJ 12-22: 상대 공격 상황(우리 수비)과 우리 공격(커버)으로 나눠 보여줘요. 상황이 없는 대형은 맨 아래 '그 밖'
+    const grpOf = p => { const k = resolveScenarioForPreset(p); return !k ? 2 : OUR_ATTACKS[k] ? 1 : 0; };
+    const GRP_NAME = ['🛡️ 상대가 공격할 때 (우리 수비)', '⚔️ 우리가 공격할 때 (커버)', '그 밖'];
+    const groups = [0,1,2].map(g=>items.filter(p=>grpOf(p)===g)).map((arr,g)=>arr.length ? `<div class="vault-group">${GRP_NAME[g]}</div>` + arr.map(p=>{
       const sc = scenName(p), scen = sc && sc!==p.name ? sc : ''; // 이름이 공격 상황과 같으면 한 번만 보여줘요
       const sub = q ? `${p.folder ? '📁 '+p.folder : '폴더 없음'}${scen ? ' · '+scen : ''}` : scen;
       return `<button type="button" class="vault-item${p===activePreset?' active':''}" data-i="${presets.indexOf(p)}" title="${vEsc((p.folder?p.folder+' / ':'')+p.name)} — 누르면 불러와요"><b>${vEsc(p.name)}</b>${sub ? `<small>${vEsc(sub)}</small>` : ''}</button>`;
-    }).join('') : `<div class="vault-empty">${q ? '찾는 대형이 없어요.' : creating ? '새 폴더예요. 아래에 이름을 적고 저장하면 이 폴더에 들어가요.' : '이 폴더에는 대형이 없어요. 코트를 맞춘 뒤 아래에서 저장해요.'}</div>`;
+    }).join('') : '');
+    list.innerHTML = items.length ? groups.join('') : `<div class="vault-empty">${q ? '찾는 대형이 없어요.' : creating ? '새 폴더예요. 아래에 이름을 적고 저장하면 이 폴더에 들어가요.' : '이 폴더에는 대형이 없어요. 코트를 맞춘 뒤 아래에서 저장해요.'}</div>`;
     const a = activePreset && presets.includes(activePreset) ? activePreset : null;
     document.getElementById('vaultCur').textContent = a ? `불러온 대형: ${a.folder ? a.folder+' / ' : ''}${a.name}` : '불러온 대형 없음';
     document.getElementById('vaultItemActions').hidden = !a;
@@ -8020,7 +8045,9 @@
       if(state.attacks) Object.keys(state.attacks).forEach(k=>{ if(ATTACKS[k]) Object.assign(ATTACKS[k], state.attacks[k]); });
       if(state.ourAttacks) Object.keys(state.ourAttacks).forEach(k=>{ if(OUR_ATTACKS[k]) Object.assign(OUR_ATTACKS[k], state.ourAttacks[k]); });
       // 예전 이름으로 저장된 방도 새 이름(상대 A속공·A속공 시 커버·백A·백차)으로 보여요
-      Object.keys(SCEN_OLD_LABEL).forEach(k=>{ const a = ATTACKS[k] || OUR_ATTACKS[k]; if(a && a.label===SCEN_OLD_LABEL[k]) a.label = SCEN_LABEL[k]; });
+      // 상황 이름은 코드가 정해요: 예전 이름으로 저장된 방도 새 이름(상황별 대형 칩과 같은 이름)으로 보이고, 보관함의 예전 이름 대형도 바꿔요
+      Object.keys(SCEN_LABEL).forEach(k=>{ const a = ATTACKS[k] || OUR_ATTACKS[k]; if(a) a.label = SCEN_LABEL[k]; });
+      if(migrateScenNames(presets) && typeof scheduleAutoSave==='function') try{ scheduleAutoSave(); }catch(err){}
       IDS.forEach(id=>current[id]=CUSTOM_BASE[id].slice());
       if(state.videoAnalysis){
         if(window.applyVideoAnalysisState) window.applyVideoAnalysisState(state.videoAnalysis);
@@ -8432,8 +8459,8 @@
                  {fn:sc=>{ const d=sc.querySelector('.k-own1'); d.textContent='민수'; d.classList.add('pulse'); }}, {wait:1200} ] },
       { title:'공격 상황을 골라요',
         text:'코트 위 <b>제목</b>(▾)을 누르면 상대 공격 8가지·상대 서브, 우리 공격 6가지 중에서 바로 고를 수 있어요. <b>상대 서브</b>는 서브 위치(공격 위치 버튼)·서브 속도(템포)·착지 칸을 고르면, 우리 팀이 서브 리시브 대형에서 받는 선수·세터·공격 준비 자리로 움직여요. 고른 상황에 대형이 저장돼요.',
-        scene:`<div style="position:relative;"><div class="mk-title k-title">상대 좌측(L) 오픈 공격 ▾</div>
-          <div class="mk-drop k-drop"><div class="mk-opt on">상대 좌측(L) 오픈 공격</div><div class="mk-opt k-opt">상대 A속공</div><div class="mk-opt">상대 우측(R) 공격</div><div class="mk-opt">좌측(L) 공격 시 커버</div></div></div>${fullCourt()}`,
+        scene:`<div style="position:relative;"><div class="mk-title k-title">상대 레프트 공격 ▾</div>
+          <div class="mk-drop k-drop"><div class="mk-opt on">상대 레프트 공격</div><div class="mk-opt k-opt">상대 A속공</div><div class="mk-opt">상대 라이트 공격</div><div class="mk-opt">레프트 공격 시 커버</div></div></div>${fullCourt()}`,
         script:[ {click:'.k-title', then:(el,sc)=>sc.querySelector('.k-drop').classList.add('show')},
                  {click:'.k-opt', then:(el,sc)=>{ sc.querySelectorAll('.mk-opt').forEach(o=>o.classList.toggle('on', o===el)); }},
                  {wait:300}, {fn:sc=>{ sc.querySelector('.k-drop').classList.remove('show'); sc.querySelector('.k-title').textContent='상대 A속공 ▾'; }}, {wait:1400} ] },
@@ -8486,7 +8513,7 @@
                  {type:'.k-name', text:'리시브 대형 A'},
                  {click:'.k-save', then:(el,sc)=>sc.querySelector('.k-toast').classList.add('show')}, {wait:1500} ] },
       { title:'불러와서 고쳐요',
-        text:'<b>📂 대형 보관함</b>에서 폴더를 고르고 대형 버튼을 눌러 불러오고(<b>⋯ 폴더</b>에서 폴더째 이름 바꾸기·복사·삭제를 할 수 있어요. 복사하면 새 팀 대형의 바탕으로 쓸 수 있어요), 필요하면 코트 아래 재생 카드의 <b>편집</b> 줄에서 시작 위치나 도착 위치를 고른 뒤 도트를 끌어 옮겨요(처음에 끔 상태로 도트를 누르면 쓰는 법이 짧은 안내창으로 떠요. “다시 보지 않기”를 고르면 더 안 떠요)(상대팀 도트도 우리 팀처럼 옮겨져요. 상대 공격수 동선만 공격 과정으로 정해요). 편집 대상·반응 위치는 <b>⚙️ 고급 옵션</b>에 있어요. 네트 앞 블로킹 존에 놓아야 블로킹으로 인식돼요. 다 옮긴 뒤 <b>끔</b>으로 돌려야 ▶ 재생 버튼이 눌러져요. 고친 대형은 같은 카드의 <b>💾 덮어쓰기</b>로 바로 저장하거나, 보관함의 <b>➕ 새 이름으로</b> 하나 더 남겨요.',
+        text:'<b>📂 대형 보관함</b>에서 폴더를 고르고 대형 버튼(상대가 공격할 때·우리가 공격할 때로 나뉘어 있어요)을 눌러 불러오고(<b>⋯ 폴더</b>에서 폴더째 이름 바꾸기·복사·삭제를 할 수 있어요. 복사하면 새 팀 대형의 바탕으로 쓸 수 있어요), 필요하면 코트 아래 재생 카드의 <b>편집</b> 줄에서 시작 위치나 도착 위치를 고른 뒤 도트를 끌어 옮겨요(처음에 끔 상태로 도트를 누르면 쓰는 법이 짧은 안내창으로 떠요. “다시 보지 않기”를 고르면 더 안 떠요)(상대팀 도트도 우리 팀처럼 옮겨져요. 상대 공격수 동선만 공격 과정으로 정해요). 편집 대상·반응 위치는 <b>⚙️ 고급 옵션</b>에 있어요. 네트 앞 블로킹 존에 놓아야 블로킹으로 인식돼요. 다 옮긴 뒤 <b>끔</b>으로 돌려야 ▶ 재생 버튼이 눌러져요. 고친 대형은 같은 카드의 <b>💾 덮어쓰기</b>로 바로 저장하거나, 보관함의 <b>➕ 새 이름으로</b> 하나 더 남겨요.',
         scene:`<div class="mk-row"><span class="mk-lbl">편집</span><span class="mk-btn">끔</span><span class="mk-btn k-start">시작 위치</span><span class="mk-btn k-end">도착 위치</span></div>${fullCourt()}`,
         script:[ {click:'.k-end', then:el=>el.classList.add('on')},
                  {drag:'.k-own2', to:[54,50], then:(el,sc)=>sc.querySelector('.k-zone').classList.add('hot')},
