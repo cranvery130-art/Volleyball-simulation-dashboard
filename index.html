@@ -54,6 +54,15 @@
   .combo-save input[type=text], .combo-save select{ font-size:16px; }
   .combo-save select, #comboFolderNew{ width:100%; min-height:44px; margin:4px 0 6px; padding:0 10px; border-radius:var(--radius-md); border:1px solid var(--border-2); background:var(--panel-2); color:var(--text); font-family:inherit; }
   #comboFolderNew[hidden]{ display:none; }
+  .qe-info{ display:none; }
+  @media (min-width:900px){
+    .qe-info{ position:absolute; top:4px; right:4px; width:20px; height:20px; border-radius:50%; border:1px solid currentColor; display:inline-flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; font-style:normal; line-height:1; opacity:.75; cursor:pointer; }
+    .qe-info:hover, .qe-info:focus-visible{ opacity:1; }
+  }
+  .qe-pop{ position:absolute; z-index:60; width:280px; max-width:calc(100vw - 16px); padding:12px 30px 12px 14px; background:var(--panel); color:var(--text); border:1px solid var(--border-2); border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,.14); font-size:13px; line-height:1.5; }
+  .qe-pop b.t{ display:block; font-size:14px; margin-bottom:4px; color:var(--navy, var(--accent-2)); }
+  .qe-pop .x{ position:absolute; top:4px; right:6px; width:28px; height:28px; border:0; background:none; font-size:18px; line-height:1; cursor:pointer; color:var(--text-dim); }
+  .qe-pop p{ margin:0 0 6px; } .qe-pop p:last-child{ margin:0; color:var(--text-dim); font-size:12px; }
   .tl-ball-btn{ display:none; flex-direction:column; align-items:center; justify-content:center; min-height:56px; padding:6px 4px; border:1px dashed var(--accent); border-radius:12px; background:var(--panel); color:var(--text); font:inherit; font-size:12.5px; font-weight:700; line-height:1.25; cursor:pointer; word-break:keep-all; }
   .tl-ball-btn[aria-pressed="true"]{ border-style:solid; background:var(--accent); border-color:var(--accent); color:#fff; }
   @media (min-width:900px){
@@ -143,38 +152,30 @@
     #customPanel .field-note{ font-size:12px; line-height:1.45; }
     /* 재생 카드를 코트 양옆 빈칸으로(TJ 12-21 B안): 왼쪽 = ▶·⟲, 오른쪽 = 편집 단추. 코트를 가리지 않고 코트가 더 커져요 */
     /* TJ 12-21: ▶·⟲도 오른쪽 칸 '끔' 위로 옮겨 왼쪽 칸을 없애고 코트를 키워요. 도착 위치 아래 '공 착지·적용'은 공격 과정 탭에서만 */
-    /* TJ 12-22: 코트 칸은 코트 너비만큼만(양옆 빈칸 없앰), 남는 너비는 오른쪽 단추 칸에 줘서 단추를 여유 있게. --court-col은 스크립트가 코트 높이로 계산해요 */
-    #simStage{ display:grid; grid-template-columns:var(--court-col, minmax(0,1fr)) minmax(124px,1fr); grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto; column-gap:10px; }
-    #simStage .stage-top{ grid-column:1 / -1; grid-row:1; }
-    #simStage .court-wrap{ grid-column:1; grid-row:2 / 7; }
-    #simStage .timeline-bar{ display:contents; }
-    /* TJ 12-22: ▶·⟲를 한 줄에 나란히(▶ 넓게, ⟲ 작게). 두 단추 묶음(최대 168px)을 칸 가운데에 두고 margin으로 왼쪽·오른쪽에 붙여요 */
-    #simStage #btnPlay{ grid-column:2; grid-row:2; width:min(106px, calc(100% - 62px)); height:56px; justify-self:center; margin:6px 62px 16px 0; border-radius:28px; font-size:22px; }
-    #simStage #btnReset{ grid-column:2; grid-row:2; width:56px; height:56px; justify-self:center; margin:6px 0 16px min(112px, calc(100% - 56px)); border-radius:50%; font-size:20px; }
-    #simStage #btnSimBall{ grid-column:2; grid-row:5; justify-self:center; width:min(100%, 168px); min-height:60px; margin-top:14px; font-size:13.5px; }
-    @media (min-width:1100px){ #simStage #btnSimBall{ flex-direction:row; font-size:14px; } } /* 칸이 넓으면 '공 착지·적용' 한 줄 */
-    #simColumn[data-simtab="combo"][data-simsub="proc"] #btnSimBall, #simColumn[data-simtab="combo"][data-simsub="ball"] #btnSimBall{ display:flex; }
-    #simStage .timeline-bar .tl-mid{ grid-column:2; grid-row:6; min-height:0; display:flex; flex-direction:column; align-items:center; gap:8px; padding:12px 0 4px; }
-    #simStage .timeline-bar .tl-phase{ margin:0; font-size:11.5px; line-height:1.35; text-align:center; word-break:keep-all; }
-    #simStage #timeline{ writing-mode:vertical-lr; flex:1 1 0; min-height:60px; width:28px; margin:0; }
-    #simStage #quickEditSeg{ grid-column:2; grid-row:4; align-self:start; justify-self:center; width:min(100%, 168px); display:flex; flex-direction:column; gap:10px; border:0; padding:4px 0 0; margin:0; background:none; box-shadow:none; }
-    #simStage #quickEditSeg .qe-label{ display:block; font-size:12px; color:var(--text-dim); text-align:center; }
-    #simStage #quickEditSeg button, body.ys-mode #simStage #quickEditSeg button{ flex:none; width:100%; min-height:60px; font-size:14px; padding:6px 4px; border:1px solid var(--border-2); border-radius:12px; background:var(--panel); color:var(--text); white-space:normal; }
+    /* TJ 12-22: PC는 코트를 가로로 눕히고(우리 팀 오른쪽), 코트 바로 위 한 줄에 ▶·⟲·편집(끔·시작 위치·도착 위치)·공 착지·적용 단추를 모아요.
+       시작·도착 위치 안내는 단추 안 ⓘ 참고사항 창으로(편집 줄 아래에는 초기화·저장만) */
+    #simStage{ display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto auto minmax(0,1fr); row-gap:8px; }
+    #simStage .stage-top{ grid-column:1; grid-row:1; margin-bottom:0; }
+    #simStage .timeline-bar{ grid-column:1; grid-row:2; display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0; padding:8px 10px; border:1px solid var(--border); border-radius:var(--radius-lg); background:var(--panel); }
+    #simStage #btnPlay{ flex:none; width:56px; height:52px; margin:0; border-radius:26px; font-size:22px; }
+    #simStage #btnReset{ flex:none; width:46px; height:46px; margin:0; border-radius:50%; font-size:18px; }
+    #simStage #quickEditSeg{ flex:1 1 auto; display:flex; flex-direction:row; flex-wrap:nowrap; align-items:center; gap:6px; margin:0; padding:0 0 0 10px; border:0; border-left:1px solid var(--border); border-radius:0; background:none; box-shadow:none; }
+    #simStage #quickEditSeg .qe-label{ display:block; flex:none; font-size:12px; color:var(--text-dim); white-space:nowrap; }
+    #simStage #quickEditSeg button, body.ys-mode #simStage #quickEditSeg button{ position:relative; flex:1 1 0; width:auto; min-height:48px; font-size:14px; padding:6px 22px 6px 8px; border:1px solid var(--border-2); border-radius:10px; background:var(--panel); color:var(--text); white-space:nowrap; }
+    #simStage #quickEditSeg button[data-mode="off"]{ padding-right:8px; }
     #simStage #quickEditSeg button + button{ border-left:1px solid var(--border-2); }
     #simStage #quickEditSeg button::after{ display:none; }
     #simStage #quickEditSeg button.active, body.ys-mode #simStage #quickEditSeg button.active{ background:var(--navy, var(--accent-2)); border-color:var(--navy, var(--accent-2)); color:#fff; }
-    #simStage .stage-legend{ grid-column:2; grid-row:6; align-self:end; display:flex; flex-direction:column; gap:5px; margin:0; padding:8px 0 4px; border-top:1px solid var(--border); font-size:11px; line-height:1.3; }
-    #simStage .stage-legend .row{ align-items:flex-start; white-space:normal; }
-    #simStage .stage-legend .row > span{ flex:none; margin-top:2px; }
-    /* 편집 중: 안내·초기화·저장은 오른쪽 칸 편집 단추 아래로(코트를 줄이지 않아요) */
-    #simStage #editModeSection{ grid-column:2; grid-row:6; align-self:start; justify-self:center; width:min(100%, 168px); margin:14px 0 0; padding:0; border:0; display:flex; flex-direction:column; gap:6px; min-width:0; }
+    #simStage #btnSimBall{ flex:none; flex-direction:row; min-height:48px; padding:6px 14px; margin:0; font-size:14px; }
+    #simColumn[data-simtab="combo"][data-simsub="proc"] #btnSimBall, #simColumn[data-simtab="combo"][data-simsub="ball"] #btnSimBall{ display:flex; }
+    #simStage .court-wrap{ grid-column:1; grid-row:3; align-self:start; min-height:0; padding:8px; }
+    #simStage svg#court{ width:100%; height:auto; max-width:100%; max-height:none; }
+    /* 편집 중: 초기화·저장 줄은 단추 줄 아래로 펼쳐요(안내 글은 ⓘ 참고사항 창) */
+    #simStage #editModeSection{ flex:1 1 100%; order:9; margin:0; padding:8px 0 0; border:0; border-top:1px dashed var(--border); display:flex; flex-direction:row; flex-wrap:wrap; align-items:flex-start; gap:6px; min-width:0; }
     #simStage #editModeSection[hidden]{ display:none; }
-    #simStage #editModeSection .edit-hint{ font-size:11.5px; line-height:1.4; margin:0; }
-    #simStage #editModeSection .btn{ flex:none; width:100%; height:auto; min-height:44px; padding:6px 8px; font-size:12.5px; white-space:normal; line-height:1.3; word-break:keep-all; }
-    #simStage #editModeSection > div:has(> #btnResetCurrent){ display:flex; flex-direction:column; gap:6px; margin:0; }
-    #simStage:has(#editModeSection:not([hidden])) .stage-legend{ display:none; }
-    #simStage #playNote{ grid-column:1 / -1; grid-row:7; margin-top:6px; }
-    /* TJ 12-21: PC는 ▶·⟲·끔·시작 위치·도착 위치 단추만. 진행 막대·단계 글자·색 설명은 숨겨요 */
+    #simStage #editModeSection .edit-hint, #simStage #playNote{ display:none !important; }
+    #simStage #editModeSection .btn{ flex:1 1 0; width:auto; height:auto; min-height:44px; padding:6px 10px; font-size:13px; white-space:normal; line-height:1.3; word-break:keep-all; }
+    #simStage #editModeSection > div:has(> #btnResetCurrent){ display:flex; flex-direction:row; flex:1 1 auto; gap:6px; margin:0; }
     #simStage .timeline-bar .tl-mid, #simStage .stage-legend{ display:none; }
   }
   @media (max-width:899.98px){
@@ -274,16 +275,15 @@
   body.ys-mode .card{ box-shadow:0 14px 34px -26px rgba(29,39,71,0.45); }
   body.ys-mode .scenario-title{ color:var(--navy); }
   /* 양쌤 모드의 코트: 실제 배구 경기장처럼 밝고 따뜻한 주황 코트(종이색 배경·남색과 어울리게)에 남색 바깥 띠, 흰 선, 남색 네트 */
-  body.ys-mode #courtGrad stop:first-child{ stop-color:#FF9C4F; }
-  body.ys-mode #courtGrad stop:last-child{ stop-color:#FA8A3C; }
-  body.ys-mode #sceneGroup > rect[stroke="#C97456"]{ stroke:#2A3763; }
+  body.ys-mode #courtGrad stop:first-child, body.eye-mode #courtGrad stop:first-child{ stop-color:#F2A04C; }
+  body.ys-mode #courtGrad stop:last-child, body.eye-mode #courtGrad stop:last-child{ stop-color:#E8893A; }
+  body.ys-mode #sceneGroup > rect[stroke="#C97456"], body.eye-mode #sceneGroup > rect[stroke="#C97456"]{ stroke:#2C8689; }
   body.ys-mode #sceneGroup [stroke="#E8ECF2"]{ stroke:#FFFDF8; }
   body.ys-mode #sceneGroup [fill="#E8ECF2"]{ fill:#FFFDF8; }
   body.ys-mode #net rect[fill="#08090B"]{ fill:#1D2747; }
   body.ys-mode #sceneGroup [stroke="#FF9570"]{ stroke:#FFFDF8; }
   body.ys-mode .court-wrap{ background:#F2EADC; }
-  body.ys-mode .mk-court{ background:linear-gradient(90deg,#FF9C4F,#FA8A3C); border-color:#2A3763; }
-  body.eye-mode .mk-court{ background:linear-gradient(90deg,#7A8E6C,#62755A); border-color:#A9775A; }
+  body.ys-mode .mk-court, body.eye-mode .mk-court{ background:linear-gradient(90deg,#F2A04C,#E8893A); border-color:#2C8689; } /* TJ 12-22: 모든 모드 같은 코트(주황+청록 바닥) */
   /* 눈 보호 모드 — 오래 봐도 눈이 덜 피로하도록 설계한 팔레트.
      · 순백·순흑 대신 따뜻한 종이색 배경과 짙은 갈색 글자: 눈부심(글레어)과 과한 대비를 줄여요(본문 대비 약 11:1, 회색 글씨도 4.5:1 이상 유지).
      · 파란빛이 강한 색과 형광·네온 색을 빼고, 채도를 낮춘 차분한 색만 써요(블루라이트·색 자극 감소).
@@ -307,11 +307,8 @@
   body.eye-mode .net-bar em{ color:#5F5644; }
   body.eye-mode *, body.eye-mode *::before, body.eye-mode *::after{ transition-duration:0.01ms !important; animation-duration:0.01ms !important; animation-iteration-count:1 !important; }
   /* 눈 보호 모드의 코트: 짙은 초록·흰 선 대신 채도를 낮춘 세이지 그린과 아이보리 선으로 대비를 부드럽게 */
-  body.eye-mode #courtGrad stop:first-child{ stop-color:#7A8E6C; }
-  body.eye-mode #courtGrad stop:last-child{ stop-color:#62755A; }
   body.eye-mode #sceneGroup [stroke="#E8ECF2"]{ stroke:#F1E9D6; }
   body.eye-mode #sceneGroup [fill="#E8ECF2"]{ fill:#F1E9D6; }
-  body.eye-mode #sceneGroup [stroke="#C97456"]{ stroke:#A9775A; }
   body.eye-mode #sceneGroup [stroke="#FF9570"]{ stroke:#9A5A2E; }
   body.eye-mode #net rect[fill="#08090B"]{ fill:#3A3226; }
   body.eye-mode .setter-ring{ stroke:#52703A; }
@@ -1103,7 +1100,7 @@
     /* 배너가 4~5개라 휴대폰에서는 두 칸씩 줄을 나눠요(글자가 잘리지 않게) */
     #appModeSeg{ grid-row:2; grid-column:1 / -1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }
     #appModeSeg button{ justify-content:center; gap:4px; padding:11px 4px; font-size:12.5px; }
-    #themeSeg{ grid-row:3; grid-column:1 / -1; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+    #themeSeg{ grid-row:3; grid-column:1 / -1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
     #themeSeg button{ padding:9px 4px; font-size:12px; }
     /* 포지션 칸: 화면 폭을 3칸으로 고르게 */
     #posGrid, #oppPosGrid, #videoRosterGrid, #oppRosterGrid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
@@ -2716,43 +2713,44 @@
   body.ys-mode .qr-mode-btn:hover{ background:#C9541F; }
   .gate-privacy{ display:block; margin-top:10px; text-align:center; font-size:12px; color:var(--text-dim); text-decoration:underline; text-underline-offset:3px; }
   /* ---------- 화면 결 개편(TJ 12-22) — 배치는 그대로, 색·모서리·코트만 ----------
-     a-look = 기본(양쌤) 모드의 '분석 데스크': 남색 메뉴줄, 크림 종이 패널, 원목 코트, 각진 모서리, 그림자 없음
-     b-look = 어두운 모드 + 기본 모드의 경기 분석(수동)·팀 누적 분석 대시보드: 짙은 남색 바탕, 주황 사선 표시
+     a-look = 기본(양쌤)·눈 보호 모드의 '분석 데스크': 파란 메뉴줄(TJ 12-22), 크림 종이 패널, 주황 코트+청록 바닥, 각진 모서리, 그림자 없음
+     b-look = 경기 분석(수동)·팀 누적 분석 대시보드(어두운 모드는 12-22에 없앰): 짙은 남색 바탕, 주황 사선 표시
      어느 쪽을 쓸지는 syncLook()이 화면 모드·지금 탭을 보고 정해요. */
-  body.a-look{ --bg:#F3EEE4; --panel:#FFFDF8; --panel-2:#F6F1E7; --border:#E2D8C6; --border-2:#CFC2AA; --radius-lg:4px; --radius-md:3px; --shadow:none; }
-  body.a-look .mode-seg-wrap{ max-width:none; margin:0 0 20px; border-radius:0; border:0; background:#1D2747; box-shadow:none; padding:0 16px; gap:8px; min-height:56px; }
+  body.a-look{ --navy:#2459C9; --bg:#F3EEE4; --panel:#FFFDF8; --panel-2:#F6F1E7; --border:#E2D8C6; --border-2:#CFC2AA; --radius-lg:4px; --radius-md:3px; --shadow:none; }
+  body.a-look .mode-seg-wrap{ max-width:none; margin:0 0 20px; border-radius:0; border:0; background:#2459C9; box-shadow:none; padding:0 16px; gap:8px; min-height:56px; }
   body.a-look .tab-bar{ gap:0; align-self:stretch; }
-  body.a-look .tab-bar button{ border-radius:0; color:#B9C1DA; padding:0 16px; min-height:56px; border-bottom:3px solid transparent; }
-  body.a-look .tab-bar button.active{ background:#2A3763; color:#FFFDF8; border-bottom-color:#E2622B; }
-  body.a-look .tab-bar button:not(.active):hover{ background:#243058; color:#fff; }
-  body.a-look .tab-bar button.soon{ color:#7F89AB; }
-  body.a-look .code-pill{ background:transparent; border:1px solid #3A4775; color:#9AA3C2; border-radius:3px; }
+  body.a-look .tab-bar button{ border-radius:0; color:#DCE6FA; padding:0 16px; min-height:56px; border-bottom:3px solid transparent; }
+  body.a-look .tab-bar button.active{ background:#3A6FD8; color:#FFFDF8; border-bottom-color:#E2622B; }
+  body.a-look .tab-bar button:not(.active):hover{ background:#2357C4; color:#fff; }
+  body.a-look .tab-bar button.soon{ color:#A9BEE8; }
+  body.a-look .code-pill{ background:transparent; border:1px solid #4A7CDA; color:#C9D6F2; border-radius:3px; }
   body.a-look .code-pill b{ color:#FFFDF8; }
-  body.a-look #btnFeatureGuide{ background:transparent; border-color:#3A4775; color:#FFFDF8; border-radius:3px; }
-  body.a-look #btnLocalExit{ border-radius:3px; border-color:#3A4775; color:#FFB4A0; }
-  body.a-look #themeSeg{ background:#151D38; border-color:#2A3763; border-radius:3px; }
-  body.a-look #themeSeg button{ border-radius:2px; color:#B9C1DA; }
+  body.a-look #btnFeatureGuide{ background:transparent; border-color:#4A7CDA; color:#FFFDF8; border-radius:3px; }
+  body.a-look #btnLocalExit{ border-radius:3px; border-color:#4A7CDA; color:#FFB4A0; }
+  body.a-look #themeSeg{ background:#1C4BAE; border-color:#3A6FD8; border-radius:3px; }
+  body.a-look #themeSeg button{ border-radius:2px; color:#DCE6FA; }
   body.a-look #themeSeg button.active{ background:#E2622B; color:#fff; }
   body.a-look .card{ box-shadow:none; border-radius:4px; }
   body.a-look #mainAppCol .card, body.a-look #settingsCol .card, body.a-look #aiCol .card{ border-top:1px solid var(--border); }
-  body.a-look .card > h2{ margin:-16px -16px 14px; padding:11px 16px; background:#1D2747; color:#FFFDF8; border-bottom:3px solid var(--fam,#E2622B); font-size:15px; border-radius:3px 3px 0 0; }
+  body.a-look .card > h2{ margin:-16px -16px 14px; padding:11px 16px; background:#2459C9; color:#FFFDF8; border-bottom:3px solid var(--fam,#E2622B); font-size:15px; border-radius:3px 3px 0 0; }
   body.a-look .fgroup, body.a-look .combo-step{ border-radius:3px; background:var(--panel); }
   body.a-look .fgroup-head{ border-bottom-style:solid; }
   body.a-look .seg{ border-radius:3px; padding:2px; background:#ECE5D7; }
   body.a-look .seg button{ border-radius:2px; }
-  body.a-look .seg button.active{ background:#1D2747; color:#fff; }
+  body.a-look .seg button.active{ background:#2459C9; color:#fff; }
   body.a-look .btn, body.a-look .chip, body.a-look .sim-subtabs button, body.a-look .combo-k{ border-radius:3px; }
   body.a-look .btn.primary, body.a-look .tl-btn.primary{ background:#E2622B; box-shadow:none; color:#fff; }
   body.a-look .btn.primary:hover{ background:#C24B16; }
   body.a-look #simStage #btnPlay, body.a-look #simStage #btnReset{ border-radius:4px; box-shadow:none; }
   body.a-look #simStage #quickEditSeg button{ border-radius:4px; }
   body.a-look .field-label::before{ border-radius:0; }
-  body.a-look #simStage > .stage-top{ border-bottom:2px solid #1D2747; padding-bottom:6px; margin-bottom:8px; }
-  body.a-look .court-wrap{ background:#2A3763; border:0; border-radius:4px; }
-  body.a-look #courtGrad stop:first-child{ stop-color:#D9A46C; }
-  body.a-look #courtGrad stop:last-child{ stop-color:#C88F57; }
-  body.a-look #sceneGroup > rect[stroke="#C97456"]{ stroke:#1D2747; }
-  body.a-look .mk-court{ background:linear-gradient(90deg,#D9A46C,#C88F57); border-color:#1D2747; }
+  body.a-look #simStage > .stage-top{ border-bottom:2px solid #2459C9; padding-bottom:6px; margin-bottom:8px; }
+  body.a-look .court-wrap{ background:#2C8689; border:0; border-radius:4px; }
+  body.a-look #courtGrad stop:first-child{ stop-color:#F2A04C; }
+  body.a-look #courtGrad stop:last-child{ stop-color:#E8893A; }
+  body.a-look #sceneGroup > rect[stroke="#C97456"]{ stroke:#2C8689; }
+  body.a-look #net rect[fill="#08090B"]{ fill:#2459C9; }
+  body.a-look .mk-court{ background:linear-gradient(90deg,#F2A04C,#E8893A); border-color:#2C8689; }
 
   body.b-look{
     --bg:#0E1530; --panel:#16203F; --panel-2:#1D2850; --border:#27335F; --border-2:#3A4880;
@@ -2787,15 +2785,15 @@
   body.b-look .btn.primary:hover, body.b-look .qr-mode-btn:hover{ background:#FF8F5C; filter:none; }
   body.b-look .combo-k{ background:#FF7A3D; color:#0E1530; border-radius:3px; }
   body.b-look .combo-pick{ color:#FF955F; }
-  body.b-look .court-wrap{ background:#0A1028; border:1px solid #27335F; }
-  body.b-look #courtGrad stop:first-child{ stop-color:#F26A2C; }
-  body.b-look #courtGrad stop:last-child{ stop-color:#E85E22; }
-  body.b-look #sceneGroup > rect[stroke="#C97456"]{ stroke:#2E4BB0; }
+  body.b-look .court-wrap{ background:#2C8689; border:1px solid #27335F; }
+  body.b-look #courtGrad stop:first-child{ stop-color:#F2A04C; }
+  body.b-look #courtGrad stop:last-child{ stop-color:#E8893A; }
+  body.b-look #sceneGroup > rect[stroke="#C97456"]{ stroke:#2C8689; }
   body.b-look #sceneGroup [stroke="#E8ECF2"]{ stroke:#FFFDF8; }
   body.b-look #sceneGroup [fill="#E8ECF2"]{ fill:#FFFDF8; }
   body.b-look #sceneGroup [stroke="#FF9570"]{ stroke:#FFFDF8; }
   body.b-look #net rect[fill="#08090B"]{ fill:#0E1530; }
-  body.b-look .mk-court{ background:linear-gradient(90deg,#F26A2C,#E85E22); border-color:#2E4BB0; }
+  body.b-look .mk-court{ background:linear-gradient(90deg,#F2A04C,#E8893A); border-color:#2C8689; }
 </style>
 <!-- ======================================================================
      FIREBASE 연결 설정
@@ -3625,7 +3623,7 @@
         <li><b>경기 분석(AI)</b>정확도를 높이는 중이라 잠시 쉬어요.</li>
         <li><b>공유</b>대형은 <b>보기 전용 링크나 GIF</b>로, 경기 분석은 <b>조회 링크</b>로 보내요.</li>
         <li><b>팀과 함께 쓰기</b><b>코드</b>를 만들어 팀원과 나누면 같은 대형·기록을 함께 보고 고쳐요. 누가 언제 무엇을 고쳤는지 활동 로그에 남아요.</li>
-        <li><b>화면 모드</b>기본(양쌤)·어두운·또렷한·눈 보호 중에서 골라요. 기본은 남색 메뉴줄과 원목 코트로 보이고, 경기 분석(수동)·팀 누적 분석은 기본에서도 짙은 남색 대시보드로 보여요. 어두운 모드는 모든 탭이 짙은 남색 대시보드예요.</li>
+        <li><b>화면 모드</b>기본(양쌤)·눈 보호 중에서 골라요. 두 모드 모두 파란 메뉴줄과 주황 코트(청록 바닥)로 같게 보이고, 눈 보호는 움직임 효과를 줄이고 글 줄 간격을 넓혀요. 경기 분석(수동)·팀 누적 분석은 짙은 남색 대시보드로 보여요.</li>
         <li><b>뒤로가기</b>휴대폰·태블릿에서 뒤로가기를 누르면 열린 창을 닫고 바로 전에 보던 탭으로 돌아가요. 맨 처음 화면에서는 한 번 더 눌러야 나가요.</li>
       </ul>
       <p><b>코드는 이렇게 만들어요.</b></p>
@@ -3654,8 +3652,6 @@
   </div>
   <div class="seg" id="themeSeg" title="화면 모드">
     <button data-theme="ys" title="양쌤스튜디오 색의 밝은 화면(기본). 경기 분석·팀 누적 분석은 짙은 남색 대시보드로 보여요">🏐 기본</button>
-    <button data-theme="dark" title="어두운 곳이나 밤에 볼 때. 모든 탭이 짙은 남색 대시보드로 보여요">🌙 어두운</button>
-    <button data-theme="bright" title="햇빛 아래나 빔프로젝터처럼 화면이 흐리게 보일 때">☀️ 또렷한</button>
     <button data-theme="eye" title="오래 볼 때 눈의 피로를 줄여요">🌿 눈 보호</button>
   </div>
   <button class="btn" id="btnLocalExit" style="display:none;">🚪 나가기</button>
@@ -3682,9 +3678,9 @@
         <button class="btn gd-more-btn" type="button">⚠️ 참고사항 더 보기 ▾</button>
         <div class="gd-more" style="display:none;">
         <div class="guide-note-box">⚠️ <b>참고</b><ul>
-          <li>화면 배치: 코트를 <b>세로로 세워</b> 한쪽에 두고 다른 쪽에서 편집해요. <b>PC</b>는 화면 왼쪽 절반을 코트가 채우고, 코트 <b>오른쪽 옆</b>에 위에서부터 ▶ 재생·⟲ 다시보기, 편집(끔·시작 위치·도착 위치) 단추가 있고, <b>공격 과정</b> 탭에서는 그 아래 <b>공 착지·적용</b> 단추가 더 보여요(누르면 공 떨어지는 칸과 적용이 나오고, 다시 누르면 공격 과정으로 돌아가요). 휴대폰은 코트 아래 재생 카드예요. 코트와 오른쪽 편집 칸이 <b>스크롤 없이 한 화면</b>에 들어가요. 오른쪽 탭에서 <b>상황별 대형</b>(공격 과정(상대 공격·위치·템포·공격 선수·페이크, 공 착지·적용은 코트 옆 단추) · 대형 고르기·저장. 공격 과정을 먼저 정하고 대형을 바꿔 가며 그 공격을 돌려 보면 좋아요) · <b>포지션</b> · <b>보관함·공유</b>(불러오기 · 고쳐 저장 · 공유)를 고르고, 그 아래 작은 단추로 한 묶음씩 보여 줘요. <b>휴대폰</b>은 위쪽 왼편에 코트, 오른편에 대형 조합 1·2·3 단계가 있고, 그 아래로 공격 상황 편집·포지션 배정·📂 대형 보관함(불러오기·저장) → 공유가 이어져요.</li>
-          <li><b>대형 조합</b>: ① <b>리시브 대형</b>(상대 서브 때 서는 자리: 3-4-1-1 기본형·3-2-3-1 수비형·3-5-1 3명 리시브·2-6-1 2명 리시브, 숫자는 뒤(서브 받는 줄)부터 네트 쪽으로 몇 명씩), ② <b>블로킹 대형</b>(상대 공격 때 '네트 앞에서 막는 사람 수 – 뒤에서 받는 사람 수': 6-3부터 1-8까지, 레백·센백·라백은 블로킹하지 않아요), ③ <b>상대 공격</b>(윗줄 레프트·앞차·백차·라이트, 아랫줄 B속공·시간차·A속공·백A속공)을 고르고 <b>▶ 조합 재생</b>을 누르면 서브 리시브 → 블로킹을 이어서 보여 줘요. ③ 상대 공격은 <b>공격 과정</b> 탭(휴대폰은 공격 상황 편집 카드) 맨 위 띠에 있고, 누르면 고른 리시브·블로킹 대형으로 그 공격이 바로 재생돼요. 그 아래 <b>공격 동작</b>에서 공격 위치·템포와 <b>공격하는 선수</b>(왼쪽)·<b>페이크 선수</b>(오른쪽)를 고쳐 보면 돼요. 상대 공격도 누가 때릴지 바꿀 수 있어요. 두 칸 모두 <b>A 옆 백A</b>를 고르면 속공수(A)가 백A 자리에서 때리거나 페이크해요. 시작 위치를 고르면 ① 서브 리시브 장면, 도착 위치를 고르면 ② 블로킹 장면이 나오고, <b>조합 끄기</b>를 누르면 원래 대형으로 돌아가요. 자리를 바꾸려면 편집 단추(PC는 코트 오른쪽 옆, 휴대폰은 코트 아래 재생 카드)에서 <b>시작 위치</b>(① 리시브 자리)나 <b>도착 위치</b>(② 블로킹·수비 자리)를 고르고 우리 팀·상대 팀 점을 끌어요(상대 공격수·페이크 공격수의 도착은 공격 과정이 정해요). 네트 앞 블로킹 칸에 놓은 선수가 블로커가 되고, 뒤에서 받는 선수도 원하는 자리로 옮겨요. <b>고친 자리는 그 대형의 기본값</b>으로 남아(칩에 '고침' 표시) 다음에 골라도 그대로예요. 블로킹 자리는 블로킹 대형과 상대 공격마다 따로 남고, <b>현재 모드 초기화</b>를 누르면 처음 자리로 돌아가요. 보관함 대형은 저장할 때만 바뀌고, 보관함에서 대형을 불러오거나 코트 위 제목에서 상황을 바꾸면 조합이 꺼져요. PC의 <b>조합표</b>는 리시브 × 블로킹 칸을 눌러 바로 재생하고, 이 기기에서 한 번 재생해 본 조합에 ✓를 달아요. <b>조합 저장</b>에서 📂 대형 보관함 폴더를 고르고(<b>+ 새 폴더 만들기</b>도 돼요) 저장하면 '이름 · ① 서브 리시브'와 '이름 · ② (공격) 블로킹' 대형 2개로 저장돼요(블로킹 대형은 도착 위치까지). 그 폴더에 같은 이름이 있으면 <b>💾 덮어쓰기</b>, 없으면 <b>💾 새로 저장</b>이에요. 공격 위치·템포·공격 선수·페이크는 같은 <b>상황별 대형</b> 탭 아래 <b>공격 상황 편집</b>에서 고쳐요. 대형 자리는 9인제에서 널리 쓰는 모양을 바탕으로 한 출발점이니, 불러와서 팀에 맞게 고쳐 써요.</li>
-          <li><b>📂 대형 보관함</b>: 맨 위 폴더 칸 하나가 <b>불러올 목록이자 저장할 곳</b>이에요. 폴더를 고르면 그 폴더의 대형이 버튼으로 나오고, 누르면 바로 코트에 불러와요(지금 코트의 대형은 테두리로 표시돼요). 대형 버튼은 <b>상대가 공격할 때(우리 수비)</b>·<b>우리가 공격할 때(커버)</b>로 나뉘어 보여요. 🔍 찾기 칸에 적으면 모든 폴더에서 대형·폴더 이름으로 찾아요. 폴더 이름 바꾸기·복사·삭제와 💡 폴더 이름 Tip은 폴더 칸 옆 <b>⋯ 폴더</b>에 있고, 새 폴더는 폴더 칸 맨 아래 <b>+ 새 폴더 만들기</b>로 만들어요. 불러온 대형은 목록 아래에서 <b>✏️ 이름</b>을 바꾸거나 <b>🗑️ 삭제</b>해요. 공격 옵션(레프트·A속공 등)이나 공격 상황을 바꿔도 지금 고른 폴더를 그대로 지켜요: 그 폴더에 그 상황 대형이 있으면 그것을 불러오고, 없으면 지금 대형을 그대로 둬요(기본 대형 폴더일 때만 기본 대형으로 바뀌어요). 맨 아래 저장 줄은 위 <b>공격 옵션 목록</b>에서 이름을 고르거나(+ 새 공격 옵션 추가로 목록에 넣을 수 있어요) 칸에 적어요. 이름이 불러온 대형과 같으면 <b>💾 덮어쓰기</b>, 다르면 <b>💾 새로 저장</b>이 되고, <b>➕ 새 이름으로</b>는 불러온 대형은 그대로 두고 하나 더 저장해요. 도트를 고치면 '● 고쳤어요'가 뜨고, 저장하지 않고 다른 대형을 누르면 한 번 물어봐요. 편집 모드를 켜면 편집 단추 아래(PC는 코트 오른쪽 옆, 휴대폰은 코트 아래 재생 카드)에도 같은 💾 저장 버튼이 나와서 위로 올라가지 않아도 돼요.</li>
+          <li>화면 배치: <b>PC</b>는 화면 왼쪽 절반에 코트를 <b>가로로 눕혀</b>(우리 팀 오른쪽, 상대 왼쪽) 두고, 코트 <b>바로 위 한 줄</b>에 ▶ 재생·⟲ 다시보기, 편집(끔·시작 위치·도착 위치) 단추가 있어요. <b>공격 과정</b> 탭에서는 그 줄 끝에 <b>공 착지·적용</b> 단추가 더 보여요(누르면 공 떨어지는 칸과 적용이 나오고, 다시 누르면 공격 과정으로 돌아가요). 시작 위치·도착 위치 단추 안의 <b>ⓘ</b>를 누르면 짧은 참고사항 창이 떠요. <b>휴대폰</b>은 코트를 세로로 세우고 코트 아래 재생 카드를 써요. 오른쪽 탭에서 <b>상황별 대형</b>(공격 과정(상대 공격·위치·템포·공격 선수·페이크, 공 착지·적용은 코트 위 단추) · 대형 고르기·저장. 공격 과정을 먼저 정하고 대형을 바꿔 가며 그 공격을 돌려 보면 좋아요) · <b>포지션</b> · <b>보관함·공유</b>(불러오기 · 고쳐 저장 · 공유)를 고르고, 그 아래 작은 단추로 한 묶음씩 보여 줘요. <b>휴대폰</b>은 위쪽 왼편에 코트, 오른편에 대형 조합 1·2·3 단계가 있고, 그 아래로 공격 상황 편집·포지션 배정·📂 대형 보관함(불러오기·저장) → 공유가 이어져요.</li>
+          <li><b>대형 조합</b>: ① <b>리시브 대형</b>(상대 서브 때 서는 자리: 3-4-1-1 기본형·3-2-3-1 수비형·3-5-1 3명 리시브·2-6-1 2명 리시브, 숫자는 뒤(서브 받는 줄)부터 네트 쪽으로 몇 명씩), ② <b>블로킹 대형</b>(상대 공격 때 '네트 앞에서 막는 사람 수 – 뒤에서 받는 사람 수': 6-3부터 1-8까지, 레백·센백·라백은 블로킹하지 않아요), ③ <b>상대 공격</b>(윗줄 레프트·앞차·백차·라이트, 아랫줄 B속공·시간차·A속공·백A속공)을 고르고 <b>▶ 조합 재생</b>을 누르면 서브 리시브 → 블로킹을 이어서 보여 줘요. ③ 상대 공격은 <b>공격 과정</b> 탭(휴대폰은 공격 상황 편집 카드) 맨 위 띠에 있고, 누르면 고른 리시브·블로킹 대형으로 그 공격이 바로 재생돼요. 그 아래 <b>공격 동작</b>에서 공격 위치·템포와 <b>공격하는 선수</b>(왼쪽)·<b>페이크 선수</b>(오른쪽)를 고쳐 보면 돼요. 상대 공격도 누가 때릴지 바꿀 수 있어요. 두 칸 모두 <b>A 옆 백A</b>를 고르면 속공수(A)가 백A 자리에서 때리거나 페이크해요. 시작 위치를 고르면 ① 서브 리시브 장면, 도착 위치를 고르면 ② 블로킹 장면이 나오고, <b>조합 끄기</b>를 누르면 원래 대형으로 돌아가요. 자리를 바꾸려면 편집 단추(PC는 코트 위 단추 줄, 휴대폰은 코트 아래 재생 카드)에서 <b>시작 위치</b>(① 리시브 자리)나 <b>도착 위치</b>(② 블로킹·수비 자리)를 고르고 우리 팀·상대 팀 점을 끌어요(상대 공격수·페이크 공격수의 도착은 공격 과정이 정해요). 네트 앞 블로킹 칸에 놓은 선수가 블로커가 되고, 뒤에서 받는 선수도 원하는 자리로 옮겨요. <b>고친 자리는 그 대형의 기본값</b>으로 남아(칩에 '고침' 표시) 다음에 골라도 그대로예요. 블로킹 자리는 블로킹 대형과 상대 공격마다 따로 남고, <b>현재 모드 초기화</b>를 누르면 처음 자리로 돌아가요. 보관함 대형은 저장할 때만 바뀌고, 보관함에서 대형을 불러오거나 코트 위 제목에서 상황을 바꾸면 조합이 꺼져요. PC의 <b>조합표</b>는 리시브 × 블로킹 칸을 눌러 바로 재생하고, 이 기기에서 한 번 재생해 본 조합에 ✓를 달아요. <b>조합 저장</b>에서 📂 대형 보관함 폴더를 고르고(<b>+ 새 폴더 만들기</b>도 돼요) 저장하면 '이름 · ① 서브 리시브'와 '이름 · ② (공격) 블로킹' 대형 2개로 저장돼요(블로킹 대형은 도착 위치까지). 그 폴더에 같은 이름이 있으면 <b>💾 덮어쓰기</b>, 없으면 <b>💾 새로 저장</b>이에요. 공격 위치·템포·공격 선수·페이크는 같은 <b>상황별 대형</b> 탭 아래 <b>공격 상황 편집</b>에서 고쳐요. 대형 자리는 9인제에서 널리 쓰는 모양을 바탕으로 한 출발점이니, 불러와서 팀에 맞게 고쳐 써요.</li>
+          <li><b>📂 대형 보관함</b>: 맨 위 폴더 칸 하나가 <b>불러올 목록이자 저장할 곳</b>이에요. 폴더를 고르면 그 폴더의 대형이 버튼으로 나오고, 누르면 바로 코트에 불러와요(지금 코트의 대형은 테두리로 표시돼요). 대형 버튼은 <b>상대가 공격할 때(우리 수비)</b>·<b>우리가 공격할 때(커버)</b>로 나뉘어 보여요. 🔍 찾기 칸에 적으면 모든 폴더에서 대형·폴더 이름으로 찾아요. 폴더 이름 바꾸기·복사·삭제와 💡 폴더 이름 Tip은 폴더 칸 옆 <b>⋯ 폴더</b>에 있고, 새 폴더는 폴더 칸 맨 아래 <b>+ 새 폴더 만들기</b>로 만들어요. 불러온 대형은 목록 아래에서 <b>✏️ 이름</b>을 바꾸거나 <b>🗑️ 삭제</b>해요. 공격 옵션(레프트·A속공 등)이나 공격 상황을 바꿔도 지금 고른 폴더를 그대로 지켜요: 그 폴더에 그 상황 대형이 있으면 그것을 불러오고, 없으면 지금 대형을 그대로 둬요(기본 대형 폴더일 때만 기본 대형으로 바뀌어요). 맨 아래 저장 줄은 위 <b>공격 옵션 목록</b>에서 이름을 고르거나(+ 새 공격 옵션 추가로 목록에 넣을 수 있어요) 칸에 적어요. 이름이 불러온 대형과 같으면 <b>💾 덮어쓰기</b>, 다르면 <b>💾 새로 저장</b>이 되고, <b>➕ 새 이름으로</b>는 불러온 대형은 그대로 두고 하나 더 저장해요. 도트를 고치면 '● 고쳤어요'가 뜨고, 저장하지 않고 다른 대형을 누르면 한 번 물어봐요. 편집 모드를 켜면 편집 단추 아래(PC는 코트 위 단추 줄, 휴대폰은 코트 아래 재생 카드)에도 같은 💾 저장 버튼이 나와서 위로 올라가지 않아도 돼요.</li>
           <li>처음 쓰는 사람(코드 없이 계속하기·새 코드 만들기)은 <b>기본 대형(3인블로킹 기준)</b> 폴더의 대형 12가지로 시작해요. 고쳐서 저장하면 그 방에서는 내 대형이 기준이 되고, 이미 대형을 저장해 둔 방은 그대로예요.</li>
           <li><b>기본 시작 대형</b>: 기본 대형 폴더의 12가지 상황은 모두 같은 자리에서 출발해요. 실제 경기에서 서브가 들어가고 공이 세터에게 가기 전 양 팀이 서 있는 자리예요(서브 상황은 서버만 끝선에서 시작해요). 공격 옵션을 고르면 이 자리에서 공격이 펼쳐지니, 도착 위치만 조금씩 고치면 돼요. 내가 따로 저장한 폴더의 대형은 바뀌지 않아요. 시작 위치 편집의 <b>현재 모드 초기화</b>를 누르면 이 자리로 돌아와요.</li>
           <li>이동 동선·착지 이동선·커버리지·블로킹 범위는 항상 코트에 함께 표시돼요. 선수별 수비 범위(파란 부채꼴)는 재생 전에도 <b>도착 위치</b>에 늘 보여요.</li>
@@ -3694,7 +3690,7 @@
           <li>같은 공격 옵션이라도 <b>이름을 달리해 저장</b>하면 대형마다 시작 위치뿐 아니라 <b>도착 위치·공격 과정</b>(위치·템포·착지·공격하는 선수·페이크·경유점)도 따로 저장돼요. 불러오면 그 전술의 설정이 그대로 돌아와요(예전에 저장한 대형은 공격 옵션에 하나뿐인 설정을 써요).</li>
           <li>도트 크기는 실제 9인제 코트(21m×10.5m) 비율에 맞춰져 있어요. 포지션 아래 칸에 이름을 적으면 도트에 이름이 보여요.</li>
           <li>여러 사람이 동시에 편집하면 서로의 변경이 바로 보이지 않아요. 저장한 뒤 새로고침하면 반영돼요.</li>
-          <li>오른쪽 위 🏐 기본 / 🌙 어두운 / ☀️ 또렷한 / 🌿 눈 보호로 화면 모드를 고를 수 있고, 이 설명은 ❓ 기능 설명으로 언제든 다시 볼 수 있어요.</li>
+          <li>오른쪽 위 🏐 기본 / 🌿 눈 보호로 화면 모드를 고를 수 있고, 이 설명은 ❓ 기능 설명으로 언제든 다시 볼 수 있어요.</li>
           <li>"코드 없이 계속하기"로 들어오면 이 기기의 이 브라우저에만 저장되고 다른 사람과 공유되지 않아요. 브라우저 기록을 지우면 함께 사라져요.</li>
           <li>앱처럼 쓰려면: PC 크롬은 오른쪽 위 ⋮ → <b>저장 및 공유 → 바로가기 만들기</b>("창으로 열기" 체크), 휴대폰은 <b>홈 화면에 추가</b>를 누르면 배구공 9 아이콘으로 바로 열 수 있어요.</li>
         </ul></div>
@@ -3907,7 +3903,7 @@
       <div class="sim-subtabs" id="simSubTabs" role="tablist" aria-label="세부 편집 고르기"></div>
       <div class="card" id="cardCombo">
         <h2>대형 조합 <span class="combo-h2-sub">리시브 대형 × 블로킹 대형</span></h2>
-        <div class="field-note combo-lead">상대 서브 때 설 <b>리시브 대형</b>과 상대 공격 때 설 <b>블로킹 대형</b>을 골라 <b>▶ 조합 재생</b>을 누르면 ① 서브 리시브 → ② 블로킹 순서로 이어서 보여 줘요. 상대 공격은 아래 <b>공격 상황 편집</b> 맨 위 띠에서 골라요. 자리를 바꾸려면 편집 단추(PC는 코트 오른쪽 옆, 휴대폰은 코트 아래 재생 카드)에서 <b>시작 위치</b>(리시브 자리)나 <b>도착 위치</b>(블로킹·수비 자리)를 고르고 우리 팀·상대 팀 점을 끌어요. 네트 앞 블로킹 칸에 놓은 선수가 블로커예요. 고친 자리는 그 대형의 기본값으로 남아요.</div>
+        <div class="field-note combo-lead">상대 서브 때 설 <b>리시브 대형</b>과 상대 공격 때 설 <b>블로킹 대형</b>을 골라 <b>▶ 조합 재생</b>을 누르면 ① 서브 리시브 → ② 블로킹 순서로 이어서 보여 줘요. 상대 공격은 아래 <b>공격 상황 편집</b> 맨 위 띠에서 골라요. 자리를 바꾸려면 편집 단추(PC는 코트 위 단추 줄, 휴대폰은 코트 아래 재생 카드)에서 <b>시작 위치</b>(리시브 자리)나 <b>도착 위치</b>(블로킹·수비 자리)를 고르고 우리 팀·상대 팀 점을 끌어요. 네트 앞 블로킹 칸에 놓은 선수가 블로커예요. 고친 자리는 그 대형의 기본값으로 남아요.</div>
         <div class="combo-step" data-step="0">
           <div class="combo-head"><span class="combo-k">1</span>리시브 대형<b class="combo-pick" id="comboRecPick"></b></div>
           <div class="field-note combo-note">상대가 서브할 때 서는 자리예요. 숫자는 <b>뒤(서브 받는 줄)부터 네트 쪽으로</b> 몇 명씩 서는지예요.</div>
@@ -5254,7 +5250,9 @@
   }
 
   // ---------- state ----------
-  let landscape=false; // 전술 시뮬레이션 코트는 세로로 세워 화면 한쪽에 둬요(2026-12-21)
+  // 전술 시뮬레이션 코트: 휴대폰은 세로로 세우고(2026-12-21), PC(900px 이상)는 가로로 눕혀 위에 단추 줄을 둬요(TJ 12-22)
+  const WIDE_MQ = matchMedia('(min-width:900px)');
+  let landscape = WIDE_MQ.matches;
   function toDisplay(p){ return landscape ? [p[1], 400-p[0]] : [p[0],p[1]]; }
   function fromDisplay(p){ return landscape ? [400-p[1], p[0]] : [p[0],p[1]]; }
 
@@ -7560,7 +7558,6 @@
 
   function applyOrientation(){
     courtSvg.setAttribute('viewBox', landscape ? '0 0 760 400' : '0 0 400 760');
-    if(window.fitCourtCol) requestAnimationFrame(window.fitCourtCol); // 코트 칸 너비도 방향에 맞춰요
     sceneGroup.setAttribute('transform', landscape ? 'matrix(0,-1,1,0,0,400)' : '');
     layoutLandingNineZone();
     render();
@@ -7914,26 +7911,43 @@
       const below = host ? Math.max(0, host.getBoundingClientRect().bottom - r.bottom) : 24; // 코트 칸 아래 여백(카드 바깥 여백)만큼 빼서 페이지가 내려가지 않게
       top.style.setProperty('--sim-h', Math.max(520, innerHeight - y - below - 2) + 'px');
     };
-    // TJ 12-22: 코트 칸 너비 = 코트 높이 × 코트 비율 + 여백(양옆 빈칸 없이), 남는 너비는 오른쪽 단추 칸으로
-    const stage = document.getElementById('simStage');
-    const fitCourtCol = () => {
-      const wrap = stage && stage.querySelector('.court-wrap'), svg = document.getElementById('court');
-      if(!wrap || !svg || innerWidth < 900){ if(stage) stage.style.removeProperty('--court-col'); return; }
-      const vb = (svg.getAttribute('viewBox')||'0 0 400 760').split(/\s+/).map(Number);
-      const cs = getComputedStyle(wrap), padX = parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth);
-      const padY = parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+parseFloat(cs.borderTopWidth)+parseFloat(cs.borderBottomWidth);
-      const want = Math.ceil((wrap.getBoundingClientRect().height - padY) * vb[2] / vb[3] + padX);
-      const max = stage.clientWidth - 124 - 10;
-      const w = Math.max(160, Math.min(want, max));
-      if(stage.style.getPropertyValue('--court-col') !== w+'px') stage.style.setProperty('--court-col', w+'px');
-    };
-    window.fitCourtCol = fitCourtCol;
     addEventListener('resize', fit); fit();
-    if(window.ResizeObserver && stage){ const ro2 = new ResizeObserver(()=>requestAnimationFrame(fitCourtCol)); ro2.observe(stage); const cw = stage.querySelector('.court-wrap'); if(cw) ro2.observe(cw); }
     if(window.ResizeObserver){ const ro = new ResizeObserver(()=>requestAnimationFrame(fit)); ro.observe(top); const bar = document.querySelector('.mode-seg-wrap'); if(bar) ro.observe(bar); } // 로그인 뒤 보이게 될 때·위 메뉴 높이가 바뀔 때
     window.fitSimHeight = fit;
   })();
   applyOrientation();
+  WIDE_MQ.addEventListener('change', e=>{ landscape = e.matches; applyOrientation(); }); // 창 너비가 PC↔휴대폰으로 바뀌면 코트 방향도
+  // TJ 12-22: 시작 위치·도착 위치 단추 안 ⓘ 참고사항 — 누르면 그 단추 아래에 짧은 안내 창(× 또는 바깥을 누르면 닫혀요)
+  (function(){
+    const INFO = {
+      edit:['시작 위치','코트 위 점을 끌어 <b>공이 오기 전 처음 서 있는 자리</b>를 바꿔요. 재생하면 이 자리에서 움직이기 시작해요.','편집 중에는 재생이 멈춰요. 다 고치면 <b>끔</b>을 눌러요. <b>현재 모드 초기화</b>를 누르면 기본 시작 대형으로 돌아가요.'],
+      override:['도착 위치','재생이 끝난 뒤 <b>수비를 마친 자리</b>의 점을 끌어 도착 지점을 바꿔요. 지금 고른 공격 상황에만 저장돼요.','상대 공격수·페이크의 길은 공격 과정에서 정해요. 다 고치면 <b>끔</b>을 눌러요.']
+    };
+    let pop = null;
+    const close = () => { if(pop){ pop.remove(); pop = null; } };
+    document.querySelectorAll('#quickEditSeg button[data-mode="edit"], #quickEditSeg button[data-mode="override"]').forEach(btn=>{
+      const i = document.createElement('span'); i.className = 'qe-info'; i.textContent = 'i';
+      i.setAttribute('role','button'); i.tabIndex = 0; i.setAttribute('aria-label', INFO[btn.dataset.mode][0]+' 참고사항'); i.title = '참고사항';
+      btn.appendChild(i);
+      const open = e => {
+        e.stopPropagation(); e.preventDefault();
+        const same = pop && pop.dataset.mode===btn.dataset.mode; close(); if(same) return;
+        const t = INFO[btn.dataset.mode];
+        pop = document.createElement('div'); pop.className = 'qe-pop'; pop.dataset.mode = btn.dataset.mode; pop.setAttribute('role','dialog');
+        pop.innerHTML = `<button type="button" class="x" aria-label="닫기">×</button><b class="t">ⓘ ${t[0]} 참고사항</b><p>${t[1]}</p><p>${t[2]}</p>`;
+        document.body.appendChild(pop);
+        const r = btn.getBoundingClientRect();
+        pop.style.left = Math.max(8, Math.min(r.left + scrollX, scrollX + innerWidth - pop.offsetWidth - 8)) + 'px';
+        pop.style.top = (r.bottom + scrollY + 8) + 'px';
+        pop.querySelector('.x').addEventListener('click', close);
+      };
+      i.addEventListener('click', open, true);
+      i.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' ') open(e); });
+    });
+    document.addEventListener('click', e=>{ if(pop && !pop.contains(e.target)) close(); });
+    addEventListener('keydown', e=>{ if(e.key==='Escape') close(); });
+    addEventListener('resize', close);
+  })();
   requestAnimationFrame(tick);
 
   // ---------- login / room code system ----------
@@ -8487,12 +8501,12 @@
     location.href = location.pathname;
   });
 
-  // ---------- 화면 모드: 기본(양쌤) / 어두운 / 또렷한 / 눈 보호 ----------
+  // ---------- 화면 모드: 기본(양쌤) / 눈 보호 (어두운·또렷한은 TJ 12-22에 없앰) ----------
   // body 클래스(ys-mode / bright-mode / eye-mode)로 CSS 색 변수만 바꿔서 화면 전체를 다시 칠해요. 기기별로 기억해요.
   const THEME_KEY = 'vt:theme';
   const BRIGHT_MODE_KEY = 'vt:bright-mode'; // 예전 버전 설정을 이어받기 위해 남겨둬요
   function applyTheme(theme){
-    if(!['ys','dark','bright','eye'].includes(theme)) theme = 'ys';
+    if(!['ys','eye'].includes(theme)) theme = 'ys'; // TJ 12-22: 어두운·또렷한 모드는 없앴어요(예전에 고른 기기는 기본으로)
     document.body.classList.toggle('ys-mode', theme==='ys');
     document.body.classList.toggle('bright-mode', theme==='bright');
     document.body.classList.toggle('eye-mode', theme==='eye');
@@ -8505,11 +8519,12 @@
   // 화면 결: 기본 모드는 '분석 데스크'(a-look), 어두운 모드와 기본 모드의 경기 분석(수동)·팀 누적 분석은 짙은 남색 대시보드(b-look)
   function syncLook(){
     const b = document.body, vc = document.getElementById('videoCol');
-    const dark = !b.classList.contains('ys-mode') && !b.classList.contains('bright-mode') && !b.classList.contains('eye-mode');
-    const dash = b.classList.contains('ys-mode') && vc && !vc.classList.contains('mode-hidden');
+    const light = b.classList.contains('ys-mode') || b.classList.contains('eye-mode'); // TJ 12-22: 눈 보호 모드도 기본과 같은 결
+    const dark = !light;
+    const dash = light && vc && !vc.classList.contains('mode-hidden');
     const was = b.classList.contains('b-look');
     b.classList.toggle('b-look', dark || dash);
-    b.classList.toggle('a-look', b.classList.contains('ys-mode') && !dash);
+    b.classList.toggle('a-look', light && !dash);
     const meta = document.querySelector('meta[name="theme-color"]');
     if(meta && (dark || dash)) meta.content = '#0E1530';
     if(was !== b.classList.contains('b-look') && window.taGrowthRepaint) window.taGrowthRepaint();
@@ -8599,7 +8614,7 @@
         script:[ {click:'.k-combo', then:(el,sc)=>{ sc.querySelector('.k-a1').classList.remove('on'); sc.querySelector('.k-a2').classList.add('on'); sc.querySelector('.k-f1').classList.add('on'); sc.querySelector('.k-f2').classList.add('on'); sc.querySelector('.k-toast').classList.add('show'); }},
                  {wait:1800} ] },
       { title:'폴더를 정해서 저장해요',
-        text:'공격 과정을 정하고 도트 위치를 고쳤으면 <b>📂 대형 보관함</b> 맨 아래 저장 줄에서 저장해요(편집 중이면 편집 단추 아래(PC는 코트 오른쪽 옆, 휴대폰은 코트 아래 재생 카드)의 💾 저장도 같아요). 새 폴더는 폴더 칸의 <b>+ 새 폴더 만들기</b>를 고르고, <b>⋯ 폴더 → 💡 폴더 이름 정하는 Tip</b>의 머리말(우리팀·상대팀·의견·디테일)을 누르면 이름이 바로 채워져요. 저장 줄 위 목록에서 <b>공격 옵션</b>(레프트·A속공·시간차·백A속공 등과 공격 상황 이름)을 고르면 대형 이름이 채워지고(필요하면 아래 칸에서 더 고쳐요, 목록에 없으면 <b>+ 새 공격 옵션 추가</b>로 넣어 두면 다음에도 고를 수 있어요) <b>💾 새로 저장</b>을 누르면 그 폴더 목록에 버튼으로 생겨요. 처음에는 기본 대형(3인블로킹 기준) 폴더가 들어 있어요.',
+        text:'공격 과정을 정하고 도트 위치를 고쳤으면 <b>📂 대형 보관함</b> 맨 아래 저장 줄에서 저장해요(편집 중이면 편집 단추 아래(PC는 코트 위 단추 줄, 휴대폰은 코트 아래 재생 카드)의 💾 저장도 같아요). 새 폴더는 폴더 칸의 <b>+ 새 폴더 만들기</b>를 고르고, <b>⋯ 폴더 → 💡 폴더 이름 정하는 Tip</b>의 머리말(우리팀·상대팀·의견·디테일)을 누르면 이름이 바로 채워져요. 저장 줄 위 목록에서 <b>공격 옵션</b>(레프트·A속공·시간차·백A속공 등과 공격 상황 이름)을 고르면 대형 이름이 채워지고(필요하면 아래 칸에서 더 고쳐요, 목록에 없으면 <b>+ 새 공격 옵션 추가</b>로 넣어 두면 다음에도 고를 수 있어요) <b>💾 새로 저장</b>을 누르면 그 폴더 목록에 버튼으로 생겨요. 처음에는 기본 대형(3인블로킹 기준) 폴더가 들어 있어요.',
         scene:`<div class="mk-card"><div class="mk-lbl">💡 폴더 이름 정하는 Tip</div>
           <div class="mk-row"><span class="mk-btn">우리팀 · </span><span class="mk-btn">상대팀 · </span><span class="mk-btn k-op">의견 · 민수</span><span class="mk-btn">디테일 · </span></div>
           <div class="mk-row"><span class="mk-lbl" style="width:40px;">폴더</span><div class="mk-input k-folder" data-ph="새 폴더 이름"></div></div>
