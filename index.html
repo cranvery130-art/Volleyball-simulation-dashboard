@@ -148,8 +148,9 @@
     #simStage .stage-top{ grid-column:1 / -1; grid-row:1; }
     #simStage .court-wrap{ grid-column:1; grid-row:2 / 7; }
     #simStage .timeline-bar{ display:contents; }
-    #simStage #btnPlay{ grid-column:2; grid-row:2; width:76px; height:76px; justify-self:center; margin-top:6px; border-radius:50%; font-size:24px; }
-    #simStage #btnReset{ grid-column:2; grid-row:3; width:54px; height:54px; justify-self:center; margin:12px 0 16px; border-radius:50%; }
+    /* TJ 12-22: ▶·⟲를 한 줄에 나란히(▶ 넓게, ⟲ 작게). 두 단추 묶음(최대 168px)을 칸 가운데에 두고 margin으로 왼쪽·오른쪽에 붙여요 */
+    #simStage #btnPlay{ grid-column:2; grid-row:2; width:min(106px, calc(100% - 62px)); height:56px; justify-self:center; margin:6px 62px 16px 0; border-radius:28px; font-size:22px; }
+    #simStage #btnReset{ grid-column:2; grid-row:2; width:56px; height:56px; justify-self:center; margin:6px 0 16px min(112px, calc(100% - 56px)); border-radius:50%; font-size:20px; }
     #simStage #btnSimBall{ grid-column:2; grid-row:5; justify-self:center; width:min(100%, 168px); min-height:60px; margin-top:14px; font-size:13.5px; }
     @media (min-width:1100px){ #simStage #btnSimBall{ flex-direction:row; font-size:14px; } } /* 칸이 넓으면 '공 착지·적용' 한 줄 */
     #simColumn[data-simtab="combo"][data-simsub="proc"] #btnSimBall, #simColumn[data-simtab="combo"][data-simsub="ball"] #btnSimBall{ display:flex; }
@@ -2741,7 +2742,8 @@
   body.a-look .btn, body.a-look .chip, body.a-look .sim-subtabs button, body.a-look .combo-k{ border-radius:3px; }
   body.a-look .btn.primary, body.a-look .tl-btn.primary{ background:#E2622B; box-shadow:none; color:#fff; }
   body.a-look .btn.primary:hover{ background:#C24B16; }
-  body.a-look #simStage #btnPlay{ border-radius:4px; box-shadow:none; }
+  body.a-look #simStage #btnPlay, body.a-look #simStage #btnReset{ border-radius:4px; box-shadow:none; }
+  body.a-look #simStage #quickEditSeg button{ border-radius:4px; }
   body.a-look .field-label::before{ border-radius:0; }
   body.a-look #simStage > .stage-top{ border-bottom:2px solid #1D2747; padding-bottom:6px; margin-bottom:8px; }
   body.a-look .court-wrap{ background:#2A3763; border:0; border-radius:4px; }
@@ -2778,6 +2780,7 @@
   body.b-look .fgroup, body.b-look .combo-step{ background:#121B37; border-color:#27335F; border-radius:4px; }
   body.b-look .combo-step.now{ border-color:#FF7A3D; }
   body.b-look .btn, body.b-look .chip{ border-radius:4px; }
+  body.b-look #simStage #btnPlay, body.b-look #simStage #btnReset{ border-radius:6px; }
   body.b-look .btn.primary, body.b-look .tl-btn.primary, body.b-look #simStage #btnPlay, body.b-look .qr-mode-btn{ background:#FF7A3D; color:#0E1530; box-shadow:none; }
   body.b-look .btn.primary:hover, body.b-look .qr-mode-btn:hover{ background:#FF8F5C; filter:none; }
   body.b-look .combo-k{ background:#FF7A3D; color:#0E1530; border-radius:3px; }
