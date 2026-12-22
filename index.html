@@ -2913,6 +2913,32 @@
   body.eye-mode.b-look .tab-bar button:not(.active):hover{ background:rgba(58,50,38,0.06); color:#3A3226; }
   body.eye-mode.b-look .code-pill, body.eye-mode.b-look #btnFeatureGuide, body.eye-mode.b-look #btnLocalExit{ background:#E8DEC8; border-color:#C8B998; color:#3A3226; }
   body.eye-mode.b-look .seg, body.eye-mode.b-look #themeSeg{ background:#E8DEC8; border-color:#D9CCB0; }
+  /* TJ 12-23: 맨 위 띠는 화면 양옆까지 꽉 차게, 기능 설명·코드·화면 모드·나가기도 탭과 같은 결(테두리 없는 글자 단추, 고른 것은 기울인 띠) */
+  body.b-look .mode-seg-wrap{ max-width:none !important; width:100%; box-sizing:border-box; margin-left:0 !important; margin-right:0 !important; padding-left:clamp(10px,2vw,28px); padding-right:clamp(10px,2vw,28px); }
+  body.b-look .code-pill, body.b-look #btnFeatureGuide, body.b-look #btnLocalExit{ background:transparent !important; border:0 !important; border-radius:0; box-shadow:none; font-family:inherit; font-size:13.5px; font-weight:600; letter-spacing:0; padding:12px 12px; min-height:44px; display:inline-flex; align-items:center; color:#C3CAE0; transition:background .15s ease-out, color .15s ease-out; }
+  body.b-look .code-pill b{ color:#FFFDF8; font-weight:800; margin-left:4px; }
+  body.b-look #btnFeatureGuide:hover, body.b-look #btnLocalExit:hover{ background:rgba(255,255,255,0.06) !important; color:#fff; }
+  body.b-look #themeSeg{ background:transparent !important; border:0 !important; border-radius:0; padding:0; gap:4px; box-shadow:none; }
+  body.b-look #themeSeg button{ position:relative; z-index:0; border-radius:0; background:none; color:#C3CAE0; font-size:13px; font-weight:600; padding:12px 12px; }
+  body.b-look #themeSeg button:not(.active):hover{ background:rgba(255,255,255,0.06); color:#fff; }
+  body.b-look #themeSeg button.active{ background:none; color:#0E1530; font-weight:800; }
+  body.b-look #themeSeg button.active::before{ content:''; position:absolute; inset:4px -2px; background:#FFFDF8; transform:skewX(-14deg); z-index:-1; }
+  body.ys-mode.b-look .code-pill, body.ys-mode.b-look #btnFeatureGuide, body.ys-mode.b-look #btnLocalExit, body.ys-mode.b-look #themeSeg button{ color:#3F4A6B; }
+  body.ys-mode.b-look .code-pill b{ color:#0E1530; }
+  body.ys-mode.b-look #btnFeatureGuide:hover, body.ys-mode.b-look #btnLocalExit:hover, body.ys-mode.b-look #themeSeg button:not(.active):hover{ background:rgba(14,21,48,0.06) !important; color:#0E1530; }
+  body.ys-mode.b-look #themeSeg button.active{ color:#FFFFFF; }
+  body.ys-mode.b-look #themeSeg button.active::before{ background:#16203F; }
+  body.eye-mode.b-look .code-pill, body.eye-mode.b-look #btnFeatureGuide, body.eye-mode.b-look #btnLocalExit, body.eye-mode.b-look #themeSeg button{ color:#5F5644; }
+  body.eye-mode.b-look .code-pill b{ color:#3A3226; }
+  body.eye-mode.b-look #btnFeatureGuide:hover, body.eye-mode.b-look #btnLocalExit:hover, body.eye-mode.b-look #themeSeg button:not(.active):hover{ background:rgba(58,50,38,0.06) !important; color:#3A3226; }
+  body.eye-mode.b-look #themeSeg button.active{ color:#FBF5EA; }
+  body.eye-mode.b-look #themeSeg button.active::before{ background:#5F5644; }
+  /* PC 한 줄 배치: 탭 묶음과 오른쪽 단추 사이를 얇은 세로줄로 나눠요 */
+  @media (min-width:1101px){
+    body.b-look .mode-seg-wrap{ gap:4px; }
+    body.b-look .code-pill, body.b-look #themeSeg, body.b-look #btnLocalExit{ border-left:1px solid rgba(127,138,168,0.35) !important; padding-left:14px; margin-left:4px; }
+    body.b-look #themeSeg{ padding-left:10px; }
+  }
   body.eye-mode.b-look .seg button{ color:#5F5644; }
   body.eye-mode.b-look .seg button.active, body.eye-mode.b-look .sim-subtabs button.active{ background:#5E4A32; color:#FBF5EA; }
   body.eye-mode.b-look .card > h2{ color:#3A3226; border-bottom-color:#D9CCB0; }
