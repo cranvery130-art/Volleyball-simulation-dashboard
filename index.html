@@ -6991,7 +6991,8 @@
     // across the court's centerline before drawing, or the highlighted band ends up on the
     // wrong physical side of the screen from the real attack.
     const dispX = isOur(scenario) ? activeAttackZoneX : (400 - activeAttackZoneX);
-    const x0 = clip(dispX-bandHalf, 20, 380), x1 = clip(dispX+bandHalf, 20, 380);
+    // 끝 자리도 띠 너비(50)를 그대로 두고 코트 안으로 밀어 넣어요 → 이름표가 띠 안에 들어갈 자리가 생겨요(TJ 12-22)
+    const bx = clip(dispX, 20+bandHalf, 380-bandHalf), x0 = bx-bandHalf, x1 = bx+bandHalf;
     const rect = document.createElementNS(svgNS,'rect');
     rect.setAttribute('x', x0); rect.setAttribute('y', y0);
     rect.setAttribute('width', x1-x0); rect.setAttribute('height', y1-y0);
@@ -7000,31 +7001,29 @@
     rect.setAttribute('stroke-width','1.5');
     rect.setAttribute('stroke-dasharray','4 3');
     layer.appendChild(rect);
-    if(zoneFlashLabel){ // 공격 위치 버튼을 눌렀을 때: 파란 띠 바로 뒤(네트 반대쪽)에 이름표를 잠깐 띄워요
-      // 띠·공 진행 화살표와 겹치지 않게 띠 뒤에, 선수 도트보다 위 층에 두고, 이름표 전체가 코트 선(20~380) 안에 들어오게 맞춰요(TJ 12-22)
+    if(zoneFlashLabel){ // 공격 위치 버튼을 눌렀을 때: 이름표를 파란 점선 띠 안 가운데에 잠깐 띄워요(TJ 12-22)
+      // 가로 코트는 띠가 옆으로 길어 한 줄로, 세로 코트는 띠가 좁아 '🏐 / 오른쪽 / 끝'처럼 낱말마다 줄을 나눠요.
+      // 선수 도트·공 화살표보다 위 층(zoneLabelLayer)에 그려 가려지지 않아요.
       const lab = document.createElementNS(svgNS,'g');
       const bg = document.createElementNS(svgNS,'rect');
       const t = document.createElementNS(svgNS,'text');
-      t.setAttribute('x', 0); t.setAttribute('y', 1); t.setAttribute('dominant-baseline','middle');
-      t.setAttribute('text-anchor','middle'); t.setAttribute('font-size','14'); t.setAttribute('font-weight','800');
+      const lines = landscape ? ['🏐 ' + zoneFlashLabel] : ['🏐'].concat(zoneFlashLabel.split(' '));
+      const fs = landscape ? 14 : 12, lh = fs + 3;
+      t.setAttribute('text-anchor','middle'); t.setAttribute('font-size', fs); t.setAttribute('font-weight','800');
       t.setAttribute('fill','#fff');
-      t.textContent = '🏐 ' + zoneFlashLabel;
-      bg.setAttribute('fill','rgba(13,40,80,0.82)'); bg.setAttribute('stroke','rgba(66,165,245,0.9)'); bg.setAttribute('stroke-width','1.2');
+      lines.forEach((ln,i)=>{
+        const sp = document.createElementNS(svgNS,'tspan');
+        sp.setAttribute('x', 0); sp.setAttribute('y', (i - (lines.length-1)/2) * lh); sp.setAttribute('dominant-baseline','middle');
+        sp.textContent = ln; t.appendChild(sp);
+      });
+      bg.setAttribute('fill','rgba(13,40,80,0.82)');
       lab.appendChild(bg); lab.appendChild(t); labelLayer.appendChild(lab);
       let w = 0; try{ w = t.getBBox().width; }catch(e){}
-      if(!w) w = t.textContent.length * 12;
-      const pw = w + 14, ph = 22, ourSide = isOur(scenario);
-      bg.setAttribute('x', -pw/2); bg.setAttribute('y', -ph/2); bg.setAttribute('width', pw); bg.setAttribute('height', ph); bg.setAttribute('rx', ph/2);
-      let tx, ty;
-      if(landscape){ // 가로 코트는 장면을 돌려 그려서 이름표만 다시 바로 세워요 → 이름표 길이가 코트 깊이(y) 방향으로 놓여요
-        tx = clip(dispX, 20 + ph/2 + 3, 380 - ph/2 - 3);
-        ty = ourSide ? y1 + pw/2 + 5 : y0 - pw/2 - 5;
-        lab.setAttribute('transform', `translate(${tx} ${ty}) rotate(90)`);
-      } else {
-        tx = clip(dispX, 20 + pw/2 + 3, 380 - pw/2 - 3);
-        ty = ourSide ? y1 + ph/2 + 5 : y0 - ph/2 - 5;
-        lab.setAttribute('transform', `translate(${tx} ${ty})`);
-      }
+      if(!w) w = Math.max(...lines.map(l=>l.length)) * fs;
+      const pw = w + (landscape ? 14 : 8), ph = lines.length * lh + 6;
+      bg.setAttribute('x', -pw/2); bg.setAttribute('y', -ph/2); bg.setAttribute('width', pw); bg.setAttribute('height', ph); bg.setAttribute('rx', landscape ? ph/2 : 7);
+      const cx = bx, cy = (y0 + y1) / 2;
+      lab.setAttribute('transform', landscape ? `translate(${cx} ${cy}) rotate(90)` : `translate(${cx} ${cy})`); // 가로 코트는 장면을 돌려 그려서 이름표만 다시 바로 세워요
     }
   }
   let zoneFlashLabel = '', zoneFlashTimer = null;
