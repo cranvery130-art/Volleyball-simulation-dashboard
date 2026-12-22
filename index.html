@@ -110,6 +110,12 @@
   #simBallBar .field-label{ flex:none; margin:0; white-space:nowrap; }
   #simBallBar #simBallSeg{ flex:1; margin:0; }
   #simBallSeg button{ flex:1 1 0; }
+  /* TJ 12-23: 자동 착지는 작게(보조 단추), 글자 밑 'ⓘ 기준'을 누르면 자동 착지 기준 참고사항 창 */
+  #simBallSeg #btnSimBallAuto{ flex:0 0 auto; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; padding:4px 10px; font-size:12px; font-weight:600; line-height:1.15; opacity:.9; }
+  #simBallSeg #btnSimBallAuto.active{ opacity:1; }
+  #simBallSeg #btnSimBall{ flex:1 1 auto; }
+  #btnSimBallAuto .auto-info{ font-size:10.5px; font-weight:700; text-decoration:underline; text-underline-offset:2px; opacity:.85; cursor:help; padding:2px 4px; margin:-2px -4px; }
+  #btnSimBallAuto .auto-info:hover, #btnSimBallAuto .auto-info:focus-visible{ opacity:1; }
   /* TJ 12-22: 착지는 코트 위 덮인 칸에서만 골라요 → 오른쪽 '공 착지' 칸·'적용' 카드는 숨겨요(코드에서는 그대로 써요) */
   #customPanel > .fgroup[data-sub="land"], #customPanel > .fgroup[data-sub="apply"]{ display:none !important; }
   #landingOverlayLayer .lz{ cursor:pointer; }
@@ -3842,7 +3848,7 @@
         <button class="btn gd-more-btn" type="button">⚠️ 참고사항 더 보기 ▾</button>
         <div class="gd-more" style="display:none;">
         <div class="guide-note-box">⚠️ <b>참고</b><ul>
-          <li>화면 배치: <b>PC</b>는 화면 왼쪽 절반에 코트를 <b>가로로 눕혀</b>(우리 팀 오른쪽, 상대 왼쪽) 두고, 코트 <b>바로 위 한 줄</b>에 ▶ 재생·⟲ 다시보기, 편집(끔·시작 위치·도착 위치) 단추가 있어요. <b>공격 과정</b> 탭의 공격 동작에서 <b>공격자 위치</b>와 <b>템포</b> 사이 <b>공 착지 방향 설정</b> 줄에 <b>자동 착지 | 공 착지 방향 설정</b> 단추가 있어요. 방향 설정을 누르면 공을 받는 팀 코트 위에 <b>착지 9칸이 반투명하게 덮여</b> 칸마다 이름이 보이고, 코트의 칸을 눌러 고르면 바로 적용돼요(고른 칸은 파랗게 채워져요). 상대 서브는 칸마다 A·B·C·D 4칸으로 나뉘어요. <b>자동 착지</b>를 누르면 직접 고른 착지를 지우고 덮인 칸도 닫혀요. 시작 위치·도착 위치 단추 안의 <b>ⓘ</b>를 누르면 짧은 참고사항 창이 떠요. <b>휴대폰</b>도 가로로 돌리면 PC와 같은 배치예요. 태블릿 세로처럼 좁은 화면은 코트를 세로로 세우고 코트 아래 재생 카드를 써요. 오른쪽 탭에서 <b>상황별 대형</b>(공격 과정(상대 공격·위치·템포·공격 선수·페이크, 공 착지 방향 설정은 공격자 위치 아래 줄) · 대형 고르기·저장. 공격 과정을 먼저 정하고 대형을 바꿔 가며 그 공격을 돌려 보면 좋아요) · <b>포지션</b> · <b>보관함·공유</b>(불러오기 · 고쳐 저장 · 공유)를 고르고, 그 아래 작은 단추로 한 묶음씩 보여 줘요. <b>휴대폰</b>은 위쪽 왼편에 코트, 오른편에 대형 조합 1·2·3 단계가 있고, 그 아래로 공격 상황 편집·포지션 배정·📂 대형 보관함(불러오기·저장) → 공유가 이어져요.</li>
+          <li>화면 배치: <b>PC</b>는 화면 왼쪽 절반에 코트를 <b>가로로 눕혀</b>(우리 팀 오른쪽, 상대 왼쪽) 두고, 코트 <b>바로 위 한 줄</b>에 ▶ 재생·⟲ 다시보기, 편집(끔·시작 위치·도착 위치) 단추가 있어요. <b>공격 과정</b> 탭의 공격 동작에서 <b>공격자 위치</b>와 <b>템포</b> 사이 <b>공 착지 방향 설정</b> 줄에 <b>자동 착지 | 공 착지 방향 설정</b> 단추가 있어요. 방향 설정을 누르면 공을 받는 팀 코트 위에 <b>착지 9칸이 반투명하게 덮여</b> 칸마다 이름이 보이고, 코트의 칸을 눌러 고르면 바로 적용돼요(고른 칸은 파랗게 채워져요). 상대 서브는 칸마다 A·B·C·D 4칸으로 나뉘어요. <b>자동 착지</b>를 누르면 직접 고른 착지를 지우고 덮인 칸도 닫혀요(자동 착지 글자 밑 <b>ⓘ 기준</b>을 누르면 어디로 떨어지는지 짧은 창이 떠요). 시작 위치·도착 위치 단추 안의 <b>ⓘ</b>를 누르면 짧은 참고사항 창이 떠요. <b>휴대폰</b>도 가로로 돌리면 PC와 같은 배치예요. 태블릿 세로처럼 좁은 화면은 코트를 세로로 세우고 코트 아래 재생 카드를 써요. 오른쪽 탭에서 <b>상황별 대형</b>(공격 과정(상대 공격·위치·템포·공격 선수·페이크, 공 착지 방향 설정은 공격자 위치 아래 줄) · 대형 고르기·저장. 공격 과정을 먼저 정하고 대형을 바꿔 가며 그 공격을 돌려 보면 좋아요) · <b>포지션</b> · <b>보관함·공유</b>(불러오기 · 고쳐 저장 · 공유)를 고르고, 그 아래 작은 단추로 한 묶음씩 보여 줘요. <b>휴대폰</b>은 위쪽 왼편에 코트, 오른편에 대형 조합 1·2·3 단계가 있고, 그 아래로 공격 상황 편집·포지션 배정·📂 대형 보관함(불러오기·저장) → 공유가 이어져요.</li>
           <li><b>대형 조합</b>: ① <b>리시브 대형</b>(상대 서브 때 서는 자리: 3-4-1-1 기본형·3-2-3-1 수비형·3-5-1 3명 리시브·2-6-1 2명 리시브, 숫자는 뒤(서브 받는 줄)부터 네트 쪽으로 몇 명씩), ② <b>블로킹 대형</b>(상대 공격 때 '네트 앞에서 막는 사람 수 – 뒤에서 받는 사람 수': 6-3부터 1-8까지, 레백·센백·라백은 블로킹하지 않아요), ③ <b>상대 공격</b>(레프트·앞차·백차·라이트·B속공·시간차·A속공·백A속공)을 고르고 <b>▶ 조합 재생</b>을 누르면 서브 리시브 → 블로킹을 이어서 보여 줘요. ③ 상대 공격은 <b>공격 과정</b> 탭(좁은 화면은 공격 상황 편집 카드) 맨 위 <b>고치는 공격</b> 목록(▾, 서브도 있어요)에 있고, 고르면 고른 리시브·블로킹 대형으로 그 공격이 바로 재생돼요. 그 아래 <b>공격 동작</b>에서 공격자 위치·템포와 <b>공격하는 선수</b>(왼쪽)·<b>페이크 선수</b>(오른쪽)를 고쳐 보면 돼요. 상대 공격도 누가 때릴지 바꿀 수 있어요. 두 칸 모두 <b>A 옆 백A</b>를 고르면 속공수(A)가 백A 자리에서 때리거나 페이크해요. 시작 위치를 고르면 ① 서브 리시브 장면, 도착 위치를 고르면 ② 블로킹 장면이 나오고, <b>조합 끄기</b>를 누르면 원래 대형으로 돌아가요. 자리를 바꾸려면 편집 단추(PC·휴대폰 가로는 코트 위 단추 줄, 좁은 화면은 코트 아래 재생 카드)에서 <b>시작 위치</b>(① 리시브 자리)나 <b>도착 위치</b>(② 블로킹·수비 자리)를 고르고 우리 팀·상대 팀 점을 끌어요(상대 공격수·페이크 공격수의 도착은 공격 과정이 정해요). 네트 앞 블로킹 칸에 놓은 선수가 블로커가 되고, 뒤에서 받는 선수도 원하는 자리로 옮겨요. <b>고친 자리는 그 대형의 기본값</b>으로 남아(칩에 '고침' 표시) 다음에 골라도 그대로예요. 블로킹 자리는 블로킹 대형과 상대 공격마다 따로 남고, <b>현재 모드 초기화</b>를 누르면 처음 자리로 돌아가요. 보관함 대형은 저장할 때만 바뀌고, 보관함에서 대형을 불러오거나 코트 위 제목에서 상황을 바꾸면 조합이 꺼져요. PC의 <b>조합표</b>는 리시브 × 블로킹 칸을 눌러 바로 재생하고, 이 기기에서 한 번 재생해 본 조합에 ✓를 달아요. <b>조합 저장</b>에서 '파일 선택 후 내용입력' 칸을 눌러 📂 대형 보관함 폴더를 고르고(<b>+ 새 폴더 만들기</b>도 돼요, 고르지 않으면 '대형 조합' 폴더) 이름을 넣어 저장하면 '이름 · ① 서브 리시브'와 '이름 · ② (공격) 블로킹' 대형 2개로 저장돼요(블로킹 대형은 도착 위치까지). 그 폴더에 같은 이름이 있으면 <b>💾 덮어쓰기</b>, 없으면 <b>💾 새로 저장</b>이에요. 공격자 위치·템포·공격 선수·페이크는 같은 <b>상황별 대형</b> 탭 아래 <b>공격 상황 편집</b>에서 고쳐요. 대형 자리는 9인제에서 널리 쓰는 모양을 바탕으로 한 출발점이니, 불러와서 팀에 맞게 고쳐 써요.</li>
           <li><b>📂 대형 보관함</b>: 맨 위 폴더 칸 하나가 <b>불러올 목록이자 저장할 곳</b>이에요. 폴더를 고르면 그 폴더의 대형이 버튼으로 나오고, 누르면 바로 코트에 불러와요(지금 코트의 대형은 테두리로 표시돼요). 대형 버튼은 <b>상대가 공격할 때(우리 수비)</b>·<b>우리가 공격할 때(커버)</b>로 나뉘어 보여요. 🔍 찾기 칸에 적으면 모든 폴더에서 대형·폴더 이름으로 찾아요. 폴더 이름 바꾸기·복사·삭제와 💡 폴더 이름 Tip은 폴더 칸 옆 <b>⋯ 폴더</b>에 있고, 새 폴더는 폴더 칸 맨 아래 <b>+ 새 폴더 만들기</b>로 만들어요. 불러온 대형은 목록 아래에서 <b>✏️ 이름</b>을 바꾸거나 <b>🗑️ 삭제</b>해요. 공격 옵션(레프트·A속공 등)이나 공격 상황을 바꿔도 지금 고른 폴더를 그대로 지켜요: 그 폴더에 그 상황 대형이 있으면 그것을 불러오고, 없으면 지금 대형을 그대로 둬요(기본 대형 폴더일 때만 기본 대형으로 바뀌어요). 맨 아래 저장 줄은 위 <b>공격 옵션 목록</b>에서 이름을 고르거나(+ 새 공격 옵션 추가로 목록에 넣을 수 있어요) 칸에 적어요. 이름이 불러온 대형과 같으면 <b>💾 덮어쓰기</b>, 다르면 <b>💾 새로 저장</b>이 되고, <b>➕ 새 이름으로</b>는 불러온 대형은 그대로 두고 하나 더 저장해요. 도트를 고치면 '● 고쳤어요'가 뜨고, 저장하지 않고 다른 대형을 누르면 한 번 물어봐요. 편집 모드를 켜면 편집 단추 아래(PC·휴대폰 가로는 코트 위 단추 줄, 좁은 화면은 코트 아래 재생 카드)에도 같은 💾 저장 버튼이 나와서 위로 올라가지 않아도 돼요.</li>
           <li>처음 쓰는 사람(코드 없이 계속하기·새 코드 만들기)은 <b>기본 대형(3인블로킹 기준)</b> 폴더의 대형 12가지로 시작해요. 고쳐서 저장하면 그 방에서는 내 대형이 기준이 되고, 이미 대형을 저장해 둔 방은 그대로예요.</li>
@@ -4143,7 +4149,7 @@
         <div id="simBallBar">
           <label class="field-label">공 착지 방향 설정</label>
           <div class="seg" id="simBallSeg" role="group" aria-label="공 착지 방향">
-            <button type="button" id="btnSimBallAuto" title="직접 고른 착지를 지우고 자동으로 정한 곳에 떨어지게 해요">자동 착지</button>
+            <button type="button" id="btnSimBallAuto" title="직접 고른 착지를 지우고 자동으로 정한 곳에 떨어지게 해요"><span>자동 착지</span><span class="auto-info" role="button" tabindex="0" aria-label="자동 착지 기준 참고사항">ⓘ 기준</span></button>
             <button type="button" id="btnSimBall" aria-pressed="false" title="코트 위에 공 착지 칸을 반투명하게 덮어 보여 주고, 칸을 누르면 지금 공격 상황에 바로 적용해요">공 착지 방향 설정</button>
           </div>
         </div>
@@ -8424,6 +8430,26 @@
       i.addEventListener('click', open, true);
       i.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' ') open(e); });
     });
+    // TJ 12-23: 자동 착지 글자 밑 'ⓘ 기준' — 자동 착지가 어디로 떨어지는지(getFormation·pickLanding 기준) 짧게 알려 줘요
+    const autoInfo = document.querySelector('#btnSimBallAuto .auto-info');
+    if(autoInfo){
+      const openAuto = e => {
+        e.stopPropagation(); e.preventDefault();
+        const same = pop && pop.dataset.mode==='auto'; close(); if(same) return;
+        pop = document.createElement('div'); pop.className = 'qe-pop'; pop.dataset.mode = 'auto'; pop.setAttribute('role','dialog');
+        pop.innerHTML = '<button type="button" class="x" aria-label="닫기">×</button><b class="t">ⓘ 자동 착지 기준</b>'
+          + '<p><b>상대 공격</b>: 우리 수비 대형에서 공을 받으러 가는 선수 자리로 떨어져요. 블로킹 뒤를 받치는 커버 선수가 먼저이고, 없으면 공격자 쪽 줄에 가장 가까운 수비수 자리예요.</p>'
+          + '<p><b>우리 공격</b>: 때린 자리에서 곧게 상대 코트 가운데 깊이로 가요. <b>상대 서브</b>: 우리 코트 한가운데(8번 칸)예요.</p>'
+          + '<p>블로커가 붙으면 막힘·빗겨나감 결과가 먼저 보여요. 원하는 곳이 있으면 공 착지 방향 설정으로 직접 골라요.</p>';
+        document.body.appendChild(pop);
+        const r = autoInfo.getBoundingClientRect();
+        pop.style.left = Math.max(8, Math.min(r.left + scrollX - 20, scrollX + innerWidth - pop.offsetWidth - 8)) + 'px';
+        pop.style.top = (r.bottom + scrollY + 8) + 'px';
+        pop.querySelector('.x').addEventListener('click', close);
+      };
+      autoInfo.addEventListener('click', openAuto, true);
+      autoInfo.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' ') openAuto(e); });
+    }
     document.addEventListener('click', e=>{ if(pop && !pop.contains(e.target)) close(); });
     addEventListener('keydown', e=>{ if(e.key==='Escape') close(); });
     addEventListener('resize', close);
