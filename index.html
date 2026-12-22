@@ -2750,7 +2750,8 @@
   .gate-privacy{ display:block; margin-top:10px; text-align:center; font-size:12px; color:var(--text-dim); text-decoration:underline; text-underline-offset:3px; }
   /* ---------- 화면 결 개편(TJ 12-22) — 배치는 그대로, 색·모서리·코트만 ----------
      a-look = 기본(양쌤)·눈 보호 모드의 '분석 데스크': 파란 메뉴줄(TJ 12-22), 크림 종이 패널, 주황 코트+청록 바닥, 각진 모서리, 그림자 없음
-     b-look = 경기 분석(수동)·팀 누적 분석 대시보드(어두운 모드는 12-22에 없앰): 짙은 남색 바탕, 주황 사선 표시
+     b-look = 모든 탭이 같이 쓰는 대시보드 구조(주황 사선 표시). 아래 b-look 기본 색은 짙은 남색이고,
+     기본 모드(ys-mode)는 이를 반전한 밝은 색, 눈 보호 모드(eye-mode)는 따뜻한 종이색으로 덮어써요(TJ 12-22). 주황 코트·청록 바깥은 두 모드 모두 그대로
      어느 쪽을 쓸지는 syncLook()이 화면 모드·지금 탭을 보고 정해요. */
   body.a-look{ --navy:#2459C9; --bg:#F3EEE4; --panel:#FFFDF8; --panel-2:#F6F1E7; --border:#E2D8C6; --border-2:#CFC2AA; --radius-lg:4px; --radius-md:3px; --shadow:none; }
   body.a-look .mode-seg-wrap{ max-width:none; margin:0 0 20px; border-radius:0; border:0; background:#2459C9; box-shadow:none; padding:0 16px; gap:8px; min-height:56px; }
@@ -2830,6 +2831,66 @@
   body.b-look #sceneGroup [stroke="#FF9570"]{ stroke:#FFFDF8; }
   body.b-look #net rect[fill="#08090B"]{ fill:#0E1530; }
   body.b-look .mk-court{ background:linear-gradient(90deg,#F2A04C,#E8893A); border-color:#2C8689; }
+
+  /* 기본 모드(TJ 12-22): 짙은 남색 대시보드를 반전한 밝은 대시보드. 같은 구조, 코트는 그대로 */
+  body.ys-mode.b-look{
+    --bg:#EBEEF3; --panel:#F7F8FB; --panel-2:#E3E7F0; --border:#CED4E1; --border-2:#B4BDD1;
+    --text:#0E1530; --text-dim:#3F4A6B; --muted:#5F6B87;
+    --accent:#E2622B; --accent-2:#2E5BD8; --accent-text:#C24B16; --accent-soft:rgba(226,98,43,0.12); --on-accent:#FFFFFF;
+    --grad:linear-gradient(100deg,#E2622B 0%,#E2622B 100%); --navy:#0E1530;
+    --own:#2E5BD8; --opp:#D23F55; --ball:#B8892A;
+    --good:#1F7A45; --good-soft:rgba(31,122,69,0.12); --warn:#A85400; --warn-soft:rgba(168,84,0,0.12);
+  }
+  body.ys-mode.b-look .topbar h1, body.ys-mode.b-look .login-card h1, body.ys-mode.b-look .scenario-title{ color:#0E1530; }
+  body.ys-mode.b-look .topbar{ border-bottom-color:#CED4E1; }
+  body.ys-mode.b-look .mode-seg-wrap{ background:#F7F8FB; border-bottom-color:#E2622B; }
+  body.ys-mode.b-look .tab-bar button{ color:#3F4A6B; }
+  body.ys-mode.b-look .tab-bar button.active{ color:#FFFFFF; }
+  body.ys-mode.b-look .tab-bar button.active::before, body.ys-mode.b-look .card > h2::before, body.ys-mode.b-look #analysisCard > h2::before, body.ys-mode.b-look #graphCard > .card-title-row::before{ background:#E2622B; }
+  body.ys-mode.b-look .tab-bar button:not(.active):hover{ background:rgba(14,21,48,0.06); color:#0E1530; }
+  body.ys-mode.b-look .code-pill, body.ys-mode.b-look #btnFeatureGuide, body.ys-mode.b-look #btnLocalExit{ background:#E3E7F0; border-color:#B4BDD1; color:#0E1530; }
+  body.ys-mode.b-look .seg, body.ys-mode.b-look #themeSeg{ background:#E3E7F0; border-color:#CED4E1; }
+  body.ys-mode.b-look .seg button{ color:#3F4A6B; }
+  body.ys-mode.b-look .seg button.active, body.ys-mode.b-look .sim-subtabs button.active{ background:#0E1530; color:#FFFFFF; }
+  body.ys-mode.b-look .card > h2{ color:#0E1530; border-bottom-color:#CED4E1; }
+  body.ys-mode.b-look #analysisCard > h2, body.ys-mode.b-look #graphCard > .card-title-row{ background:#E3E7F0; }
+  body.ys-mode.b-look .fgroup, body.ys-mode.b-look .combo-step{ background:#EFF2F6; border-color:#CED4E1; }
+  body.ys-mode.b-look .combo-step.now{ border-color:#E2622B; }
+  body.ys-mode.b-look .btn.primary, body.ys-mode.b-look .tl-btn.primary, body.ys-mode.b-look #simStage #btnPlay, body.ys-mode.b-look .qr-mode-btn{ background:#E2622B; color:#FFFFFF; }
+  body.ys-mode.b-look .btn.primary:hover, body.ys-mode.b-look .qr-mode-btn:hover{ background:#C24B16; }
+  body.ys-mode.b-look .combo-k{ background:#E2622B; color:#FFFFFF; }
+  body.ys-mode.b-look .combo-pick{ color:#C24B16; }
+  body.ys-mode.b-look .court-wrap{ border-color:#CED4E1; }
+
+  /* 눈 보호 모드(TJ 12-22): 따뜻한 종이색·짙은 갈색 글자, 파란빛·형광 줄이고 대비를 낮춤. 같은 구조, 코트는 그대로 */
+  body.eye-mode.b-look{
+    --bg:#EFE6D3; --panel:#F5EEDF; --panel-2:#E8DEC8; --border:#D9CCB0; --border-2:#C8B998;
+    --text:#3A3226; --text-dim:#5F5644; --muted:#6F6552;
+    --accent:#9A5A2E; --accent-2:#3F6A85; --accent-text:#8A4F27; --accent-soft:rgba(154,90,46,0.12); --on-accent:#FBF5EA;
+    --grad:linear-gradient(100deg,#9A5A2E 0%,#9A5A2E 100%); --navy:#5E4A32;
+    --own:#3F6A85; --opp:#A44B3E; --ball:#C9A24A;
+    --good:#52703A; --good-soft:rgba(82,112,58,0.13); --warn:#7E6119; --warn-soft:rgba(126,97,25,0.12);
+  }
+  body.eye-mode.b-look .topbar h1, body.eye-mode.b-look .login-card h1, body.eye-mode.b-look .scenario-title{ color:#3A3226; }
+  body.eye-mode.b-look .topbar{ border-bottom-color:#D9CCB0; }
+  body.eye-mode.b-look .mode-seg-wrap{ background:#E8DEC8; border-bottom-color:#9A5A2E; }
+  body.eye-mode.b-look .tab-bar button{ color:#5F5644; }
+  body.eye-mode.b-look .tab-bar button.active{ color:#FBF5EA; }
+  body.eye-mode.b-look .tab-bar button.active::before, body.eye-mode.b-look .card > h2::before, body.eye-mode.b-look #analysisCard > h2::before, body.eye-mode.b-look #graphCard > .card-title-row::before{ background:#9A5A2E; }
+  body.eye-mode.b-look .tab-bar button:not(.active):hover{ background:rgba(58,50,38,0.06); color:#3A3226; }
+  body.eye-mode.b-look .code-pill, body.eye-mode.b-look #btnFeatureGuide, body.eye-mode.b-look #btnLocalExit{ background:#E8DEC8; border-color:#C8B998; color:#3A3226; }
+  body.eye-mode.b-look .seg, body.eye-mode.b-look #themeSeg{ background:#E8DEC8; border-color:#D9CCB0; }
+  body.eye-mode.b-look .seg button{ color:#5F5644; }
+  body.eye-mode.b-look .seg button.active, body.eye-mode.b-look .sim-subtabs button.active{ background:#5E4A32; color:#FBF5EA; }
+  body.eye-mode.b-look .card > h2{ color:#3A3226; border-bottom-color:#D9CCB0; }
+  body.eye-mode.b-look #analysisCard > h2, body.eye-mode.b-look #graphCard > .card-title-row{ background:#E8DEC8; }
+  body.eye-mode.b-look .fgroup, body.eye-mode.b-look .combo-step{ background:#F1E9D8; border-color:#D9CCB0; }
+  body.eye-mode.b-look .combo-step.now{ border-color:#9A5A2E; }
+  body.eye-mode.b-look .btn.primary, body.eye-mode.b-look .tl-btn.primary, body.eye-mode.b-look #simStage #btnPlay, body.eye-mode.b-look .qr-mode-btn{ background:#9A5A2E; color:#FBF5EA; }
+  body.eye-mode.b-look .btn.primary:hover, body.eye-mode.b-look .qr-mode-btn:hover{ background:#86491F; }
+  body.eye-mode.b-look .combo-k{ background:#9A5A2E; color:#FBF5EA; }
+  body.eye-mode.b-look .combo-pick{ color:#8A4F27; }
+  body.eye-mode.b-look .court-wrap{ border-color:#D9CCB0; }
 </style>
 <!-- ======================================================================
      FIREBASE 연결 설정
@@ -3666,7 +3727,7 @@
         <li><b>경기 분석(AI)</b>정확도를 높이는 중이라 잠시 쉬어요.</li>
         <li><b>공유</b>대형은 <b>보기 전용 링크나 GIF</b>로, 경기 분석은 <b>조회 링크</b>로 보내요.</li>
         <li><b>팀과 함께 쓰기</b><b>코드</b>를 만들어 팀원과 나누면 같은 대형·기록을 함께 보고 고쳐요. 누가 언제 무엇을 고쳤는지 활동 로그에 남아요.</li>
-        <li><b>화면 모드</b>기본(양쌤)·눈 보호 중에서 골라요. 모든 탭(전술 시뮬레이션·경기 분석(수동)·팀 누적 분석)이 같은 짙은 남색 대시보드와 주황 코트(청록 바닥)로 보여서 탭을 바꿔도 화면 구조가 그대로예요. 눈 보호는 움직임 효과를 줄이고 글 줄 간격을 넓혀요.</li>
+        <li><b>화면 모드</b>기본(양쌤)·눈 보호 중에서 골라요. 모든 탭(전술 시뮬레이션·경기 분석(수동)·팀 누적 분석)이 같은 대시보드 구조와 주황 코트(청록 바닥)로 보여서 탭을 바꿔도 화면 구조가 그대로예요. 기본은 흰 바탕에 남색 글자로 또렷하고, 눈 보호는 따뜻한 종이색 바탕과 갈색 글자로 파란빛·눈부심을 줄이고 움직임 효과를 줄이며 글 줄 간격을 넓혀요.</li>
         <li><b>휴대폰은 가로로</b>휴대폰에서는 <b>가로 화면</b>으로만 써요. 세로로 들면 '가로로 돌려 주세요' 안내가 나오고, 가로로 돌리면 PC와 같은 배치(위 메뉴줄, 왼쪽 코트, 오른쪽 편집 칸)로 보여요. 글자가 작으면 두 손가락으로 벌려 키워요.</li>
         <li><b>뒤로가기</b>휴대폰·태블릿에서 뒤로가기를 누르면 열린 창을 닫고 바로 전에 보던 탭으로 돌아가요. 맨 처음 화면에서는 한 번 더 눌러야 나가요.</li>
       </ul>
@@ -3695,8 +3756,8 @@
     <button data-appmode="settings" id="btnModeSettings" style="display:none;">⚙️ 설정</button>
   </div>
   <div class="seg" id="themeSeg" title="화면 모드">
-    <button data-theme="ys" title="기본 화면. 모든 탭이 같은 짙은 남색 대시보드로 보여요">🏐 기본</button>
-    <button data-theme="eye" title="오래 볼 때 눈의 피로를 줄여요">🌿 눈 보호</button>
+    <button data-theme="ys" title="기본 화면. 흰 바탕에 남색 글자로 또렷하게 보여요">🏐 기본</button>
+    <button data-theme="eye" title="따뜻한 종이색 바탕과 갈색 글자로 오래 볼 때 눈의 피로를 줄여요">🌿 눈 보호</button>
   </div>
   <button class="btn" id="btnLocalExit" style="display:none;">🚪 나가기</button>
 </div>
@@ -8561,7 +8622,7 @@
     syncLook();
     if(window.taGrowthRepaint) window.taGrowthRepaint(); // 팀 누적 분석 성장 그래프도 새 테마 색으로
   }
-  // 화면 결: 기본 모드는 '분석 데스크'(a-look), 어두운 모드와 기본 모드의 경기 분석(수동)·팀 누적 분석은 짙은 남색 대시보드(b-look)
+  // 화면 결: 모든 탭이 같은 대시보드 구조(b-look). 색은 화면 모드가 정해요(기본=밝은 반전, 눈 보호=종이색, TJ 12-22)
   function syncLook(){
     const b = document.body, vc = document.getElementById('videoCol');
     const light = b.classList.contains('ys-mode') || b.classList.contains('eye-mode'); // TJ 12-22: 눈 보호 모드도 기본과 같은 결
@@ -8571,7 +8632,7 @@
     b.classList.toggle('b-look', dark || dash);
     b.classList.toggle('a-look', false);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if(meta && (dark || dash)) meta.content = '#0E1530';
+    if(meta && (dark || dash)) meta.content = b.classList.contains('eye-mode') ? '#EFE6D3' : '#EBEEF3';
     if(was !== b.classList.contains('b-look') && window.taGrowthRepaint) window.taGrowthRepaint();
   }
   window.syncLook = syncLook;
