@@ -564,9 +564,11 @@
   .nine-zone-grid button{ padding:12px 4px; font-size:11.5px; font-weight:600; border:1px solid var(--border); background:var(--panel); color:var(--text-dim); border-radius:6px; cursor:pointer; font-family:inherit; }
   .nine-zone-grid button:hover{ background:rgba(255,255,255,0.04); color:var(--text); }
   .nine-zone-grid button.active{ background:var(--grad); color:var(--on-accent); border-color:transparent; }
-  /* 서브 착지: 칸 사이·사이드라인·끝선 쪽 작은 점 */
-  .nine-zone-grid button.zone-dot{ width:14px; height:14px; min-height:0; padding:0; border-radius:50%; justify-self:center; align-self:center; background:var(--panel); border:1.5px solid var(--border-2); }
-  .nine-zone-grid button.zone-dot.active{ background:var(--grad); border-color:transparent; box-shadow:0 0 0 3px rgba(232,93,42,0.25); }
+  /* 서브 착지: 9칸을 칸마다 A~D 4칸으로(36칸) */
+  .nine-zone-grid.serve-sub{ gap:2px; }
+  .nine-zone-grid button.zone-sub{ min-height:32px; padding:2px 0; font-size:12px; font-weight:700; }
+  .nine-zone-grid button.zone-sub.zs-gap-l{ margin-left:5px; }
+  .nine-zone-grid button.zone-sub.zs-gap-t{ margin-top:5px; }
   /* 네트 표기: 위치 칸 위쪽이 네트(전위), 아래로 갈수록 후위 */
   /* "공 착지 방향 직접 설정" grid: laid out in the same orientation as the court view, with the net on the matching side */
   .landing-court{ display:flex; gap:4px; }
@@ -4126,7 +4128,7 @@
           <div class="fgroup">
           <div class="fgroup-head"><span class="fg-ic">🎯</span><span class="fg-title">공 착지</span><span class="fg-sub">공이 떨어질 자리를 직접 골라요</span></div>
           <div class="check-row" style="margin-top:0;"><input type="checkbox" id="customLandingToggle"><label for="customLandingToggle">공 착지 방향 직접 설정</label></div>
-          <div class="field-note" style="margin-top:0;">아래 칸이나 코트 위에 반투명하게 덮인 칸을 누르면 저장하지 않아도 지금 공격 상황에 바로 적용되고, 처음부터 다시 재생해서 공이 떨어지는 곳을 보여줘요. 상대 서브는 칸 사이·측면의 작은 점도 고를 수 있어요.</div>
+          <div class="field-note" style="margin-top:0;">아래 칸이나 코트 위에 반투명하게 덮인 칸을 누르면 저장하지 않아도 지금 공격 상황에 바로 적용되고, 처음부터 다시 재생해서 공이 떨어지는 곳을 보여줘요. 상대 서브는 9칸을 칸마다 4칸(A·B·C·D)으로 나눈 36칸에서 골라요.</div>
           <div id="customLandingRow" style="display:none; margin-top:6px;">
             <div class="landing-court net-top" id="landingCourt">
             <div class="landing-net">네트</div>
@@ -4148,7 +4150,7 @@
               <p style="margin:0 0 8px;"><b>앞·뒤</b> — 주황색 "네트" 막대에 가까운 줄이 "앞", 먼 줄이 "뒤"예요.</p>
               <p style="margin:0 0 8px;"><b>왼쪽·오른쪽</b> — 공격하는 팀이 아니라 <b>공을 받는 팀</b>이 네트를 바라볼 때의 왼쪽·오른쪽이에요. 상대 공격이면 우리 팀 기준, 우리 공격이면 상대 팀 기준이에요.</p>
               <p style="margin:0 0 8px;"><b>코트 화살표</b> — 공격수가 때린 자리에서 고른 칸까지 흰 화살표와 과녁(◎)이 그려져요. 그 길에 블로커 손이 있으면 두 명 이상일 때 <b>🚫 블로킹에 막힘</b>(빨강, 공격한 팀 쪽으로 튕김), 한 명일 때 <b>↪ 블로킹 맞고 빗겨나감</b>(연두, 바깥쪽으로 꺾임)으로 바뀌고, 고른 칸은 흐린 ✕로 남아요. 막히지 않게 보려면 블로커를 피하는 칸을 고르거나 블로커 도착 위치를 옮겨요.</p>
-              <p style="margin:0 0 8px;"><b>상대 서브</b>일 때는 칸 사이와 <b>사이드라인·끝선 쪽</b>에 작은 점이 더 생겨요. 실제 경기처럼 칸과 칸 사이나 코트 옆·끝으로 들어오는 서브는 점을 눌러 정해요.</p>
+              <p style="margin:0 0 8px;"><b>상대 서브</b>일 때는 9칸에 받는 팀 기준 <b>번호</b>가 붙고(앞줄 왼쪽부터 4·3·2, 가운데 7·8·9, 뒷줄 5·6·1), 칸마다 <b>A·B·C·D 4칸</b>으로 나뉘어요. 화면에서 칸의 <b>오른쪽 위가 A</b>, 시계 반대 방향으로 <b>왼쪽 위 B</b>, <b>왼쪽 아래 C</b>, <b>오른쪽 아래 D</b>예요. 예를 들어 <b>5D</b>는 5번 칸의 오른쪽 아래예요.</p>
               <p style="margin:0;" id="landingSideHint"></p>
             </div>
           </div>
@@ -5050,7 +5052,7 @@
   const OWN_COL_X = [80, 200, 320];
   const OPP_COL_X = [320, 200, 80]; // mirrored: opponent's own-left (col 0) is physical x=320
   function nineZoneToXY(col, row, isOurAttack){
-    // col/row는 0~2 칸 번호예요. 서브 착지는 칸 사이(0.5·1.5)나 사이드라인·끝선 쪽(-0.4·2.4)도 써요 — 칸 간격(120)으로 이어서 계산해요.
+    // col/row는 0~2 칸 번호예요. 서브 착지는 칸 안 4칸(±0.25)을 쓰고, 예전에 저장한 칸 사이(0.5·1.5)·사이드라인 쪽(-0.4·2.4) 값도 그대로 재생돼요 — 칸 간격(120)으로 이어서 계산해요.
     // left/right follow the ATTACKER's own facing, not the receiving side
     const x = isOurAttack ? OWN_COL_X[0] + 120*col : OPP_COL_X[0] - 120*col;
     const y = isOurAttack ? OPP_ROW_Y.front - 120*row : OWN_ROW_Y.front + 120*row;
@@ -7399,17 +7401,25 @@
     progress = 0; ballCurrent = null; playing = true; updatePlayBtn();
     document.getElementById('customStatus').textContent = useLanding ? `공 착지를 '${zb.dataset.label||zb.textContent}'(으)로 바로 적용했어요.` : '공 착지 직접 설정을 껐어요. 자동으로 정한 곳에 떨어져요.';
   }
-  // 서브 착지용 작은 점: 칸 사이(0.5·1.5)와 사이드라인·끝선 쪽(-0.4·2.4). 상대 서브일 때만 보여요.
+  // 서브 착지(TJ 12-22): 9칸을 칸마다 4칸(A·B·C·D)으로 나눠 36칸에서 골라요. 상대 서브일 때만 보여요.
+  // 칸 번호는 받는 팀(우리) 기준 통상 번호: 앞줄 4·3·2, 가운데 7·8·9, 뒷줄 5·6·1(왼쪽→오른쪽).
+  // 작은 칸은 화면 기준으로 오른쪽 위 A에서 시계 반대 방향: B(왼쪽 위)·C(왼쪽 아래)·D(오른쪽 아래).
   (()=>{
     const grid = document.getElementById('landingNineZone');
-    const COLS = [-0.4,0,0.5,1,1.5,2,2.4], ROWS = [0,0.5,1,1.5,2,2.4];
-    COLS.forEach(c=>ROWS.forEach(r=>{
-      if(Number.isInteger(c) && Number.isInteger(r)) return;
+    [0,1,2].forEach(c=>[0,1,2].forEach(r=>[-0.25,0.25].forEach(dc=>[-0.25,0.25].forEach(dr=>{
       const b = document.createElement('button');
-      b.className = 'zone-dot'; b.dataset.col = c; b.dataset.row = r;
+      b.className = 'zone-sub'; b.dataset.col = c+dc; b.dataset.row = r+dr; b.dataset.bc = c; b.dataset.br = r;
       grid.appendChild(b);
-    }));
+    }))));
   })();
+  // 받는 팀이 우리일 때 nineZoneToXY의 col 0 = 우리 오른쪽(화면 기준 아님) → 통상 번호
+  const SERVE_ZONE_NO = [[2,3,4],[9,8,7],[1,6,5]]; // [row][col]
+  function serveSubLetter(b){
+    const d = toDisplay(nineZoneToXY(Number(b.dataset.col), Number(b.dataset.row), false));
+    const o = toDisplay(nineZoneToXY(Number(b.dataset.bc), Number(b.dataset.br), false));
+    const right = d[0] > o[0], top = d[1] < o[1];
+    return top ? (right ? 'A' : 'B') : (right ? 'D' : 'C');
+  }
   document.querySelectorAll('#landingNineZone button').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       document.querySelectorAll('#landingNineZone button').forEach(b=>b.classList.remove('active'));
@@ -7425,7 +7435,7 @@
   });
   // TJ 12-22: '공 착지·적용' 단추를 누르면 코트 위(공을 받는 팀 쪽)에 9칸을 반투명하게 덮어 보여 줘요.
   // 칸 크기는 실제 코트 120×120 구역 그대로이고, 칸을 누르면 오른쪽 9칸 단추를 누른 것과 똑같이 바로 적용돼요.
-  // 상대 서브면 칸 사이·사이드라인·끝선 쪽 작은 점도 함께 그려요.
+  // 상대 서브면 9칸을 테두리로 두고 칸마다 A~D 작은 칸 4개(36칸)를 그려 골라요.
   function drawLandingOverlay(){
     const layer = document.getElementById('landingOverlayLayer'); if(!layer) return;
     layer.innerHTML = '';
@@ -7444,9 +7454,14 @@
     // 받는 팀 코트 반쪽 테두리를 살짝 밝혀서 어느 쪽에 떨어지는지 먼저 보이게 해요
     layer.appendChild(mk('rect', {x:20, y: our?20:380, width:360, height:360, fill:'rgba(13,40,80,0.10)', 'pointer-events':'none'}));
     const btns = [...document.querySelectorAll('#landingNineZone button')];
-    btns.filter(b=>!b.classList.contains('zone-dot')).forEach(b=>{
+    btns.filter(b=>!b.classList.contains('zone-sub')).forEach(b=>{
       const [cx, cy] = nineZoneToXY(Number(b.dataset.col), Number(b.dataset.row), our);
       const on = useLanding && b.classList.contains('active');
+      if(serve){ // 서브: 큰 칸은 테두리만(고르는 건 안의 A~D 작은 칸)
+        layer.appendChild(mk('rect', {x:cx-58, y:cy-58, width:116, height:116, rx:6, fill:'none', 'pointer-events':'none',
+          stroke: on ? '#2459C9' : 'rgba(255,255,255,0.9)', 'stroke-width': on ? 3 : 2}));
+        return;
+      }
       const g = mk('g', {class:'lz', role:'button', 'aria-label': '공 착지 ' + (b.dataset.label||b.textContent)});
       g.appendChild(mk('rect', {x:cx-58, y:cy-58, width:116, height:116, rx:6,
         fill: on ? 'rgba(36,89,201,0.42)' : 'rgba(255,255,255,0.13)',
@@ -7459,12 +7474,17 @@
       g.addEventListener('click', e=>{ e.stopPropagation(); pick(b); });
       layer.appendChild(g);
     });
-    if(serve) btns.filter(b=>b.classList.contains('zone-dot')).forEach(b=>{
+    if(serve) btns.filter(b=>b.classList.contains('zone-sub')).forEach(b=>{
       const [cx, cy] = nineZoneToXY(Number(b.dataset.col), Number(b.dataset.row), false);
       const on = useLanding && b.classList.contains('active');
-      const g = mk('g', {class:'lz', role:'button', 'aria-label': '공 착지 ' + (b.dataset.label||'')});
-      g.appendChild(mk('circle', {cx, cy, r:16, fill:'transparent'}));
-      g.appendChild(mk('circle', {cx, cy, r: on ? 8 : 5.5, fill: on ? '#2459C9' : 'rgba(255,255,255,0.85)', stroke: on ? '#fff' : 'rgba(13,40,80,0.7)', 'stroke-width': on ? 2.5 : 1.2, 'pointer-events':'none'}));
+      const g = mk('g', {class:'lz', role:'button', 'aria-label': '서브 착지 ' + (b.dataset.label||'')});
+      g.appendChild(mk('rect', {x:cx-28, y:cy-28, width:56, height:56, rx:4,
+        fill: on ? 'rgba(36,89,201,0.5)' : 'rgba(255,255,255,0.06)',
+        stroke: on ? '#FFFFFF' : 'rgba(255,255,255,0.55)', 'stroke-width': on ? 2.5 : 1, 'stroke-dasharray': on ? '' : '3 3'}));
+      const t = mk('text', {'text-anchor':'middle', 'dominant-baseline':'middle', 'font-size':13, 'font-weight':800,
+        fill:'#fff', stroke:'rgba(13,40,80,0.85)', 'stroke-width':2.6, 'paint-order':'stroke', 'pointer-events':'none',
+        transform: landscape ? `translate(${cx} ${cy}) rotate(90)` : `translate(${cx} ${cy})`});
+      t.textContent = b.textContent; g.appendChild(t);
       if(b.dataset.label){ const ti = mk('title', {}); ti.textContent = b.dataset.label; g.appendChild(ti); }
       g.addEventListener('click', e=>{ e.stopPropagation(); pick(b); });
       layer.appendChild(g);
@@ -7481,8 +7501,8 @@
     const our = isOur(key);
     const serve = !our && !!(ATTACKS[key] && ATTACKS[key].serve);
     const allBtns = [...document.querySelectorAll('#landingNineZone button')];
-    allBtns.forEach(b=>{ if(b.classList.contains('zone-dot')) b.style.display = serve ? '' : 'none'; });
-    const btns = allBtns.filter(b=>serve || !b.classList.contains('zone-dot'));
+    allBtns.forEach(b=>{ b.style.display = b.classList.contains('zone-sub') === serve ? '' : 'none'; });
+    const btns = allBtns.filter(b=>!b.classList.contains('zone-sub'));
     const pts = btns.map(b=>{
       const xy = nineZoneToXY(Number(b.dataset.col), Number(b.dataset.row), our);
       return {b, xy, d:toDisplay(xy)};
@@ -7491,14 +7511,11 @@
     const ys = [...new Set(pts.map(p=>p.d[1]))].sort((a,b)=>a-b);
     const sideNames = ['왼쪽','중앙','오른쪽'];
     const rowNames = ['앞','중간','뒤'];
-    // 칸이 있는 줄은 넓게(1fr), 점만 있는 사이 줄은 좁게
-    const isMain = b => !b.classList.contains('zone-dot');
-    const track = (vals, axis) => vals.map(v=>pts.some(p=>isMain(p.b) && p.d[axis]===v) ? '1fr' : '16px').join(' ');
+    const isMain = b => !b.classList.contains('zone-sub');
     const grid = document.getElementById('landingNineZone');
-    grid.style.gridTemplateColumns = serve ? track(xs,0) : '';
-    grid.style.gridTemplateRows = serve ? track(ys,1) : '';
-    const sideOf = s => s<0 ? '왼쪽 사이드라인 쪽' : s>2 ? '오른쪽 사이드라인 쪽' : Number.isInteger(s) ? sideNames[s] : sideNames[Math.floor(s)]+'·'+sideNames[Math.ceil(s)]+' 사이';
-    const rowOf = r => r>2 ? '끝선 쪽' : Number.isInteger(r) ? rowNames[r] : rowNames[Math.floor(r)]+'·'+rowNames[Math.ceil(r)]+' 사이';
+    grid.style.gridTemplateColumns = serve ? 'repeat(6, minmax(0,1fr))' : '';
+    grid.style.gridTemplateRows = serve ? 'repeat(6, auto)' : '';
+    grid.classList.toggle('serve-sub', serve);
     pts.forEach(({b, xy, d})=>{
       b.style.gridColumn = String(xs.indexOf(d[0])+1);
       b.style.gridRow = String(ys.indexOf(d[1])+1);
@@ -7506,14 +7523,24 @@
       const s = Math.round((xy[0]-OWN_COL_X[0])/12)/10;
       const sideIdx = our ? Math.round((2 - s)*10)/10 : s;
       const rowIdx = Number(b.dataset.row);
-      if(isMain(b)){
-        b.textContent = (sideIdx===1 && rowIdx===1) ? '중앙' : sideNames[sideIdx] + ' ' + rowNames[rowIdx];
-        b.dataset.label = b.textContent;
-      } else {
-        b.dataset.label = sideOf(sideIdx) + ' · ' + rowOf(rowIdx);
-        b.title = b.dataset.label; b.setAttribute('aria-label', b.dataset.label);
-      }
+      b.textContent = (sideIdx===1 && rowIdx===1) ? '중앙' : sideNames[sideIdx] + ' ' + rowNames[rowIdx];
+      b.dataset.label = b.textContent;
     });
+    if(serve){ // 36칸: 화면에 보이는 자리 그대로 6×6으로 놓고 '2A'처럼 번호+글자로 써요
+      const subs = allBtns.filter(b=>b.classList.contains('zone-sub')).map(b=>({b, d:toDisplay(nineZoneToXY(Number(b.dataset.col), Number(b.dataset.row), false))}));
+      const sx = [...new Set(subs.map(p=>p.d[0]))].sort((a,b)=>a-b), sy = [...new Set(subs.map(p=>p.d[1]))].sort((a,b)=>a-b);
+      subs.forEach(({b, d})=>{
+        b.style.gridColumn = String(sx.indexOf(d[0])+1); b.style.gridRow = String(sy.indexOf(d[1])+1);
+        const bc = Number(b.dataset.bc), br = Number(b.dataset.br);
+        const main = btns.find(m=>Number(m.dataset.col)===bc && Number(m.dataset.row)===br);
+        b.textContent = SERVE_ZONE_NO[br][bc] + serveSubLetter(b);
+        b.dataset.label = `${SERVE_ZONE_NO[br][bc]}번 ${serveSubLetter(b)}칸(${main ? main.dataset.label : ''})`;
+        b.title = b.dataset.label; b.setAttribute('aria-label', b.dataset.label);
+        // 큰 칸 경계를 알아보게 3칸마다 사이를 띄워요
+        b.classList.toggle('zs-gap-l', sx.indexOf(d[0])%2===0 && sx.indexOf(d[0])>0);
+        b.classList.toggle('zs-gap-t', sy.indexOf(d[1])%2===0 && sy.indexOf(d[1])>0);
+      });
+    }
     // the net sits on the side of the front row
     const front = toDisplay(nineZoneToXY(1, 0, our)), back = toDisplay(nineZoneToXY(1, 2, our));
     const side = Math.abs(front[0]-back[0]) > Math.abs(front[1]-back[1])
