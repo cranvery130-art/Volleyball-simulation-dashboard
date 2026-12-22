@@ -391,6 +391,8 @@
   .vault-item small{ font-size:11px; color:var(--muted); line-height:1.25; width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .vault-item:hover{ border-color:var(--accent); }
   .vault-item.active{ border:2px solid var(--accent); background:var(--accent-soft, var(--panel-2)); padding:6px 8px; }
+  .vault-group{ grid-column:1/-1; font-size:11.5px; font-weight:800; color:var(--muted); margin:6px 2px 0; }
+  .vault-group:first-child{ margin-top:0; }
   .vault-empty{ grid-column:1/-1; font-size:12px; color:var(--muted); padding:6px 2px; }
   .vault-item-actions{ display:flex; align-items:center; gap:6px; margin-top:8px; }
   .vault-item-actions .vault-cur{ flex:1 1 auto; min-width:0; font-size:12px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -4016,7 +4018,7 @@
         <button class="btn" id="btnPresetInfoToggle" style="width:100%; margin-top:10px;">ℹ️ 참고사항 ▾</button>
         <div id="presetInfoPanel" class="note-box" style="display:none; margin-top:8px;">
           <p style="margin:0 0 8px;"><b>공격 상황 바꾸기</b> — 코트 위 <b>제목</b>(▾)을 눌러 공격 상황(상대 공격·우리 공격 → 레프트·앞차·백차·라이트·B속공·시간차·A 속공·백A, 상대 공격 쪽에는 서브도 있어요)을 고르면 지금 고른 폴더의 그 상황 대형(없으면 "시나리오별 대형" 폴더의 저장본, 그것도 없으면 "기본 대형(3인블로킹 기준)" 폴더의 대형)이 자동으로 불러와져요.</p>
-          <p style="margin:0 0 8px;"><b>📂 대형 보관함</b> — 폴더 칸 하나가 불러올 목록이자 저장할 곳이에요. 대형 버튼을 누르면 바로 불러오고, 고친 뒤 이름을 그대로 두면 <b>💾 덮어쓰기</b>, 하나 더 남기려면 <b>➕ 새 이름으로</b>를 눌러요. 폴더째 이름 바꾸기·복사·삭제와 💡 Tip은 <b>⋯ 폴더</b>에 있어요. 이름은 Tip의 머리말로 정리하면 찾기 쉬워요.</p>
+          <p style="margin:0 0 8px;"><b>📂 대형 보관함</b> — 폴더 칸 하나가 불러올 목록이자 저장할 곳이에요. 대형은 <b>상대가 공격할 때</b>·<b>우리가 공격할 때</b>로 나뉘어 보이고, 버튼을 누르면 바로 불러오고, 고친 뒤 이름을 그대로 두면 <b>💾 덮어쓰기</b>, 하나 더 남기려면 <b>➕ 새 이름으로</b>를 눌러요. 폴더째 이름 바꾸기·복사·삭제와 💡 Tip은 <b>⋯ 폴더</b>에 있어요. 이름은 Tip의 머리말로 정리하면 찾기 쉬워요.</p>
           <p style="margin:0 0 8px;"><b>전술별 대형</b> — 같은 공격 옵션이라도 이름을 달리해 저장하면 대형마다 도착 위치·공격 과정이 따로 저장돼요. 고친 뒤 저장하지 않고 다른 전술을 불러오면 저장할지 물어봐요.</p>
         </div>
       </div>
@@ -6176,11 +6178,15 @@
     let items;
     if(q) items = presets.filter(p=>(p.name||'').toLowerCase().includes(q) || (p.folder||'').toLowerCase().includes(q));
     else items = presets.filter(p=>(p.folder||'')===folder);
-    list.innerHTML = items.length ? items.map(p=>{
+    // TJ 12-22: 상대 공격 상황(우리 수비)과 우리 공격(커버)으로 나눠 보여줘요. 상황이 없는 대형은 맨 아래 '그 밖'
+    const grpOf = p => { const k = resolveScenarioForPreset(p); return !k ? 2 : OUR_ATTACKS[k] ? 1 : 0; };
+    const GRP_NAME = ['🛡️ 상대가 공격할 때 (우리 수비)', '⚔️ 우리가 공격할 때 (커버)', '그 밖'];
+    const groups = [0,1,2].map(g=>items.filter(p=>grpOf(p)===g)).map((arr,g)=>arr.length ? `<div class="vault-group">${GRP_NAME[g]}</div>` + arr.map(p=>{
       const sc = scenName(p), scen = sc && sc!==p.name ? sc : ''; // 이름이 공격 상황과 같으면 한 번만 보여줘요
       const sub = q ? `${p.folder ? '📁 '+p.folder : '폴더 없음'}${scen ? ' · '+scen : ''}` : scen;
       return `<button type="button" class="vault-item${p===activePreset?' active':''}" data-i="${presets.indexOf(p)}" title="${vEsc((p.folder?p.folder+' / ':'')+p.name)} — 누르면 불러와요"><b>${vEsc(p.name)}</b>${sub ? `<small>${vEsc(sub)}</small>` : ''}</button>`;
-    }).join('') : `<div class="vault-empty">${q ? '찾는 대형이 없어요.' : creating ? '새 폴더예요. 아래에 이름을 적고 저장하면 이 폴더에 들어가요.' : '이 폴더에는 대형이 없어요. 코트를 맞춘 뒤 아래에서 저장해요.'}</div>`;
+    }).join('') : '');
+    list.innerHTML = items.length ? groups.join('') : `<div class="vault-empty">${q ? '찾는 대형이 없어요.' : creating ? '새 폴더예요. 아래에 이름을 적고 저장하면 이 폴더에 들어가요.' : '이 폴더에는 대형이 없어요. 코트를 맞춘 뒤 아래에서 저장해요.'}</div>`;
     const a = activePreset && presets.includes(activePreset) ? activePreset : null;
     document.getElementById('vaultCur').textContent = a ? `불러온 대형: ${a.folder ? a.folder+' / ' : ''}${a.name}` : '불러온 대형 없음';
     document.getElementById('vaultItemActions').hidden = !a;
@@ -8507,7 +8513,7 @@
                  {type:'.k-name', text:'리시브 대형 A'},
                  {click:'.k-save', then:(el,sc)=>sc.querySelector('.k-toast').classList.add('show')}, {wait:1500} ] },
       { title:'불러와서 고쳐요',
-        text:'<b>📂 대형 보관함</b>에서 폴더를 고르고 대형 버튼을 눌러 불러오고(<b>⋯ 폴더</b>에서 폴더째 이름 바꾸기·복사·삭제를 할 수 있어요. 복사하면 새 팀 대형의 바탕으로 쓸 수 있어요), 필요하면 코트 아래 재생 카드의 <b>편집</b> 줄에서 시작 위치나 도착 위치를 고른 뒤 도트를 끌어 옮겨요(처음에 끔 상태로 도트를 누르면 쓰는 법이 짧은 안내창으로 떠요. “다시 보지 않기”를 고르면 더 안 떠요)(상대팀 도트도 우리 팀처럼 옮겨져요. 상대 공격수 동선만 공격 과정으로 정해요). 편집 대상·반응 위치는 <b>⚙️ 고급 옵션</b>에 있어요. 네트 앞 블로킹 존에 놓아야 블로킹으로 인식돼요. 다 옮긴 뒤 <b>끔</b>으로 돌려야 ▶ 재생 버튼이 눌러져요. 고친 대형은 같은 카드의 <b>💾 덮어쓰기</b>로 바로 저장하거나, 보관함의 <b>➕ 새 이름으로</b> 하나 더 남겨요.',
+        text:'<b>📂 대형 보관함</b>에서 폴더를 고르고 대형 버튼(상대가 공격할 때·우리가 공격할 때로 나뉘어 있어요)을 눌러 불러오고(<b>⋯ 폴더</b>에서 폴더째 이름 바꾸기·복사·삭제를 할 수 있어요. 복사하면 새 팀 대형의 바탕으로 쓸 수 있어요), 필요하면 코트 아래 재생 카드의 <b>편집</b> 줄에서 시작 위치나 도착 위치를 고른 뒤 도트를 끌어 옮겨요(처음에 끔 상태로 도트를 누르면 쓰는 법이 짧은 안내창으로 떠요. “다시 보지 않기”를 고르면 더 안 떠요)(상대팀 도트도 우리 팀처럼 옮겨져요. 상대 공격수 동선만 공격 과정으로 정해요). 편집 대상·반응 위치는 <b>⚙️ 고급 옵션</b>에 있어요. 네트 앞 블로킹 존에 놓아야 블로킹으로 인식돼요. 다 옮긴 뒤 <b>끔</b>으로 돌려야 ▶ 재생 버튼이 눌러져요. 고친 대형은 같은 카드의 <b>💾 덮어쓰기</b>로 바로 저장하거나, 보관함의 <b>➕ 새 이름으로</b> 하나 더 남겨요.',
         scene:`<div class="mk-row"><span class="mk-lbl">편집</span><span class="mk-btn">끔</span><span class="mk-btn k-start">시작 위치</span><span class="mk-btn k-end">도착 위치</span></div>${fullCourt()}`,
         script:[ {click:'.k-end', then:el=>el.classList.add('on')},
                  {drag:'.k-own2', to:[54,50], then:(el,sc)=>sc.querySelector('.k-zone').classList.add('hot')},
