@@ -110,6 +110,10 @@
   #simBallBar .field-label{ flex:none; margin:0; white-space:nowrap; }
   #simBallBar #simBallSeg{ flex:1; margin:0; }
   #simBallSeg button{ flex:1 1 0; }
+  /* TJ 12-23: 공격자 위치 7칸 — 가운데 세터 자리는 비워 두고 양옆 3칸씩(코트 너비 360을 7등분) */
+  #customXSeg{ flex-wrap:nowrap; gap:2px; }
+  #customXSeg button{ flex:1 1 0; min-width:0; padding-left:2px; padding-right:2px; white-space:normal; word-break:keep-all; line-height:1.2; }
+  #customXSeg .z7-setter{ background:repeating-linear-gradient(45deg,transparent 0 5px,rgba(0,0,0,.06) 5px 10px) !important; color:var(--text-dim) !important; cursor:not-allowed; border:1px dashed var(--border-2) !important; opacity:.85; }
   /* TJ 12-23: 자동 착지는 작게(보조 단추), 글자 밑 'ⓘ 기준'을 누르면 자동 착지 기준 참고사항 창 */
   #simBallSeg #btnSimBallAuto{ flex:0 0 auto; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; padding:4px 10px; font-size:12px; font-weight:600; line-height:1.15; opacity:.9; }
   #simBallSeg #btnSimBallAuto.active{ opacity:1; }
@@ -1127,7 +1131,7 @@
     #cardSave .preset-input-row, #cardPresets .preset-input-row{ flex-direction:column; }
     #cardSave .preset-input-row input[type=text], #cardPresets .preset-input-row input[type=text]{ flex:none !important; width:100%; }
     #cardSave .preset-input-row button, #cardPresets .preset-input-row button{ width:100%; }
-    #customXSeg{ display:grid; grid-template-columns:repeat(5,1fr); gap:4px; border-radius:12px; padding:4px; }
+    #customXSeg{ display:grid; grid-template-columns:repeat(7,1fr); gap:3px; border-radius:12px; padding:4px; }
     #customXSeg button{ white-space:normal; word-break:keep-all; line-height:1.25; border-radius:8px; flex:none; padding:8px 2px; font-size:11px; }
     .nine-zone-grid button{ padding:9px 3px; font-size:10.5px; }
   }
@@ -1184,7 +1188,7 @@
     .pos-cols{ gap:12px; }
     /* 세그먼트 버튼: 글자가 두 줄로 꺾이지 않게 */
     .seg button{ white-space:nowrap; min-width:0; padding:10px 4px; font-size:12px; }
-    #customXSeg{ display:grid; grid-template-columns:repeat(5,1fr); gap:4px; border-radius:12px; padding:4px; }
+    #customXSeg{ display:grid; grid-template-columns:repeat(7,1fr); gap:3px; border-radius:12px; padding:4px; }
     #customXSeg button{ white-space:normal; word-break:keep-all; line-height:1.25; border-radius:8px; padding:9px 2px; }
     /* 버튼 줄: 두 개씩 반반 */
     .btn-row .btn{ flex:1 1 calc(50% - 4px); min-width:0; white-space:nowrap; }
@@ -2939,11 +2943,14 @@
   body.eye-mode.b-look #btnFeatureGuide:hover, body.eye-mode.b-look #btnLocalExit:hover, body.eye-mode.b-look #themeSeg button:not(.active):hover{ background:rgba(58,50,38,0.06) !important; color:#3A3226; }
   body.eye-mode.b-look #themeSeg button.active{ color:#FBF5EA; }
   body.eye-mode.b-look #themeSeg button.active::before{ background:#5F5644; }
-  /* PC 한 줄 배치: 탭 묶음과 오른쪽 단추 사이를 얇은 세로줄로 나눠요 */
+  /* TJ 12-23: PC 한 줄 배치 — 모든 단추를 같은 간격으로 나란히, 나가기만 오른쪽 끝 */
   @media (min-width:1101px){
-    body.b-look .mode-seg-wrap{ gap:4px; }
-    body.b-look .code-pill, body.b-look #themeSeg, body.b-look #btnLocalExit{ border-left:1px solid rgba(127,138,168,0.35) !important; padding-left:14px; margin-left:4px; }
-    body.b-look #themeSeg{ padding-left:10px; }
+    body.b-look .mode-seg-wrap, body.b-look #appModeSeg, body.b-look #themeSeg{ gap:10px; }
+    body.b-look #appModeSeg{ flex:none; }
+    body.b-look #btnLocalExit{ margin-left:auto; }
+  }
+  @media (min-width:601px) and (max-width:1100px){
+    body.b-look #themeSeg{ justify-self:start; }
   }
   body.eye-mode.b-look .seg button{ color:#5F5644; }
   body.eye-mode.b-look .seg button.active, body.eye-mode.b-look .sim-subtabs button.active{ background:#5E4A32; color:#FBF5EA; }
@@ -4126,13 +4133,15 @@
           <div class="fgroup">
           <div class="fgroup-head"><span class="fg-ic">⚡</span><span class="fg-title">공격 동작</span><span class="fg-sub">어디서·얼마나 빠르게·누가 공격할지 정해요</span></div>
           <label class="field-label" style="margin-top:0;">공격자 위치</label>
-          <div class="field-note" style="margin-top:0; margin-bottom:6px;">공격자 위치는 <b>공격하는 팀의 공격수 도트가 네트 앞에서 공을 때리는 점</b>이에요. 이 점에서 바로 아래 <b>공 착지 방향 설정</b>으로 고른 칸으로 공이 날아가서 공격 방향이 정해지고, 수비 팀은 이 점을 보고 블로킹·수비 자리를 잡아요(서브는 서버가 끝선 뒤에서 서브하는 자리예요). 왼쪽·오른쪽은 <b>공격하는 팀</b>이 네트를 바라볼 때 기준이에요. 버튼을 누르면 바로 적용되고, 코트에 <b>파란 점선 띠</b>로 때리는 자리를 잠깐 보여준 뒤 처음부터 다시 재생해요. <span id="attackSideHint"></span></div>
+          <div class="field-note" style="margin-top:0; margin-bottom:6px;">공격자 위치는 <b>공격하는 팀의 공격수 도트가 네트 앞에서 공을 때리는 점</b>이에요. 이 점에서 바로 아래 <b>공 착지 방향 설정</b>으로 고른 칸으로 공이 날아가서 공격 방향이 정해지고, 수비 팀은 이 점을 보고 블로킹·수비 자리를 잡아요(서브는 서버가 끝선 뒤에서 서브하는 자리예요). 칸은 7개예요: 가운데 <b>세터</b> 자리는 비워 두고 양옆으로 끝·중간·안쪽 3칸씩이에요. 왼쪽·오른쪽은 <b>공격하는 팀</b>이 네트를 바라볼 때 기준이에요. 버튼을 누르면 바로 적용되고, 코트에 <b>파란 점선 띠</b>로 때리는 자리를 잠깐 보여준 뒤 처음부터 다시 재생해요. <span id="attackSideHint"></span></div>
           <div class="seg" id="customXSeg">
             <button data-x="30">왼쪽 끝</button>
-            <button data-x="145">왼쪽 중간</button>
-            <button data-x="200" class="active">중앙</button>
-            <button data-x="255">오른쪽 중간</button>
-            <button data-x="370">오른쪽 끝</button>
+            <button data-x="97">왼쪽 중간</button>
+            <button data-x="149">왼쪽 안쪽</button>
+            <button data-x="200" class="z7-setter" disabled title="세터가 토스하는 자리라 고르지 않아요">세터</button>
+            <button data-x="251">오른쪽 안쪽</button>
+            <button data-x="303">오른쪽 중간</button>
+            <button data-x="370" class="active">오른쪽 끝</button>
           </div>
           <div style="display:none;">
             <label class="field-label" style="margin-top:0; white-space:nowrap;">위치 미리보기</label>
@@ -7505,6 +7514,12 @@
     });
   });
   // 공격 위치를 고르면 적용 버튼을 누르지 않아도 지금 공격 상황에 바로 넣고, 코트에 때리는 자리를 잠깐 띄운 뒤 처음부터 다시 재생해요.
+  // 공격자 위치 7칸(TJ 12-23): perspX가 어느 칸인지 — 코트 20~380을 7등분, 3 = 세터 칸
+  function xZoneIdx(px){ return Math.max(0, Math.min(6, Math.floor((Number(px)-20)/(360/7)))); }
+  function markXSeg(px){
+    const z = px==null ? -1 : xZoneIdx(px);
+    document.querySelectorAll('#customXSeg button').forEach(b=>b.classList.toggle('active', !b.disabled && xZoneIdx(b.dataset.x)===z));
+  }
   function applyAttackXNow(btn){
     if(document.getElementById('customTargetSelect').value!==scenario) return;
     const atk = isOur(scenario) ? OUR_ATTACKS[scenario] : ATTACKS[scenario];
@@ -7822,7 +7837,7 @@
     if(our) atk.x = perspX;
     else { const x = 400-perspX; atk.x = x; atk.contact = [x,320]; atk.approachFrom = [clip(x + (x<200? 25:-25), 40,360), 245]; }
     atk._panel = Object.assign({}, atk._panel||{}, {perspX});
-    document.querySelectorAll('#customXSeg button').forEach(b=>b.classList.toggle('active', Number(b.dataset.x)===perspX));
+    markXSeg(perspX);
   }
   function defaultVia(atk, our){
     const f = getFormation();
@@ -7982,7 +7997,7 @@
     const atk = isOur(key) ? OUR_ATTACKS[key] : ATTACKS[key];
     const p = atk._panel;
     if(!p) return; // no recorded panel state (shouldn't normally happen) — leave panel as-is
-    document.querySelectorAll('#customXSeg button').forEach(b=>b.classList.toggle('active', Number(b.dataset.x)===p.perspX));
+    markXSeg(p.perspX);
     document.querySelectorAll('#customTempoSeg button').forEach(b=>b.classList.toggle('active', b.dataset.tempo===p.tempo));
     renderAttackWho();
     document.getElementById('customLandingToggle').checked = p.useLanding;
@@ -8002,7 +8017,8 @@
   document.getElementById('btnSaveCustom').addEventListener('click', ()=>{
     const key = document.getElementById('customTargetSelect').value;
     const xBtn = document.querySelector('#customXSeg button.active'), tgt = isOur(key) ? OUR_ATTACKS[key] : ATTACKS[key];
-    const perspX = xBtn ? Number(xBtn.dataset.x) : ((tgt._panel && tgt._panel.perspX!=null) ? tgt._panel.perspX : 200); // 빠른 조합이 정한 자리는 버튼에 없을 수 있어요
+    const oldPX = (tgt._panel && tgt._panel.perspX!=null) ? tgt._panel.perspX : 200;
+    const perspX = xBtn ? (xZoneIdx(oldPX)===xZoneIdx(xBtn.dataset.x) ? oldPX : Number(xBtn.dataset.x)) : oldPX; // 빠른 조합이 정한 자리는 버튼에 없을 수 있어요(같은 칸이면 원래 자리 그대로) // 빠른 조합이 정한 자리는 버튼에 없을 수 있어요
     const tempo = document.querySelector('#customTempoSeg button.active').dataset.tempo;
     const tAtk = isOur(key) ? OUR_ATTACKS[key] : ATTACKS[key];
     const hasFake = fakesOf(tAtk, isOur(key)).length>0;
@@ -9100,7 +9116,7 @@
       { title:'공격 상황을 편집해요',
         text:'상대 공격은 <b>공격 과정</b> 탭 맨 위 <b>고치는 공격</b> 목록(▾, 서브·레프트·A속공 …)에서, 우리 공격은 코트 위 <b>제목</b>(▾)에서 고르고 공격자 위치·템포를 정해요. <b>공 착지 칸</b>은 <b>공격자 위치</b>와 <b>템포</b> 사이 <b>공 착지 방향 설정</b> 단추를 누르면 나와요. 코트 위에 착지 칸이 반투명하게 덮이고, 코트에서 칸을 눌러 바로 적용해요(<b>자동 착지</b>로 되돌려요). 적용하면 <b>지금 코트의 공격 상황</b>이 바뀌어요. 공격자 위치·템포·착지 칸은 누르면 바로 적용되고 처음부터 다시 재생해요(공격자 위치는 코트에 파란 띠로 잠깐 보여줘요). 재생은 어택라인 밖에서 공이 세터에게 가는 것부터 시작하고, 그동안 페이크가 들어와요. 공격자 위치는 공격하는 팀, 착지 칸은 공을 받는 팀 기준이에요.',
         scene:`<div class="mk-card">
-          <div class="mk-row"><span class="mk-lbl" style="width:60px;">공격자 위치</span><span class="mk-btn on k-x1">왼쪽</span><span class="mk-btn k-x2">중앙</span><span class="mk-btn">오른쪽</span></div>
+          <div class="mk-row"><span class="mk-lbl" style="width:60px;">공격자 위치</span><span class="mk-btn on k-x1">왼쪽 끝</span><span class="mk-btn k-x2">왼쪽 안쪽</span><span class="mk-btn" style="opacity:.5">세터</span><span class="mk-btn">오른쪽 끝</span></div>
           <div class="mk-row"><span class="mk-lbl" style="width:52px;">템포</span><span class="mk-btn k-t1">빠름</span><span class="mk-btn on k-t2">보통</span><span class="mk-btn">느림</span></div>
           <div class="mk-row" style="align-items:stretch;flex-wrap:nowrap;"><span class="mk-lbl" style="width:52px;align-self:center;">착지 칸</span><div class="mk-net v">네트</div>
             <div class="mk-grid9" style="max-width:170px;">${'<span></span>'.repeat(5)}<span class="k-cell"></span>${'<span></span>'.repeat(3)}</div>
