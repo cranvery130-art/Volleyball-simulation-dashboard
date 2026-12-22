@@ -8454,9 +8454,9 @@
         const same = pop && pop.dataset.mode==='auto'; close(); if(same) return;
         pop = document.createElement('div'); pop.className = 'qe-pop'; pop.dataset.mode = 'auto'; pop.setAttribute('role','dialog');
         pop.innerHTML = '<button type="button" class="x" aria-label="닫기">×</button><b class="t">ⓘ 자동 착지 기준</b>'
-          + '<p><b>상대 공격</b>: 우리 수비 대형에서 공을 받으러 가는 선수 자리로 떨어져요. 블로킹 뒤를 받치는 커버 선수가 먼저이고, 없으면 공격자 쪽 줄에 가장 가까운 수비수 자리예요.</p>'
-          + '<p><b>우리 공격</b>: 때린 자리에서 곧게 상대 코트 가운데 깊이로 가요. <b>상대 서브</b>: 우리 코트 한가운데(8번 칸)예요.</p>'
-          + '<p>블로커가 붙으면 막힘·빗겨나감 결과가 먼저 보여요. 원하는 곳이 있으면 공 착지 방향 설정으로 직접 골라요.</p>';
+          + '<p><b>상대 공격</b> → 받으러 가는 수비수 자리<br><span style="font-size:12px">(커버 선수 먼저 → 공격자 쪽 가까운 수비수)</span></p>'
+          + '<p><b>우리 공격</b> → 상대 코트 가운데 깊이<br><b>상대 서브</b> → 우리 코트 한가운데(8번)</p>'
+          + '<p>블로킹 땐 막힘·빗겨나감이 먼저</p>';
         document.body.appendChild(pop);
         const r = autoInfo.getBoundingClientRect();
         pop.style.left = Math.max(8, Math.min(r.left + scrollX - 20, scrollX + innerWidth - pop.offsetWidth - 8)) + 'px';
