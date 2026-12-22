@@ -2834,7 +2834,7 @@
 
   /* 기본 모드(TJ 12-22): 짙은 남색 대시보드를 반전한 밝은 대시보드. 같은 구조, 코트는 그대로 */
   body.ys-mode.b-look{
-    --bg:#F2F4F9; --panel:#FFFFFF; --panel-2:#E9EDF6; --border:#D3D9E6; --border-2:#B9C2D6;
+    --bg:#E3E7EE; --panel:#F0F2F6; --panel-2:#DCE1EA; --border:#C8CFDB; --border-2:#AEB8CB;
     --text:#0E1530; --text-dim:#3F4A6B; --muted:#5F6B87;
     --accent:#E2622B; --accent-2:#2E5BD8; --accent-text:#C24B16; --accent-soft:rgba(226,98,43,0.12); --on-accent:#FFFFFF;
     --grad:linear-gradient(100deg,#E2622B 0%,#E2622B 100%); --navy:#0E1530;
@@ -2842,25 +2842,25 @@
     --good:#1F7A45; --good-soft:rgba(31,122,69,0.12); --warn:#A85400; --warn-soft:rgba(168,84,0,0.12);
   }
   body.ys-mode.b-look .topbar h1, body.ys-mode.b-look .login-card h1, body.ys-mode.b-look .scenario-title{ color:#0E1530; }
-  body.ys-mode.b-look .topbar{ border-bottom-color:#D3D9E6; }
-  body.ys-mode.b-look .mode-seg-wrap{ background:#FFFFFF; border-bottom-color:#E2622B; }
+  body.ys-mode.b-look .topbar{ border-bottom-color:#C8CFDB; }
+  body.ys-mode.b-look .mode-seg-wrap{ background:#F0F2F6; border-bottom-color:#E2622B; }
   body.ys-mode.b-look .tab-bar button{ color:#3F4A6B; }
   body.ys-mode.b-look .tab-bar button.active{ color:#FFFFFF; }
   body.ys-mode.b-look .tab-bar button.active::before, body.ys-mode.b-look .card > h2::before, body.ys-mode.b-look #analysisCard > h2::before, body.ys-mode.b-look #graphCard > .card-title-row::before{ background:#E2622B; }
   body.ys-mode.b-look .tab-bar button:not(.active):hover{ background:rgba(14,21,48,0.06); color:#0E1530; }
-  body.ys-mode.b-look .code-pill, body.ys-mode.b-look #btnFeatureGuide, body.ys-mode.b-look #btnLocalExit{ background:#E9EDF6; border-color:#B9C2D6; color:#0E1530; }
-  body.ys-mode.b-look .seg, body.ys-mode.b-look #themeSeg{ background:#E9EDF6; border-color:#D3D9E6; }
+  body.ys-mode.b-look .code-pill, body.ys-mode.b-look #btnFeatureGuide, body.ys-mode.b-look #btnLocalExit{ background:#DCE1EA; border-color:#AEB8CB; color:#0E1530; }
+  body.ys-mode.b-look .seg, body.ys-mode.b-look #themeSeg{ background:#DCE1EA; border-color:#C8CFDB; }
   body.ys-mode.b-look .seg button{ color:#3F4A6B; }
   body.ys-mode.b-look .seg button.active, body.ys-mode.b-look .sim-subtabs button.active{ background:#0E1530; color:#FFFFFF; }
-  body.ys-mode.b-look .card > h2{ color:#0E1530; border-bottom-color:#D3D9E6; }
-  body.ys-mode.b-look #analysisCard > h2, body.ys-mode.b-look #graphCard > .card-title-row{ background:#E9EDF6; }
-  body.ys-mode.b-look .fgroup, body.ys-mode.b-look .combo-step{ background:#F6F8FC; border-color:#D3D9E6; }
+  body.ys-mode.b-look .card > h2{ color:#0E1530; border-bottom-color:#C8CFDB; }
+  body.ys-mode.b-look #analysisCard > h2, body.ys-mode.b-look #graphCard > .card-title-row{ background:#DCE1EA; }
+  body.ys-mode.b-look .fgroup, body.ys-mode.b-look .combo-step{ background:#E8EBF1; border-color:#C8CFDB; }
   body.ys-mode.b-look .combo-step.now{ border-color:#E2622B; }
   body.ys-mode.b-look .btn.primary, body.ys-mode.b-look .tl-btn.primary, body.ys-mode.b-look #simStage #btnPlay, body.ys-mode.b-look .qr-mode-btn{ background:#E2622B; color:#FFFFFF; }
   body.ys-mode.b-look .btn.primary:hover, body.ys-mode.b-look .qr-mode-btn:hover{ background:#C24B16; }
   body.ys-mode.b-look .combo-k{ background:#E2622B; color:#FFFFFF; }
   body.ys-mode.b-look .combo-pick{ color:#C24B16; }
-  body.ys-mode.b-look .court-wrap{ border-color:#D3D9E6; }
+  body.ys-mode.b-look .court-wrap{ border-color:#C8CFDB; }
 
   /* 눈 보호 모드(TJ 12-22): 따뜻한 종이색·짙은 갈색 글자, 파란빛·형광 줄이고 대비를 낮춤. 같은 구조, 코트는 그대로 */
   body.eye-mode.b-look{
@@ -8632,7 +8632,7 @@
     b.classList.toggle('b-look', dark || dash);
     b.classList.toggle('a-look', false);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if(meta && (dark || dash)) meta.content = b.classList.contains('eye-mode') ? '#EFE6D3' : '#F2F4F9';
+    if(meta && (dark || dash)) meta.content = b.classList.contains('eye-mode') ? '#EFE6D3' : '#E3E7EE';
     if(was !== b.classList.contains('b-look') && window.taGrowthRepaint) window.taGrowthRepaint();
   }
   window.syncLook = syncLook;
