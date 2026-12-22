@@ -7003,25 +7003,19 @@
     layer.appendChild(rect);
     if(zoneFlashLabel){ // 공격 위치 버튼을 눌렀을 때: 이름표를 파란 점선 띠 안 가운데에 잠깐 띄워요(TJ 12-22)
       // 가로 코트는 띠가 옆으로 길어 한 줄로, 세로 코트는 띠가 좁아 '🏐 / 오른쪽 / 끝'처럼 낱말마다 줄을 나눠요.
-      // 선수 도트·공 화살표보다 위 층(zoneLabelLayer)에 그려 가려지지 않아요.
+      // 선수 도트·공 화살표보다 위 층(zoneLabelLayer)에 그려 가려지지 않아요. 바탕 없이 글자만 써요.
       const lab = document.createElementNS(svgNS,'g');
-      const bg = document.createElementNS(svgNS,'rect');
       const t = document.createElementNS(svgNS,'text');
       const lines = landscape ? ['🏐 ' + zoneFlashLabel] : ['🏐'].concat(zoneFlashLabel.split(' '));
       const fs = landscape ? 14 : 12, lh = fs + 3;
       t.setAttribute('text-anchor','middle'); t.setAttribute('font-size', fs); t.setAttribute('font-weight','800');
-      t.setAttribute('fill','#fff');
+      t.setAttribute('fill','#fff'); t.setAttribute('stroke','rgba(13,40,80,0.85)'); t.setAttribute('stroke-width','3'); t.setAttribute('paint-order','stroke'); // 바탕 없이 글자만, 얇은 테두리로 읽히게(TJ 12-22)
       lines.forEach((ln,i)=>{
         const sp = document.createElementNS(svgNS,'tspan');
         sp.setAttribute('x', 0); sp.setAttribute('y', (i - (lines.length-1)/2) * lh); sp.setAttribute('dominant-baseline','middle');
         sp.textContent = ln; t.appendChild(sp);
       });
-      bg.setAttribute('fill','rgba(13,40,80,0.82)');
-      lab.appendChild(bg); lab.appendChild(t); labelLayer.appendChild(lab);
-      let w = 0; try{ w = t.getBBox().width; }catch(e){}
-      if(!w) w = Math.max(...lines.map(l=>l.length)) * fs;
-      const pw = w + (landscape ? 14 : 8), ph = lines.length * lh + 6;
-      bg.setAttribute('x', -pw/2); bg.setAttribute('y', -ph/2); bg.setAttribute('width', pw); bg.setAttribute('height', ph); bg.setAttribute('rx', landscape ? ph/2 : 7);
+      lab.appendChild(t); labelLayer.appendChild(lab);
       const cx = bx, cy = (y0 + y1) / 2;
       lab.setAttribute('transform', landscape ? `translate(${cx} ${cy}) rotate(90)` : `translate(${cx} ${cy})`); // 가로 코트는 장면을 돌려 그려서 이름표만 다시 바로 세워요
     }
