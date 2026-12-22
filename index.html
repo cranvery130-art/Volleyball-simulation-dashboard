@@ -3666,7 +3666,7 @@
         <li><b>경기 분석(AI)</b>정확도를 높이는 중이라 잠시 쉬어요.</li>
         <li><b>공유</b>대형은 <b>보기 전용 링크나 GIF</b>로, 경기 분석은 <b>조회 링크</b>로 보내요.</li>
         <li><b>팀과 함께 쓰기</b><b>코드</b>를 만들어 팀원과 나누면 같은 대형·기록을 함께 보고 고쳐요. 누가 언제 무엇을 고쳤는지 활동 로그에 남아요.</li>
-        <li><b>화면 모드</b>기본(양쌤)·눈 보호 중에서 골라요. 두 모드 모두 파란 메뉴줄과 주황 코트(청록 바닥)로 같게 보이고, 눈 보호는 움직임 효과를 줄이고 글 줄 간격을 넓혀요. 경기 분석(수동)·팀 누적 분석은 짙은 남색 대시보드로 보여요.</li>
+        <li><b>화면 모드</b>기본(양쌤)·눈 보호 중에서 골라요. 모든 탭(전술 시뮬레이션·경기 분석(수동)·팀 누적 분석)이 같은 짙은 남색 대시보드와 주황 코트(청록 바닥)로 보여서 탭을 바꿔도 화면 구조가 그대로예요. 눈 보호는 움직임 효과를 줄이고 글 줄 간격을 넓혀요.</li>
         <li><b>휴대폰은 가로로</b>휴대폰에서는 <b>가로 화면</b>으로만 써요. 세로로 들면 '가로로 돌려 주세요' 안내가 나오고, 가로로 돌리면 PC와 같은 배치(위 메뉴줄, 왼쪽 코트, 오른쪽 편집 칸)로 보여요. 글자가 작으면 두 손가락으로 벌려 키워요.</li>
         <li><b>뒤로가기</b>휴대폰·태블릿에서 뒤로가기를 누르면 열린 창을 닫고 바로 전에 보던 탭으로 돌아가요. 맨 처음 화면에서는 한 번 더 눌러야 나가요.</li>
       </ul>
@@ -3695,7 +3695,7 @@
     <button data-appmode="settings" id="btnModeSettings" style="display:none;">⚙️ 설정</button>
   </div>
   <div class="seg" id="themeSeg" title="화면 모드">
-    <button data-theme="ys" title="양쌤스튜디오 색의 밝은 화면(기본). 경기 분석·팀 누적 분석은 짙은 남색 대시보드로 보여요">🏐 기본</button>
+    <button data-theme="ys" title="기본 화면. 모든 탭이 같은 짙은 남색 대시보드로 보여요">🏐 기본</button>
     <button data-theme="eye" title="오래 볼 때 눈의 피로를 줄여요">🌿 눈 보호</button>
   </div>
   <button class="btn" id="btnLocalExit" style="display:none;">🚪 나가기</button>
@@ -8566,10 +8566,10 @@
     const b = document.body, vc = document.getElementById('videoCol');
     const light = b.classList.contains('ys-mode') || b.classList.contains('eye-mode'); // TJ 12-22: 눈 보호 모드도 기본과 같은 결
     const dark = !light;
-    const dash = light && vc && !vc.classList.contains('mode-hidden');
+    const dash = true; /* TJ 12-22: 전술 시뮬레이션도 경기 분석·팀 누적 분석과 같은 대시보드 구조(b-look)로 */
     const was = b.classList.contains('b-look');
     b.classList.toggle('b-look', dark || dash);
-    b.classList.toggle('a-look', light && !dash);
+    b.classList.toggle('a-look', false);
     const meta = document.querySelector('meta[name="theme-color"]');
     if(meta && (dark || dash)) meta.content = '#0E1530';
     if(was !== b.classList.contains('b-look') && window.taGrowthRepaint) window.taGrowthRepaint();
