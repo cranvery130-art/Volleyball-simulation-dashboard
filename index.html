@@ -143,20 +143,22 @@
     #customPanel .field-note{ font-size:12px; line-height:1.45; }
     /* 재생 카드를 코트 양옆 빈칸으로(TJ 12-21 B안): 왼쪽 = ▶·⟲, 오른쪽 = 편집 단추. 코트를 가리지 않고 코트가 더 커져요 */
     /* TJ 12-21: ▶·⟲도 오른쪽 칸 '끔' 위로 옮겨 왼쪽 칸을 없애고 코트를 키워요. 도착 위치 아래 '공 착지·적용'은 공격 과정 탭에서만 */
-    #simStage{ display:grid; grid-template-columns:minmax(0,1fr) 124px; grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto; column-gap:10px; }
+    /* TJ 12-22: 코트 칸은 코트 너비만큼만(양옆 빈칸 없앰), 남는 너비는 오른쪽 단추 칸에 줘서 단추를 여유 있게. --court-col은 스크립트가 코트 높이로 계산해요 */
+    #simStage{ display:grid; grid-template-columns:var(--court-col, minmax(0,1fr)) minmax(124px,1fr); grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto; column-gap:10px; }
     #simStage .stage-top{ grid-column:1 / -1; grid-row:1; }
     #simStage .court-wrap{ grid-column:1; grid-row:2 / 7; }
     #simStage .timeline-bar{ display:contents; }
-    #simStage #btnPlay{ grid-column:2; grid-row:2; width:68px; height:68px; justify-self:center; margin-top:4px; border-radius:50%; font-size:22px; }
-    #simStage #btnReset{ grid-column:2; grid-row:3; width:48px; height:48px; justify-self:center; margin:8px 0 10px; border-radius:50%; }
-    #simStage #btnSimBall{ grid-column:2; grid-row:5; justify-self:center; width:72px; margin-top:10px; }
+    #simStage #btnPlay{ grid-column:2; grid-row:2; width:76px; height:76px; justify-self:center; margin-top:6px; border-radius:50%; font-size:24px; }
+    #simStage #btnReset{ grid-column:2; grid-row:3; width:54px; height:54px; justify-self:center; margin:12px 0 16px; border-radius:50%; }
+    #simStage #btnSimBall{ grid-column:2; grid-row:5; justify-self:center; width:min(100%, 168px); min-height:60px; margin-top:14px; font-size:13.5px; }
+    @media (min-width:1100px){ #simStage #btnSimBall{ flex-direction:row; font-size:14px; } } /* 칸이 넓으면 '공 착지·적용' 한 줄 */
     #simColumn[data-simtab="combo"][data-simsub="proc"] #btnSimBall, #simColumn[data-simtab="combo"][data-simsub="ball"] #btnSimBall{ display:flex; }
     #simStage .timeline-bar .tl-mid{ grid-column:2; grid-row:6; min-height:0; display:flex; flex-direction:column; align-items:center; gap:8px; padding:12px 0 4px; }
     #simStage .timeline-bar .tl-phase{ margin:0; font-size:11.5px; line-height:1.35; text-align:center; word-break:keep-all; }
     #simStage #timeline{ writing-mode:vertical-lr; flex:1 1 0; min-height:60px; width:28px; margin:0; }
-    #simStage #quickEditSeg{ grid-column:2; grid-row:4; align-self:start; display:flex; flex-direction:column; gap:6px; border:0; padding:4px 0 0; margin:0; background:none; box-shadow:none; }
+    #simStage #quickEditSeg{ grid-column:2; grid-row:4; align-self:start; justify-self:center; width:min(100%, 168px); display:flex; flex-direction:column; gap:10px; border:0; padding:4px 0 0; margin:0; background:none; box-shadow:none; }
     #simStage #quickEditSeg .qe-label{ display:block; font-size:12px; color:var(--text-dim); text-align:center; }
-    #simStage #quickEditSeg button, body.ys-mode #simStage #quickEditSeg button{ flex:none; min-height:56px; padding:6px 4px; border:1px solid var(--border-2); border-radius:12px; background:var(--panel); color:var(--text); white-space:normal; }
+    #simStage #quickEditSeg button, body.ys-mode #simStage #quickEditSeg button{ flex:none; width:100%; min-height:60px; font-size:14px; padding:6px 4px; border:1px solid var(--border-2); border-radius:12px; background:var(--panel); color:var(--text); white-space:normal; }
     #simStage #quickEditSeg button + button{ border-left:1px solid var(--border-2); }
     #simStage #quickEditSeg button::after{ display:none; }
     #simStage #quickEditSeg button.active, body.ys-mode #simStage #quickEditSeg button.active{ background:var(--navy, var(--accent-2)); border-color:var(--navy, var(--accent-2)); color:#fff; }
@@ -164,7 +166,7 @@
     #simStage .stage-legend .row{ align-items:flex-start; white-space:normal; }
     #simStage .stage-legend .row > span{ flex:none; margin-top:2px; }
     /* 편집 중: 안내·초기화·저장은 오른쪽 칸 편집 단추 아래로(코트를 줄이지 않아요) */
-    #simStage #editModeSection{ grid-column:2; grid-row:6; align-self:start; margin:10px 0 0; padding:0; border:0; display:flex; flex-direction:column; gap:6px; min-width:0; }
+    #simStage #editModeSection{ grid-column:2; grid-row:6; align-self:start; justify-self:center; width:min(100%, 168px); margin:14px 0 0; padding:0; border:0; display:flex; flex-direction:column; gap:6px; min-width:0; }
     #simStage #editModeSection[hidden]{ display:none; }
     #simStage #editModeSection .edit-hint{ font-size:11.5px; line-height:1.4; margin:0; }
     #simStage #editModeSection .btn{ flex:none; width:100%; height:auto; min-height:44px; padding:6px 8px; font-size:12.5px; white-space:normal; line-height:1.3; word-break:keep-all; }
@@ -7452,6 +7454,7 @@
 
   function applyOrientation(){
     courtSvg.setAttribute('viewBox', landscape ? '0 0 760 400' : '0 0 400 760');
+    if(window.fitCourtCol) requestAnimationFrame(window.fitCourtCol); // 코트 칸 너비도 방향에 맞춰요
     sceneGroup.setAttribute('transform', landscape ? 'matrix(0,-1,1,0,0,400)' : '');
     layoutLandingNineZone();
     render();
@@ -7805,7 +7808,22 @@
       const below = host ? Math.max(0, host.getBoundingClientRect().bottom - r.bottom) : 24; // 코트 칸 아래 여백(카드 바깥 여백)만큼 빼서 페이지가 내려가지 않게
       top.style.setProperty('--sim-h', Math.max(520, innerHeight - y - below - 2) + 'px');
     };
+    // TJ 12-22: 코트 칸 너비 = 코트 높이 × 코트 비율 + 여백(양옆 빈칸 없이), 남는 너비는 오른쪽 단추 칸으로
+    const stage = document.getElementById('simStage');
+    const fitCourtCol = () => {
+      const wrap = stage && stage.querySelector('.court-wrap'), svg = document.getElementById('court');
+      if(!wrap || !svg || innerWidth < 900){ if(stage) stage.style.removeProperty('--court-col'); return; }
+      const vb = (svg.getAttribute('viewBox')||'0 0 400 760').split(/\s+/).map(Number);
+      const cs = getComputedStyle(wrap), padX = parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth);
+      const padY = parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+parseFloat(cs.borderTopWidth)+parseFloat(cs.borderBottomWidth);
+      const want = Math.ceil((wrap.getBoundingClientRect().height - padY) * vb[2] / vb[3] + padX);
+      const max = stage.clientWidth - 124 - 10;
+      const w = Math.max(160, Math.min(want, max));
+      if(stage.style.getPropertyValue('--court-col') !== w+'px') stage.style.setProperty('--court-col', w+'px');
+    };
+    window.fitCourtCol = fitCourtCol;
     addEventListener('resize', fit); fit();
+    if(window.ResizeObserver && stage){ const ro2 = new ResizeObserver(()=>requestAnimationFrame(fitCourtCol)); ro2.observe(stage); const cw = stage.querySelector('.court-wrap'); if(cw) ro2.observe(cw); }
     if(window.ResizeObserver){ const ro = new ResizeObserver(()=>requestAnimationFrame(fit)); ro.observe(top); const bar = document.querySelector('.mode-seg-wrap'); if(bar) ro.observe(bar); } // 로그인 뒤 보이게 될 때·위 메뉴 높이가 바뀔 때
     window.fitSimHeight = fit;
   })();
