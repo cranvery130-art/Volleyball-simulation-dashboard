@@ -959,6 +959,12 @@
   #backupNag{ position:fixed; left:50%; bottom:calc(14px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:950; display:flex; align-items:center; gap:8px; flex-wrap:wrap; max-width:min(94vw,560px); padding:10px 12px; background:var(--panel); color:var(--text); border:1px solid var(--border-2); border-radius:4px; box-shadow:0 2px 10px rgba(14,21,48,.12); font-size:14px; line-height:1.45; }
   #backupNag .bn-t{ flex:1 1 220px; }
   #backupNag .btn{ min-height:44px; }
+  #gdNag{ position:fixed; left:50%; bottom:calc(14px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:951; display:flex; align-items:center; gap:8px; flex-wrap:wrap; max-width:min(94vw,560px); padding:10px 12px; background:var(--panel); color:var(--text); border:1px solid var(--border-2); border-radius:4px; box-shadow:0 2px 10px rgba(14,21,48,.12); font-size:14px; line-height:1.45; }
+  #gdNag .bn-t{ flex:1 1 220px; }
+  #gdNag .btn{ min-height:44px; }
+  body.qr-mode #gdNag{ display:none; }
+  #gdInfo .gd-ok{ color:#1F7A4D; }
+  #driveGroup .btn[disabled]{ opacity:.55; cursor:not-allowed; }
   body.qr-mode #backupNag{ display:none; }
   #aboutGroup a.btn{ text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
   .mission-skip{ margin:0; font-size:12px; color:var(--muted); text-align:center; }
@@ -4007,13 +4013,14 @@
         <li><b>경기 분석(AI)</b>정확도를 높이는 중이라 잠시 쉬어요.</li>
         <li><b>공유</b>대형은 <b>보기 전용 링크나 GIF</b>로, 경기 분석은 <b>조회 링크</b>로 보내요.</li>
         <li><b>이 기기에 저장</b>코드·비밀번호 없이 바로 시작해요. 대형·기록·분석은 <b>이 기기 브라우저</b>에 저장돼서 인터넷이 끊겨도 기록할 수 있어요. ⚙️ 설정의 <b>💾 백업 파일 받기</b>로 파일 하나에 모두 받아 두고, 다른 기기에서는 <b>📂 백업 파일 불러오기</b>로 열어요.</li>
+        <li><b>구글 드라이브로 이어 쓰기</b>⚙️ 설정에서 켜면(고르는 기능) 기록이 <b>내 구글 드라이브의 이 앱 전용 숨은 폴더</b>에도 올라가서, 같은 구글 계정으로 켠 PC·휴대폰에서 같은 기록을 이어 써요. 기록은 늘 이 기기에 먼저 저장되고 인터넷이 되면 맞춰요. 양쌤 서버에는 올라가지 않아요.</li>
         <li><b>화면 모드</b>기본(양쌤)·눈 보호 중에서 골라요. 모든 탭(전술 시뮬레이션·경기 분석(수동)·팀 누적 분석)이 같은 대시보드 구조와 주황 코트(청록 바닥)로 보여서 탭을 바꿔도 화면 구조가 그대로예요. 기본은 흰 바탕에 남색 글자로 또렷하고, 눈 보호는 따뜻한 종이색 바탕과 갈색 글자로 파란빛·눈부심을 줄이고 움직임 효과를 줄이며 글 줄 간격을 넓혀요.</li>
         <li><b>휴대폰·태블릿은 가로로</b>휴대폰·태블릿에서는 <b>가로 화면</b>으로만 써요. 세로로 들면 '가로로 돌려 주세요' 안내가 나오고, 가로로 돌리면 PC와 같은 배치(위 메뉴줄, 왼쪽 코트, 오른쪽 편집 칸)로 보여요. 글자가 작으면 두 손가락으로 벌려 키워요.</li>
         <li><b>뒤로가기</b>휴대폰·태블릿에서 뒤로가기를 누르면 열린 창을 닫고 바로 전에 보던 탭으로 돌아가요. 맨 처음 화면에서는 한 번 더 눌러야 나가요.</li>
       </ul>
       <p><b>예전 팀 코드(방)를 쓰던 분께</b></p>
       <p>새 팀 코드는 더 만들지 않아요. 예전에 만든 코드는 그대로 열려요. 그 기기는 자동으로 방에 들어가고, 다른 기기는 ⚙️ 설정의 <b>예전 팀 코드로 들어가기</b>에서 코드와 비밀번호로 들어와요. 방 기록을 이 기기로 옮기는 기능은 곧 더해요.</p>
-      <p style="opacity:0.8;">참고 — 이 기기에 저장한 기록은 다른 사람과 공유되지 않아요. 브라우저 기록(사이트 데이터)을 지우거나 시크릿 창으로 쓰면 함께 사라지니, 경기를 마치면 ⚙️ 설정의 💾 백업 파일 받기로 받아 두세요.</p>
+      <p style="opacity:0.8;">참고 — 이 기기에 저장한 기록은 다른 사람과 공유되지 않아요. 브라우저 기록(사이트 데이터)을 지우거나 시크릿 창으로 쓰면 함께 사라지니, 경기를 마치면 ⚙️ 설정의 💾 백업 파일 받기로 받아 두거나 ☁️ 구글 드라이브로 이어 쓰기를 켜 두세요.</p>
     </div>
   </div>
 </div>
@@ -4070,7 +4077,7 @@
           <li>도트 크기는 실제 9인제 코트(21m×10.5m) 비율에 맞춰져 있어요. 포지션 아래 칸에 이름을 적으면 도트에 이름이 보여요.</li>
           <li>여러 사람이 동시에 편집하면 서로의 변경이 바로 보이지 않아요. 저장한 뒤 새로고침하면 반영돼요.</li>
           <li>오른쪽 위 🏐 기본 / 🌿 눈 보호로 화면 모드를 고를 수 있고, 이 설명은 ❓ 기능 설명으로 언제든 다시 볼 수 있어요.</li>
-          <li>기록은 이 기기의 이 브라우저에만 저장되고 다른 사람과 공유되지 않아요. 브라우저 기록을 지우면 함께 사라지니 ⚙️ 설정의 💾 백업 파일 받기로 받아 두세요.</li>
+          <li>기록은 이 기기의 이 브라우저에 저장되고 다른 사람과 공유되지 않아요. 브라우저 기록을 지우면 함께 사라지니 ⚙️ 설정의 💾 백업 파일 받기로 받아 두거나, ☁️ 구글 드라이브로 이어 쓰기를 켜면 내 드라이브에도 남아요.</li>
           <li><b>휴대폰·태블릿은 가로 화면으로만</b> 써요: 세로로 들면 '가로로 돌려 주세요' 안내만 나오고, 가로로 돌리면 PC와 같은 배치(위 메뉴줄, 왼쪽 코트, 오른쪽 편집 칸)를 화면 너비에 맞춰 줄여 보여 줘요. 글자가 작으면 두 손가락으로 벌려 키우고, 화면이 돌아가지 않으면 기기의 자동 회전(회전 잠금)을 확인해요. 안드로이드는 안내 화면의 <b>전체 화면 가로로 열기</b>로 가로를 고정할 수 있어요. 태블릿은 세로·가로 모두 그대로 써요.</li>
           <li>앱처럼 쓰려면: PC 크롬은 오른쪽 위 ⋮ → <b>저장 및 공유 → 바로가기 만들기</b>("창으로 열기" 체크), 휴대폰은 <b>홈 화면에 추가</b>를 누르면 배구공 9 아이콘으로 바로 열 수 있어요.</li>
         </ul></div>
@@ -4136,7 +4143,8 @@
         <div class="gd-more" style="display:none;">
         <div class="guide-note-box">⚠️ <b>참고</b><ul>
           <li>새로 쓰는 분은 코드 없이 이 기기에 저장해요. 아래 가입 링크·구성원·비밀번호·활동 로그는 <b>예전에 만든 팀 코드 방</b>에서만 써요(새 팀 코드는 더 만들지 않아요).</li>
-          <li>이 기기 기록은 브라우저 기록(사이트 데이터)을 지우거나 기기를 바꾸면 사라져요. <b>💾 백업 파일 받기</b>로 받은 파일만 되살릴 수 있으니 경기를 마치면 받아 두세요. 파일에는 선수 이름도 들어 있어요.</li>
+          <li>이 기기 기록은 브라우저 기록(사이트 데이터)을 지우거나 기기를 바꾸면 사라져요. <b>💾 백업 파일 받기</b>로 받은 파일이나 <b>☁️ 구글 드라이브로 이어 쓰기</b>로 올린 기록만 되살릴 수 있으니 둘 중 하나는 해 두세요. 파일에는 선수 이름도 들어 있어요.</li>
+          <li>☁️ 구글 드라이브로 이어 쓰기는 경기 폴더마다 파일 하나씩 내 드라이브의 앱 전용 숨은 폴더에 올려요(이 앱은 드라이브의 다른 파일을 못 봐요). 두 기기에서 같은 경기를 고쳤으면 나중에 고친 쪽이 그 이름으로 남고 다른 쪽은 '(지난 버전 …)' 폴더로 남아요. 구글 연결은 한 시간쯤 지나면 끊겨서 화면 아래 <b>다시 연결</b>을 눌러요.</li>
           <li>한 번 연 뒤에는 인터넷이 끊겨도 앱을 다시 열고 기록할 수 있어요(팀 누적 분석 그래프는 한 번 이상 열어 본 기기에서만 오프라인으로 보여요).</li>
           <li>구성원은 자기 권한을 스스로 바꿀 수 없어요(개설자만 가능해요).</li>
           <li>비밀번호는 되돌릴 수 없는 암호(해시)로만 저장돼서, 설정 화면에서도 지금 비밀번호를 보여줄 수 없어요. 바꿀 때만 새 비밀번호를 적고 <b>변경</b>을 눌러요. 조회 비밀번호를 잊었다면 새로 정해서 다시 알려주세요.</li>
@@ -5216,6 +5224,17 @@
         <input type="file" id="backupFileInput" accept=".json,application/json" hidden>
       </div>
       <details class="note-more"><summary>자세히</summary><div class="field-note">백업 파일(.json) 하나에 모든 경기 폴더·기록·대형·포지션·선수 이름이 들어가요. 브라우저 기록(사이트 데이터)을 지우거나 기기를 바꾸면 이 기기 기록이 사라지니, 경기를 마치면 백업 파일을 받아 두세요. 마지막으로 받은 지 7일이 지나면 화면 아래에 알려 드려요. 다른 기기·브라우저에서는 <b>📂 백업 파일 불러오기</b>로 같은 기록을 열어요(그 기기의 지금 기록은 파일 내용으로 바뀌고, 바로 전 기록은 한 번 되돌릴 수 있어요). 아이폰·아이패드는 사파리를 오래 안 쓰면 저장 내용을 지울 수 있어서, 공유 단추의 <b>홈 화면에 추가</b>로 설치해 쓰면 더 안전해요. 파일에는 선수 이름이 들어 있으니 아무에게나 보내지 말아 주세요.</div></details>
+    </div>
+
+    <div class="fgroup only-local-block" id="driveGroup">
+      <div class="fgroup-head"><span class="fg-ic">☁️</span><span class="fg-title">구글 드라이브로 이어 쓰기</span><span class="fg-sub">켜면 PC·휴대폰에서 같은 기록을 이어 써요(고르는 기능이에요)</span></div>
+      <div class="bk-info" id="gdInfo"></div>
+      <div class="btn-row" style="margin-bottom:0;">
+        <button class="btn primary" id="btnGdOn" type="button">☁️ 구글로 이어 쓰기 켜기</button>
+        <button class="btn primary" id="btnGdSync" type="button" style="display:none;">⟳ 지금 맞추기</button>
+        <button class="btn" id="btnGdOff" type="button" style="display:none;">끄기</button>
+      </div>
+      <details class="note-more"><summary>자세히</summary><div class="field-note">켜면 기록이 <b>내 구글 드라이브의 이 앱 전용 숨은 폴더</b>에 경기 폴더마다 파일 하나씩 올라가요. 이 앱은 드라이브의 다른 파일을 볼 수 없고, 양쌤 서버에는 아무것도 올라가지 않아요. 다른 기기에서 같은 구글 계정으로 켜면 같은 기록이 보여요. 기록은 늘 이 기기에 먼저 저장되고, 인터넷이 되면 드라이브에 맞춰요. 그래서 경기 중에 연결이 끊겨도 기록은 그대로예요. 구글 연결은 한 시간쯤 지나면 끊겨서, 그때는 화면 아래 <b>다시 연결</b>을 눌러요. 두 기기에서 같은 경기 폴더를 고쳤으면 나중에 고친 쪽이 그 이름으로 남고, 다른 쪽은 <b>'(지난 버전 …)'</b> 폴더로 따로 남아요. 대형·포지션 같은 설정이 겹치면 나중에 고친 쪽이 남고, 바뀌기 전 내용은 위의 <b>↩ 불러오기 전으로 되돌리기</b>로 한 번 되돌릴 수 있어요. <b>끄기</b>를 누르면 맞추기만 멈추고 드라이브의 파일은 남아요(끌 때 함께 지울 수도 있어요). 나중에 직접 지우려면 구글 드라이브 설정의 <b>앱 관리</b>에서 이 앱의 '숨겨진 앱 데이터 삭제'를 눌러요. 파일에는 선수 이름도 들어 있어요.</div></details>
     </div>
 
     <div class="fgroup" id="aboutGroup">
@@ -8947,6 +8966,7 @@
         lastLocalSavedAt = savedAt;
         if(statusEl) statusEl.textContent = '✓ 이 기기에 저장됨 (' + new Date(savedAt).toLocaleTimeString('ko-KR') + ')';
         if(window.onRoomSaveResult) window.onRoomSaveResult(true);
+        if(window.__gdAfterSave) window.__gdAfterSave();
       }else{
         const msg = '이 기기에 저장하지 못했어요. 브라우저 저장 공간이 가득 찼거나 시크릿 창일 수 있어요. ⚙️ 설정의 💾 백업 파일 받기로 기록을 받아 두세요.';
         if(statusEl) statusEl.textContent = msg;
@@ -9437,7 +9457,11 @@
     localStarted = true;
     window.__localMode = true;
     let st = null; try{ st = await loadLocalStateAsync(); }catch(err){}
+    try{ st = await gdStartupMerge(st); }catch(err){} // 구글 드라이브로 이어 쓰기를 켠 기기면 다른 기기 기록을 먼저 합쳐요(2단계)
     enterApp(null, null, st);
+    gdRefreshUI();
+    try{ const t = sessionStorage.getItem('vt:gd-toast'); if(t){ sessionStorage.removeItem('vt:gd-toast'); setTimeout(()=>{ if(window.vtToast) window.vtToast(t, 6000); }, 1500); } }catch(err){}
+    if(gdActive() && gdNeedAuth) setTimeout(()=>gdShowNag('auth'), 3000);
     try{ if(!localStorage.getItem(LOCAL_SINCE_KEY)) localStorage.setItem(LOCAL_SINCE_KEY, String(Date.now())); }catch(err){}
     requestPersist();
     let hide = false; try{ hide = localStorage.getItem(MISSION_KEY)==='1'; }catch(e){}
@@ -9547,9 +9571,10 @@
   function hideBackupNag(){ const n = document.getElementById('backupNag'); if(n) n.remove(); }
   function maybeBackupReminder(){
     if(!window.__localMode || roomCode || window.__guestShareView || !hasLocalRecords()) return;
+    if(gdActive() && Date.now() - lsNum(GD_LAST_KEY) < 7 * DAY_MS) return; // 구글 드라이브와 7일 안에 맞췄으면 백업 알림은 띄우지 않아요
     const base = lsNum(BACKUP_AT_KEY) || lsNum(LOCAL_SINCE_KEY);
     if(!base || Date.now() - base < 7 * DAY_MS || Date.now() < lsNum(BACKUP_SNOOZE_KEY)) return;
-    if(document.getElementById('backupNag')) return;
+    if(document.getElementById('backupNag') || document.getElementById('gdNag')) return;
     const mm = document.getElementById('missionModal'); if(mm && mm.style.display==='flex'){ setTimeout(maybeBackupReminder, 4000); return; } // 처음 안내창이 떠 있으면 닫은 뒤에
     const n = document.createElement('div'); n.id = 'backupNag'; n.setAttribute('role', 'status');
     n.innerHTML = `<span class="bn-t">💾 ${lsNum(BACKUP_AT_KEY) ? '마지막 백업 파일을 받은 지 ' + Math.floor((Date.now()-base)/DAY_MS) + '일이 지났어요' : '아직 백업 파일을 받지 않았어요'}. 기록은 이 기기에만 있으니 파일로 받아 두세요.</span><button class="btn primary" type="button" data-bn="go">지금 받기</button><button class="btn" type="button" data-bn="later">나중에</button>`;
@@ -9560,6 +9585,404 @@
     });
     document.body.appendChild(n);
   }
+  // ---------- 구글 드라이브로 이어 쓰기(2026-12-23, 계획서 2단계) ----------
+  // 사용자가 켰을 때만, 그 사람 구글 드라이브의 '앱 전용 숨은 폴더'(appDataFolder, 권한 drive.appdata)에 올려요. 양쌤 서버·Firebase는 쓰지 않아요.
+  // 파일: vt-base.json(대형·포지션·선수 이름 등 설정) + 경기 폴더마다 vt-f-<이름 해시>.json. 한 경기를 고치면 그 파일만 다시 올라가요.
+  // 맞추는 법: 지난번 맞춘 뒤 이 기기에서 바뀐 것(내용 해시)과 드라이브에서 바뀐 것(파일의 ver)을 비교해요.
+  //  한쪽만 바뀌면 그쪽을 따르고, 둘 다 바뀐 경기 폴더는 나중에 고친 쪽이 이름을 갖고 다른 쪽은 '(지난 버전 …)' 폴더로 남겨요(조용히 덮어쓰지 않아요).
+  //  설정(base)이 둘 다 바뀌면 나중 쪽이 남고 바뀌기 전 전체 기록은 'prev'(↩ 되돌리기)에 넣어요. 이 기기에서 처음 켤 때는 드라이브 설정을 따라요.
+  // 접속 토큰은 한 시간짜리이고 이 기기 localStorage에만 둬요. 끊기면 기록은 기기에 계속 저장되고 '다시 연결'을 눌러 이어요.
+  const GD_CLIENT_ID = '466737005208-fhv2s3fiv0oga3mkjq41miml4ock0aop.apps.googleusercontent.com'; // TJ가 구글 클라우드 콘솔(volleyball-simulation-board)에서 만든 웹 클라이언트 ID(공개값). 비어 있으면 '준비 중'으로 보여요
+  const GD_SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
+  const GD_ON_KEY = 'vt:gd-on', GD_TOKEN_KEY = 'vt:gd-token', GD_ACCT_KEY = 'vt:gd-account', GD_LAST_KEY = 'vt:gd-last', GD_DEV_KEY = 'vt:gd-dev';
+  const GD_BASE = 'vt-base.json';
+  const GD_API = 'https://www.googleapis.com/drive/v3', GD_UP = 'https://www.googleapis.com/upload/drive/v3';
+  const gdLs = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k, v); }catch(e){} }, del(k){ try{ localStorage.removeItem(k); }catch(e){} } };
+  let gdTokenClient = null, gdGisP = null, gdBusy = null, gdAgain = false, gdTimer = null, gdNeedAuth = false, gdPendingBase = null, gdLastErr = '';
+  const gdReady = () => !!GD_CLIENT_ID;
+  const gdOn = () => gdLs.get(GD_ON_KEY)==='1';
+  const gdActive = () => gdOn() && gdReady() && !!window.__localMode && !roomCode && !window.__guestShareView;
+  function gdDevice(){ let d = gdLs.get(GD_DEV_KEY); if(!d){ d = Math.random().toString(36).slice(2,10); gdLs.set(GD_DEV_KEY, d); } return d; }
+  function gdHash(str){ let h1 = 0x811c9dc5, h2 = 0x01000193; for(let i=0;i<str.length;i++){ const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 16777619); h2 = Math.imul(h2 ^ c, 2246822519); } return (h1>>>0).toString(16).padStart(8,'0') + (h2>>>0).toString(16).padStart(8,'0'); }
+  const gdFolderFile = name => 'vt-f-' + gdHash('folder:' + name) + '.json';
+  const gdFolderKey = f => gdHash(JSON.stringify(Object.assign({}, f, {savedAt: undefined})));
+  // 기기마다 따로 두는 것(지금 열어 둔 폴더·폴더 없이 남긴 기록·지금 경기 정보)은 빼고 설정만 base로 맞춰요
+  const GD_VA_SHARED = ['deletedFolders','homeTeam'];
+  function gdBaseOf(state){
+    const va = state.videoAnalysis || {};
+    const b = Object.assign({}, state); const v = {};
+    GD_VA_SHARED.forEach(k=>{ if(va[k]!==undefined) v[k] = va[k]; });
+    b.videoAnalysis = v; return b;
+  }
+  const gdBaseKey = b => gdHash(JSON.stringify(Object.assign({}, b, {videoAnalysis: {homeTeam: (b.videoAnalysis||{}).homeTeam || ''}})));
+  async function gdMetaGet(){ try{ const m = await LocalDB.get('gd-meta'); return (m && typeof m==='object') ? m : {linked:false, units:{}}; }catch(e){ return {linked:false, units:{}}; } }
+  const gdMetaSet = m => LocalDB.set('gd-meta', m).catch(()=>{});
+  function gdToken(){ try{ const t = JSON.parse(gdLs.get(GD_TOKEN_KEY) || 'null'); return (t && t.t && t.exp > Date.now() + 60e3) ? t.t : null; }catch(e){ return null; } }
+  function gdLoadGis(){
+    if(window.google && google.accounts && google.accounts.oauth2) return Promise.resolve();
+    if(gdGisP) return gdGisP;
+    gdGisP = new Promise((ok, no)=>{
+      const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true;
+      sc.onload = ()=>ok(); sc.onerror = ()=>{ gdGisP = null; no(new Error('구글 로그인 화면을 불러오지 못했어요(인터넷 연결을 확인해 주세요)')); };
+      document.head.appendChild(sc);
+    });
+    return gdGisP;
+  }
+  let gdAuthWait = null;
+  function gdInitClient(){
+    if(gdTokenClient || !(window.google && google.accounts && google.accounts.oauth2)) return gdTokenClient;
+    gdTokenClient = google.accounts.oauth2.initTokenClient({
+      client_id: GD_CLIENT_ID, scope: GD_SCOPE,
+      callback: resp => {
+        const w = gdAuthWait; gdAuthWait = null;
+        if(resp && resp.access_token && google.accounts.oauth2.hasGrantedAllScopes(resp, GD_SCOPE)){
+          gdLs.set(GD_TOKEN_KEY, JSON.stringify({t: resp.access_token, exp: Date.now() + (Number(resp.expires_in)||3600) * 1000}));
+          gdNeedAuth = false; if(w) w.ok(resp.access_token);
+        }else if(w) w.no(new Error(resp && resp.access_token ? '드라이브 권한에 체크하지 않았어요. 다시 켜고 권한 칸에 체크해 주세요' : '구글 연결을 마치지 못했어요'));
+      },
+      error_callback: err => {
+        const w = gdAuthWait; gdAuthWait = null;
+        if(w) w.no(new Error(err && err.type==='popup_failed_to_open' ? '팝업 창이 막혔어요. 한 번 더 눌러 주세요' : '구글 연결 창을 닫았어요'));
+      }
+    });
+    return gdTokenClient;
+  }
+  // 단추를 누른 순간에 불러야 팝업이 막히지 않아요(그래서 구글 로그인 스크립트는 설정을 열 때 미리 불러 둬요)
+  function gdRequestToken(first){
+    return new Promise((ok, no)=>{
+      const go = () => {
+        const c = gdInitClient(); if(!c){ no(new Error('구글 로그인 준비가 안 됐어요')); return; }
+        gdAuthWait = {ok, no};
+        const acct = gdLs.get(GD_ACCT_KEY);
+        c.requestAccessToken(Object.assign({prompt: first ? 'consent' : ''}, acct ? {login_hint: acct} : {}));
+      };
+      if(gdInitClient()) go(); else gdLoadGis().then(go, no);
+    });
+  }
+  async function gdFetch(url, opt){
+    const t = gdToken(); if(!t){ gdNeedAuth = true; const e = new Error('need-auth'); e.code = 'need-auth'; throw e; }
+    opt = Object.assign({}, opt); opt.headers = Object.assign({Authorization: 'Bearer ' + t}, opt.headers || {});
+    let r;
+    try{ r = await fetch(url, opt); }catch(err){ const e = new Error('offline'); e.code = 'offline'; throw e; }
+    if(r.status===401){ gdLs.del(GD_TOKEN_KEY); gdNeedAuth = true; const e = new Error('need-auth'); e.code = 'need-auth'; throw e; }
+    if(!r.ok){ let m = ''; try{ const j = await r.json(); m = (j.error && j.error.message) || ''; }catch(e){} const e = new Error('드라이브 오류 ' + r.status + (m ? ': ' + m : '')); e.code = 'http-' + r.status; throw e; }
+    return r;
+  }
+  async function gdList(){
+    const out = []; let page = '';
+    do{
+      const q = new URLSearchParams({spaces:'appDataFolder', pageSize:'1000', fields:'nextPageToken,files(id,name,appProperties,modifiedTime)'});
+      if(page) q.set('pageToken', page);
+      const j = await (await gdFetch(GD_API + '/files?' + q)).json();
+      (j.files || []).forEach(f=>out.push(f)); page = j.nextPageToken || '';
+    }while(page);
+    // 같은 이름이 두 개(두 기기가 동시에 처음 올림)면 나중 것을 써요
+    const map = {};
+    out.forEach(f=>{ const o = map[f.name]; if(!o || (f.modifiedTime||'') > (o.modifiedTime||'')) map[f.name] = f; });
+    return map;
+  }
+  async function gdDownload(id){ return (await gdFetch(GD_API + '/files/' + encodeURIComponent(id) + '?alt=media')).json(); }
+  async function gdUpload(name, id, body, savedAt){
+    const ver = gdDevice() + '-' + Date.now().toString(36);
+    const meta = {appProperties: {ver, savedAt: String(savedAt || ''), app: 'vt-volley9'}};
+    if(!id){ meta.name = name; meta.parents = ['appDataFolder']; meta.mimeType = 'application/json'; }
+    const bd = 'vtgd' + Math.random().toString(36).slice(2);
+    const data = '--' + bd + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' + JSON.stringify(meta) + '\r\n--' + bd + '\r\nContent-Type: application/json\r\n\r\n' + JSON.stringify(body) + '\r\n--' + bd + '--';
+    const url = GD_UP + '/files' + (id ? '/' + encodeURIComponent(id) : '') + '?uploadType=multipart&fields=id,appProperties';
+    const j = await (await gdFetch(url, {method: id ? 'PATCH' : 'POST', headers: {'Content-Type': 'multipart/related; boundary=' + bd}, body: data})).json();
+    return {id: j.id, ver};
+  }
+  async function gdDelete(id){ try{ await gdFetch(GD_API + '/files/' + encodeURIComponent(id), {method:'DELETE'}); }catch(err){ if(err.code!=='http-404') throw err; } }
+  const gdStamp = t => { const d = new Date(t || Date.now()); const p = n => String(n).padStart(2,'0'); return `${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+  function gdLoserName(name, savedAt, taken){
+    let n = `${name} (지난 버전 ${gdStamp(savedAt ? Date.parse(savedAt) : 0)})`, i = 2;
+    while(taken.has(n)) n = `${name} (지난 버전 ${gdStamp(savedAt ? Date.parse(savedAt) : 0)} ${i++})`;
+    taken.add(n); return n;
+  }
+  // 이 기기 기록(state)과 드라이브를 비교해 합친 결과를 만들어요. 화면에는 아직 손대지 않아요.
+  async function gdPlan(state, opts){
+    opts = opts || {};
+    const meta = await gdMetaGet();
+    const remote = await gdList();
+    const va = state.videoAnalysis || {};
+    const folders = (va.matchFolders || []).slice();
+    const activeName = opts.activeName || '';
+    const res = {meta, remote, folderOps: [], uploads: [], deletes: [], baseRemote: null, baseConflictPrev: false, conflicts: 0, changed: false};
+    const taken = new Set(folders.map(f=>f.name));
+    // 1) 경기 폴더
+    const localByFile = {}; folders.forEach(f=>{ if(f && f.name) localByFile[gdFolderFile(f.name)] = f; });
+    const names = new Set(Object.keys(localByFile).concat(Object.keys(remote).filter(n=>n.startsWith('vt-f-')), Object.keys(meta.units).filter(n=>n.startsWith('vt-f-'))));
+    for(const file of names){
+      const L = localByFile[file] || null, R = remote[file] || null, M = meta.units[file] || null;
+      const lKey = L ? gdFolderKey(L) : null;
+      const lCh = L ? (!M || M.hash!==lKey) : !!M;
+      const rCh = R ? (!M || (R.appProperties||{}).ver!==M.ver) : !!M;
+      if(!lCh && !rCh) continue;
+      if(lCh && !rCh){
+        if(L) res.uploads.push({file, id: R ? R.id : null, body: {v:1, kind:'folder', folder: L}, savedAt: L.savedAt, hash: lKey});
+        else { if(R) res.deletes.push({file, id: R.id}); else res.deletes.push({file, id: null}); }
+        continue;
+      }
+      if(!lCh && rCh){
+        if(R){ const j = await gdDownload(R.id); const f = j && j.folder; if(f && f.name){ res.folderOps.push({op:'put', folder: f, replace: L ? L.name : null}); res.unitSet = res.unitSet || {}; res.unitSet[file] = {id: R.id, ver: (R.appProperties||{}).ver, hash: gdFolderKey(f)}; res.changed = true; } }
+        else if(L){ res.folderOps.push({op:'del', name: L.name}); res.unitDel = (res.unitDel || []).concat(file); res.changed = true; }
+        continue;
+      }
+      // 둘 다 바뀜
+      if(L && R){
+        const j = await gdDownload(R.id); const f = j && j.folder;
+        res.unitSet = res.unitSet || {};
+        if(!f || !f.name){ res.uploads.push({file, id: R.id, body: {v:1, kind:'folder', folder: L}, savedAt: L.savedAt, hash: lKey}); continue; }
+        const rKey = gdFolderKey(f);
+        if(rKey===lKey){ res.unitSet[file] = {id: R.id, ver: (R.appProperties||{}).ver, hash: lKey}; continue; }
+        res.conflicts++; res.changed = true;
+        const remoteWins = L.name!==activeName && (f.savedAt||'') > (L.savedAt||'');
+        const loser = JSON.parse(JSON.stringify(remoteWins ? L : f));
+        loser.name = gdLoserName(L.name, loser.savedAt, taken);
+        res.folderOps.push({op:'put', folder: loser, replace: null});
+        res.uploads.push({file: gdFolderFile(loser.name), id: null, body: {v:1, kind:'folder', folder: loser}, savedAt: loser.savedAt, hash: gdFolderKey(loser)}); // 지난 버전도 같은 번에 올려서 다른 기기에도 바로 보여요
+        if(remoteWins){ res.folderOps.push({op:'put', folder: f, replace: L.name}); res.unitSet[file] = {id: R.id, ver: (R.appProperties||{}).ver, hash: rKey}; }
+        else res.uploads.push({file, id: R.id, body: {v:1, kind:'folder', folder: L}, savedAt: L.savedAt, hash: lKey});
+      }else if(L && !R){ res.uploads.push({file, id: null, body: {v:1, kind:'folder', folder: L}, savedAt: L.savedAt, hash: lKey}); }
+      else if(!L && R){ // 이 기기에서 지웠는데 다른 기기에서 고쳤으면 지우지 않고 되살려요
+        const j = await gdDownload(R.id); const f = j && j.folder;
+        if(f && f.name){ res.folderOps.push({op:'put', folder: f, replace: null, revive: true}); res.unitSet = res.unitSet || {}; res.unitSet[file] = {id: R.id, ver: (R.appProperties||{}).ver, hash: gdFolderKey(f)}; res.changed = true; }
+      }else res.unitDel = (res.unitDel || []).concat(file);
+    }
+    // 2) 설정(base)
+    const lb = gdBaseOf(state), lbKey = gdBaseKey(lb);
+    const R = remote[GD_BASE] || null, M = meta.units[GD_BASE] || null;
+    const lCh = !M || M.hash!==lbKey, rCh = R ? (!M || (R.appProperties||{}).ver!==M.ver) : false;
+    const savedAtL = opts.localSavedAt || 0;
+    if(R && rCh){
+      const j = await gdDownload(R.id); const rb = j && j.base;
+      if(rb){
+        const rKey = gdBaseKey(rb);
+        if(rKey===lbKey) res.baseSame = {id: R.id, ver: (R.appProperties||{}).ver, hash: lbKey};
+        else if(!lCh || !meta.linked || Number((R.appProperties||{}).savedAt||0) >= savedAtL){
+          res.baseRemote = {base: rb, id: R.id, ver: (R.appProperties||{}).ver, hash: rKey}; res.baseConflictPrev = lCh; res.changed = true;
+        }else res.uploads.push({file: GD_BASE, id: R.id, body: {v:1, kind:'base', base: lb}, savedAt: savedAtL, hash: lbKey, base: true});
+        // 지운 폴더 목록은 어느 쪽이든 합쳐요
+        res.remoteDeleted = ((rb.videoAnalysis||{}).deletedFolders) || [];
+      }
+    }else if(lCh || !R){
+      res.uploads.push({file: GD_BASE, id: R ? R.id : null, body: {v:1, kind:'base', base: lb}, savedAt: savedAtL, hash: lbKey, base: true});
+    }
+    return res;
+  }
+  // 합친 결과를 기록(state)에 바로 넣어요(앱을 열 때 화면을 그리기 전에 써요)
+  function gdApplyToState(state, plan){
+    const st = JSON.parse(JSON.stringify(state || {}));
+    st.videoAnalysis = st.videoAnalysis || {};
+    let folders = st.videoAnalysis.matchFolders || [];
+    plan.folderOps.forEach(o=>{
+      if(o.op==='del'){ folders = folders.filter(f=>f.name!==o.name); return; }
+      const i = folders.findIndex(f=>f.name===(o.replace || o.folder.name));
+      if(i===-1) folders.push(o.folder); else folders[i] = o.folder;
+    });
+    st.videoAnalysis.matchFolders = folders;
+    if(plan.baseRemote){
+      const va = st.videoAnalysis;
+      Object.assign(st, plan.baseRemote.base);
+      const rva = plan.baseRemote.base.videoAnalysis || {};
+      st.videoAnalysis = Object.assign({}, va, {homeTeam: rva.homeTeam!==undefined ? rva.homeTeam : va.homeTeam});
+    }
+    st.videoAnalysis.deletedFolders = gdMergeDeleted(st.videoAnalysis.deletedFolders, plan.remoteDeleted, plan.folderOps);
+    return st;
+  }
+  function gdMergeDeleted(local, remote, ops){
+    const out = (Array.isArray(local) ? local : []).filter(d=>d && d.name).map(d=>({name:d.name, at:d.at||''}));
+    (Array.isArray(remote) ? remote : []).forEach(d=>{ if(!d || !d.name) return; const c = out.find(x=>x.name===d.name); if(!c) out.push({name:d.name, at:d.at||''}); else if((d.at||'') > c.at) c.at = d.at; });
+    const alive = new Set((ops||[]).filter(o=>o.op==='put').map(o=>o.folder.name));
+    return out.filter(d=>!alive.has(d.name)).slice(-100);
+  }
+  // 올리기·지우기를 하고, 맞춘 결과를 meta에 남겨요
+  async function gdCommit(plan, opts){
+    opts = opts || {};
+    const meta = plan.meta; meta.units = meta.units || {};
+    Object.entries(plan.unitSet || {}).forEach(([k,v])=>{ meta.units[k] = v; });
+    (plan.unitDel || []).forEach(k=>{ delete meta.units[k]; });
+    if(plan.baseSame) meta.units[GD_BASE] = plan.baseSame;
+    if(plan.baseRemote && !opts.holdBase) meta.units[GD_BASE] = {id: plan.baseRemote.id, ver: plan.baseRemote.ver, hash: plan.baseRemote.hash};
+    for(const u of plan.uploads){
+      if(u.base && opts.holdBase) continue;
+      const r = await gdUpload(u.file, u.id, u.body, u.savedAt);
+      meta.units[u.file] = {id: r.id, ver: r.ver, hash: u.hash};
+    }
+    for(const d of plan.deletes){ if(d.id) await gdDelete(d.id); delete meta.units[d.file]; }
+    meta.linked = true;
+    await gdMetaSet(meta);
+    gdLs.set(GD_LAST_KEY, String(Date.now()));
+  }
+  // 앱을 열 때: 접속 토큰이 아직 살아 있으면 화면을 그리기 전에 드라이브 기록을 합쳐요(최대 6초, 넘으면 기기 기록으로 먼저 열어요)
+  async function gdStartupMerge(st){
+    if(!gdOn() || !gdReady() || !st) { if(gdOn() && gdReady()) gdLoadGis().catch(()=>{}); return st; }
+    gdLoadGis().catch(()=>{});
+    if(!gdToken()){ gdNeedAuth = true; return st; }
+    try{
+      const job = (async ()=>{
+        const va = st.videoAnalysis || {};
+        const plan = await gdPlan(st, {activeName: va.activeFolderName || '', localSavedAt: lastLocalSavedAt});
+        const merged = (plan.folderOps.length || plan.baseRemote) ? gdApplyToState(st, plan) : st;
+        if(plan.baseRemote && plan.baseConflictPrev) await LocalDB.set('prev', JSON.stringify({v:1, savedAt: Date.now(), state: st}));
+        // 합친 내용의 해시를 meta에 맞춰 둬야, 바로 다음 맞추기에서 다시 올리지 않아요
+        plan.unitSet = plan.unitSet || {};
+        const bkey = gdBaseKey(gdBaseOf(merged));
+        await gdCommit(plan);
+        if(plan.baseRemote){ plan.meta.units[GD_BASE].hash = bkey; await gdMetaSet(plan.meta); }
+        return {merged, plan};
+      })();
+      const r = await Promise.race([job, new Promise(ok=>setTimeout(()=>ok(null), 6000))]);
+      if(!r){ job.then(()=>gdSchedule(1500)).catch(()=>{}); return st; }
+      if(r.plan.changed) setTimeout(()=>{ if(window.vtToast) window.vtToast(r.plan.conflicts ? `☁️ 드라이브 기록과 맞췄어요. 두 기기에서 같이 고친 경기 ${r.plan.conflicts}개는 '(지난 버전 …)' 폴더로도 남겼어요.` : '☁️ 다른 기기에서 고친 기록을 드라이브에서 받아 왔어요.', 6000); }, 1200);
+      if(r.merged!==st) setTimeout(()=>{ try{ saveLocalState(); }catch(e){} }, 800);
+      return r.merged;
+    }catch(err){ gdLastErr = gdErrText(err); return st; }
+    finally{ setTimeout(gdRefreshUI, 0); }
+  }
+  function gdErrText(err){
+    if(!err) return '';
+    if(err.code==='need-auth') return '구글 연결이 끊겼어요';
+    if(err.code==='offline') return '인터넷이 안 돼서 기다리는 중이에요';
+    return err.message || String(err);
+  }
+  // 쓰는 중에 맞추기: 경기 폴더는 화면에 바로 넣고, 설정(대형 등)이 다른 기기에서 바뀌었으면 '불러오기' 띠를 띄워요
+  async function gdSync(interactive){
+    if(!gdActive()) return;
+    if(gdBusy){ gdAgain = true; return gdBusy; }
+    gdBusy = (async ()=>{
+      try{
+        flushLocalSave();
+        const st = serializeRoomState();
+        const va = st.videoAnalysis || {};
+        const plan = await gdPlan(st, {activeName: va.activeFolderName || '', localSavedAt: lastLocalSavedAt});
+        if(plan.folderOps.length && window.vtDriveFolderOps){
+          window.vtDriveFolderOps(plan.folderOps, gdMergeDeleted(va.deletedFolders, plan.remoteDeleted, plan.folderOps));
+        }
+        if(plan.baseRemote){
+          gdPendingBase = {plan, st};
+          await gdCommit(plan, {holdBase: true});
+          gdShowNag('base');
+        }else await gdCommit(plan);
+        if(plan.folderOps.length){ try{ saveLocalState(); }catch(e){} if(window.vtToast) window.vtToast(plan.conflicts ? `☁️ 두 기기에서 같이 고친 경기 ${plan.conflicts}개는 '(지난 버전 …)' 폴더로도 남겼어요.` : '☁️ 다른 기기에서 고친 경기 기록을 받아 왔어요.', 5000); }
+        gdLastErr = ''; if(!gdPendingBase) gdHideNag();
+        if(interactive && window.vtToast && !plan.folderOps.length && !plan.baseRemote) window.vtToast('☁️ 드라이브와 맞췄어요.');
+      }catch(err){
+        gdLastErr = gdErrText(err);
+        if(err.code==='need-auth') gdShowNag('auth');
+        else if(interactive) alert('드라이브와 맞추지 못했어요. 기록은 이 기기에 그대로 있어요.\n(' + gdLastErr + ')');
+      }finally{
+        gdBusy = null; gdRefreshUI();
+        if(gdAgain){ gdAgain = false; gdSchedule(3000); }
+      }
+    })();
+    return gdBusy;
+  }
+  function gdSchedule(ms){ if(!gdActive()) return; clearTimeout(gdTimer); gdTimer = setTimeout(()=>{ gdTimer = null; if(gdToken()) gdSync(false); else { gdNeedAuth = true; gdShowNag('auth'); gdRefreshUI(); } }, ms); }
+  // 이 기기에 저장될 때마다 8초 뒤 드라이브에 맞춰요(계속 고치면 모아서)
+  window.__gdAfterSave = () => { if(gdActive() && !gdPendingBase) gdSchedule(8000); };
+  document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible' && gdActive() && Date.now() - (Number(gdLs.get(GD_LAST_KEY))||0) > 60e3) gdSchedule(800); });
+  addEventListener('online', ()=>{ if(gdActive()) gdSchedule(1500); });
+  function gdHideNag(){ const n = document.getElementById('gdNag'); if(n) n.remove(); }
+  function gdShowNag(kind){
+    if(!gdActive()) return;
+    gdHideNag();
+    if(kind==='auth' && Number(gdLs.get('vt:gd-snooze')||0) > Date.now()) return;
+    const n = document.createElement('div'); n.id = 'gdNag'; n.setAttribute('role','status'); n.dataset.kind = kind;
+    n.innerHTML = kind==='base'
+      ? '<span class="bn-t">☁️ 다른 기기에서 고친 <b>대형·포지션·설정</b>이 드라이브에 있어요. 불러오면 화면을 새로 열어요(경기 기록은 그대로예요).</span><button class="btn primary" type="button" data-gd="base">불러오기</button><button class="btn" type="button" data-gd="later">나중에</button>'
+      : '<span class="bn-t">☁️ 구글 드라이브 연결이 끊겼어요. 기록은 이 기기에 계속 저장되고 있어요.</span><button class="btn primary" type="button" data-gd="auth">다시 연결</button><button class="btn" type="button" data-gd="later">나중에</button>';
+    n.addEventListener('click', e=>{
+      const b = e.target.closest('[data-gd]'); if(!b) return;
+      if(b.dataset.gd==='auth'){ gdRequestToken(false).then(()=>{ gdHideNag(); gdSync(false); }, err=>{ if(window.vtToast) window.vtToast(err.message || String(err), 5000); }); }
+      else if(b.dataset.gd==='base') gdApplyPendingBase();
+      else { if(n.dataset.kind==='auth') gdLs.set('vt:gd-snooze', String(Date.now() + 30*60e3)); gdHideNag(); }
+    });
+    document.body.appendChild(n);
+  }
+  async function gdApplyPendingBase(){
+    const p = gdPendingBase; if(!p) return;
+    const cur = serializeRoomState();
+    const merged = gdApplyToState(cur, Object.assign({}, p.plan, {folderOps: []}));
+    const meta = await gdMetaGet();
+    meta.units[GD_BASE] = {id: p.plan.baseRemote.id, ver: p.plan.baseRemote.ver, hash: gdBaseKey(gdBaseOf(merged))};
+    await gdMetaSet(meta);
+    gdPendingBase = null;
+    writeLocalAndReload({v:1, savedAt: Date.now(), state: merged}, {v:1, savedAt: Date.now(), state: cur});
+  }
+  async function gdTurnOn(){
+    if(!gdReady()){ alert('구글 드라이브 연결은 준비 중이에요. 조금만 기다려 주세요.'); return; }
+    if(roomCode){ alert('예전 팀 코드 방에서는 쓸 수 없어요. 이 기기 저장으로 쓸 때 켜요.'); return; }
+    try{
+      await gdRequestToken(true);
+      try{ const j = await (await gdFetch(GD_API + '/about?fields=user(emailAddress)')).json(); if(j.user && j.user.emailAddress) gdLs.set(GD_ACCT_KEY, j.user.emailAddress); }catch(e){}
+      gdLs.set(GD_ON_KEY, '1'); gdLs.del('vt:gd-snooze');
+      await gdMetaSet({linked:false, units:{}}); // 이 기기에서 처음 켜면 드라이브에 있던 설정을 따르고, 경기 폴더는 양쪽을 모두 남겨요
+      gdRefreshUI();
+      const st = serializeRoomState(), va = st.videoAnalysis || {};
+      const plan = await gdPlan(st, {activeName: va.activeFolderName || '', localSavedAt: lastLocalSavedAt});
+      if(plan.baseRemote){
+        // 드라이브에 이미 다른 기기 기록이 있어요: 합친 내용으로 새로 열어요(바로 전 기록은 ↩ 되돌리기로 한 번 되돌릴 수 있어요)
+        const merged = gdApplyToState(st, plan);
+        await gdCommit(plan);
+        const meta = await gdMetaGet(); meta.units[GD_BASE].hash = gdBaseKey(gdBaseOf(merged)); await gdMetaSet(meta);
+        sessionStorage.setItem('vt:gd-toast', '☁️ 드라이브에 있던 기록과 합쳤어요. 이제 같은 구글 계정으로 켠 기기끼리 이어 써요.');
+        writeLocalAndReload({v:1, savedAt: Date.now(), state: merged}, {v:1, savedAt: Date.now(), state: st});
+        return;
+      }
+      if(plan.folderOps.length && window.vtDriveFolderOps) window.vtDriveFolderOps(plan.folderOps, gdMergeDeleted(va.deletedFolders, plan.remoteDeleted, plan.folderOps));
+      await gdCommit(plan);
+      if(plan.folderOps.length) try{ saveLocalState(); }catch(e){}
+      if(window.vtToast) window.vtToast('☁️ 구글 드라이브에 올렸어요. 다른 기기에서도 같은 구글 계정으로 켜면 이 기록이 보여요.', 6000);
+    }catch(err){
+      if(err && err.code==='need-auth') gdLs.del(GD_ON_KEY);
+      alert('구글 드라이브를 켜지 못했어요.\n(' + gdErrText(err) + ')');
+    }finally{ gdRefreshUI(); }
+  }
+  async function gdTurnOff(){
+    if(!confirm('구글 드라이브로 이어 쓰기를 끌까요?\n이 기기 기록은 그대로 남고, 드라이브와 맞추기만 멈춰요.')) return;
+    const wipe = confirm('드라이브에 올라가 있는 이 앱의 기록 파일도 지울까요?\n\n[확인] 드라이브에서도 지워요(다른 기기에서 켜 둔 이어 쓰기도 처음부터 다시 올라가요)\n[취소] 드라이브 파일은 남겨요');
+    if(wipe){
+      try{ if(!gdToken()) await gdRequestToken(false); const r = await gdList(); for(const f of Object.values(r)) await gdDelete(f.id); }
+      catch(err){ alert('드라이브 파일을 지우지 못했어요. 구글 드라이브 설정의 앱 관리에서 직접 지울 수 있어요.\n(' + gdErrText(err) + ')'); }
+    }
+    const t = gdToken();
+    try{ if(t && window.google && google.accounts && google.accounts.oauth2) google.accounts.oauth2.revoke(t, ()=>{}); }catch(e){}
+    [GD_ON_KEY, GD_TOKEN_KEY, GD_ACCT_KEY, GD_LAST_KEY, 'vt:gd-snooze'].forEach(k=>gdLs.del(k));
+    await LocalDB.del('gd-meta').catch(()=>{});
+    gdPendingBase = null; gdNeedAuth = false; gdLastErr = ''; clearTimeout(gdTimer); gdHideNag(); gdRefreshUI();
+    if(window.vtToast) window.vtToast('구글 드라이브로 이어 쓰기를 껐어요. 기록은 이 기기에 그대로 있어요.');
+  }
+  function gdRefreshUI(){
+    const info = document.getElementById('gdInfo'); if(!info) return;
+    const on = gdOn() && gdReady(), btnOn = document.getElementById('btnGdOn');
+    btnOn.style.display = on ? 'none' : '';
+    btnOn.disabled = !gdReady();
+    btnOn.textContent = gdReady() ? '☁️ 구글로 이어 쓰기 켜기' : '☁️ 구글로 이어 쓰기 (준비 중)';
+    document.getElementById('btnGdSync').style.display = on ? '' : 'none';
+    document.getElementById('btnGdOff').style.display = on ? '' : 'none';
+    const pill = document.getElementById('topCodeLabel');
+    if(pill && window.__localMode && !roomCode && !window.__guestShareView) pill.textContent = on ? '이 기기 + 드라이브' : '이 기기';
+    const role = document.getElementById('settingsRoleLabel');
+    if(role && window.__localMode && !roomCode && !window.__guestShareView) role.textContent = on ? '기록은 이 기기와 내 구글 드라이브에 있어요(다른 사람과 같이 고치지 않아요)' : '기록은 이 기기에만 있어요(다른 사람과 같이 고치지 않아요)';
+    if(!gdReady()){ info.innerHTML = '곧 쓸 수 있어요. 그동안은 위의 💾 백업 파일로 다른 기기에 옮겨요.'; return; }
+    if(!on){ info.innerHTML = '꺼져 있어요. 켜면 같은 구글 계정으로 켠 PC·휴대폰에서 같은 기록을 이어 써요.'; return; }
+    const acct = gdLs.get(GD_ACCT_KEY), last = Number(gdLs.get(GD_LAST_KEY)) || 0;
+    const parts = ['<span class="gd-ok">켜져 있어요</span>' + (acct ? ` · 계정 <b>${escHtmlCombo(acct)}</b>` : '')];
+    parts.push(last ? `마지막으로 맞춘 때: <b>${fmtDay(last)} ${new Date(last).toLocaleTimeString('ko-KR', {hour:'2-digit', minute:'2-digit'})}</b>` : '아직 맞추지 않았어요');
+    if(gdBusy) parts.push('드라이브와 맞추는 중…');
+    else if(gdNeedAuth || !gdToken()) parts.push('<span class="bk-warn">구글 연결이 끊겼어요. ⟳ 지금 맞추기를 누르면 다시 연결해요.</span>');
+    else if(gdLastErr) parts.push('<span class="bk-warn">' + escHtmlCombo(gdLastErr) + '</span>');
+    if(gdPendingBase) parts.push('<span class="bk-warn">다른 기기에서 고친 대형·설정을 아직 불러오지 않았어요.</span>');
+    info.innerHTML = parts.join('<br>');
+  }
+  document.getElementById('btnGdOn').addEventListener('click', gdTurnOn);
+  document.getElementById('btnGdOff').addEventListener('click', gdTurnOff);
+  document.getElementById('btnGdSync').addEventListener('click', ()=>{
+    if(gdToken()) gdSync(true);
+    else gdRequestToken(false).then(()=>{ gdHideNag(); gdSync(true); }, err=>alert('구글에 다시 연결하지 못했어요.\n(' + (err.message || err) + ')'));
+  });
+  document.getElementById('btnModeSettings').addEventListener('click', ()=>{ if(gdReady()) gdLoadGis().then(()=>gdInitClient()).catch(()=>{}); gdRefreshUI(); });
   document.getElementById('btnSetMission').addEventListener('click', openMission);
   document.getElementById('btnSetIntro').addEventListener('click', ()=>{ document.getElementById('introModal').style.display='flex'; });
 
@@ -9869,13 +10292,17 @@
     ],
     settings: [
       { title:'기록은 이 기기에 저장돼요',
-        text:'코드·비밀번호 없이 바로 시작해요. 대형·경기 기록·분석은 <b>이 기기 브라우저</b>에 저장되고 서버에는 올라가지 않아요. 경기를 마치면 설정의 <b>💾 백업 파일 받기</b>로 파일 하나에 모두 받아 두세요. 마지막으로 받은 지 7일이 지나면 화면 아래에 알려 드려요.',
+        text:'코드·비밀번호 없이 바로 시작해요. 대형·경기 기록·분석은 <b>이 기기 브라우저</b>에 저장되고 서버에는 올라가지 않아요. 경기를 마치면 설정의 <b>💾 백업 파일 받기</b>로 파일 하나에 모두 받아 두세요. 마지막으로 받은 지 7일이 지나면 화면 아래에 알려 드려요(구글 드라이브와 7일 안에 맞췄으면 알리지 않아요).',
         scene:`<div class="mk-card"><div class="mk-h">이 기기 저장 · 백업 파일</div><div class="mk-row"><span class="mk-btn big k-bk">💾 백업 파일 받기</span><span class="mk-btn">📂 백업 파일 불러오기</span></div></div><div class="mk-toast k-toast">배구기록_백업 파일을 받았어요</div>`,
         script:[ {click:'.k-bk', then:(el,sc)=>sc.querySelector('.k-toast').classList.add('show')}, {wait:1800} ] },
       { title:'다른 기기에서는 백업 파일을 불러와요',
         text:'휴대폰·다른 PC에서 <b>📂 백업 파일 불러오기</b>로 받은 파일을 고르면 같은 기록이 보여요. 그 기기의 지금 기록은 파일 내용으로 바뀌고, 바로 전 기록은 <b>↩ 불러오기 전으로 되돌리기</b>로 한 번 되돌릴 수 있어요. 아이폰은 공유 단추의 <b>홈 화면에 추가</b>로 설치해 쓰면 기록이 더 오래 남아요.',
         scene:`<div class="mk-card"><div class="mk-h">이 기기 저장 · 백업 파일</div><div class="mk-row"><span class="mk-btn">💾 백업 파일 받기</span><span class="mk-btn big k-im">📂 백업 파일 불러오기</span></div></div><div class="mk-toast k-toast">경기 폴더 12개 · 저장한 대형 20개를 불러왔어요</div>`,
         script:[ {click:'.k-im', then:(el,sc)=>sc.querySelector('.k-toast').classList.add('show')}, {wait:1800} ] },
+      { title:'구글 드라이브로 PC·휴대폰을 이어 써요',
+        text:'설정의 <b>☁️ 구글로 이어 쓰기 켜기</b>를 누르고 구글 계정을 고르면, 기록이 <b>내 구글 드라이브의 이 앱 전용 숨은 폴더</b>에도 올라가요. 다른 기기에서 같은 구글 계정으로 켜면 같은 기록이 보여요. 기록은 늘 이 기기에 먼저 저장되고, 고친 뒤 몇 초 지나면 드라이브와 맞춰요. 두 기기에서 같은 경기를 고쳤으면 나중에 고친 쪽이 이름을 갖고 다른 쪽은 <b>(지난 버전 …)</b> 폴더로 남아요. 연결이 끊기면 화면 아래 <b>다시 연결</b>을 눌러요.',
+        scene:`<div class="mk-card"><div class="mk-h">구글 드라이브로 이어 쓰기</div><div class="mk-row"><span class="mk-btn big k-gd">☁️ 구글로 이어 쓰기 켜기</span></div><div class="mk-lbl k-st" style="display:none;">켜져 있어요 · 마지막으로 맞춘 때 14:05</div></div><div class="mk-toast k-toast">☁️ 구글 드라이브에 올렸어요</div>`,
+        script:[ {click:'.k-gd', then:(el,sc)=>{ sc.querySelector('.k-st').style.display='block'; sc.querySelector('.k-toast').classList.add('show'); }}, {wait:1800} ] },
       { title:'가입 링크를 공유해요 (예전 팀 코드 방)',
         text:'<b>가입 링크 공유</b>로 링크를 만들어 보내요. 링크를 열면 코드가 자동으로 입력돼요.',
         scene:`<div class="mk-card"><div class="mk-h">구성원 초대</div><div class="mk-row"><span class="mk-btn big k-share">🔗 가입 링크 공유</span></div></div><div class="mk-toast k-toast">링크를 복사했어요 · 단톡방에 붙여넣기</div>`,
@@ -14525,6 +14952,34 @@
     return changed;
   }
   window.mergeServerVideoFolders = mergeServerFolders;
+  // 구글 드라이브에서 받은 경기 폴더를 화면에 넣어요(2단계). ops: {op:'put', folder, replace} / {op:'del', name}
+  window.vtDriveFolderOps = function(ops, deleted){
+    if(readOnlyFolderView) return;
+    const active = (lastPickedMatchFolderIdx!==null && matchFolders[lastPickedMatchFolderIdx]) || null;
+    let reloadActive = null, dropActive = false;
+    ops.forEach(o=>{
+      if(o.op==='del'){
+        const i = matchFolders.findIndex(f=>f.name===o.name); if(i===-1) return;
+        if(matchFolders[i]===active) dropActive = true;
+        matchFolders.splice(i,1); return;
+      }
+      const key = o.replace || o.folder.name;
+      const i = matchFolders.findIndex(f=>f.name===key);
+      if(i===-1){ matchFolders.push(o.folder); return; }
+      if(matchFolders[i]===active) reloadActive = o.folder;
+      matchFolders[i] = o.folder;
+    });
+    if(Array.isArray(deleted)) deletedFolders = deleted.slice(-100);
+    if(dropActive){ lastPickedMatchFolderIdx = null; lastPickedMatchFolder = null; }
+    else if(active){
+      const cur = reloadActive || active, idx = matchFolders.indexOf(cur);
+      if(idx===-1){ lastPickedMatchFolderIdx = null; lastPickedMatchFolder = null; }
+      else if(reloadActive) loadMatchFolder(cur, idx);
+      else { lastPickedMatchFolderIdx = idx; lastPickedMatchFolder = cur; }
+    }
+    renderMatchFolderSelect();
+    if(typeof renderHomeTeamSelect==='function') renderHomeTeamSelect();
+  };
   // 자동 저장이 실패하면 경기 영상 분석 화면에도 알려요(대형 카드의 저장 표시만으로는 놓치기 쉬워요).
   let saveWarn = '';
   window.onRoomSaveResult = function(ok, msg){
