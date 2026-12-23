@@ -146,42 +146,47 @@ service cloud.firestore {
         && d.value is string && d.value.size() <= 1000000;
     }
 
+    // 예전 팀 코드 방 닫는 일정(계획서 4단계, TJ 2026-12-23 결정). 시각은 한국 시간 자정(UTC 15시).
+    //  ~ 2027-01-31: 지금처럼 쓰기  /  2027-02-01 ~ 02-28: 보기·내 기기로 가져오기만(쓰기 막음)  /  2027-03-01 ~: 닫힘(읽기도 막음, 서버 자료는 지우지 않음)
+    function roomEditOpen() { return request.time < timestamp.date(2027, 1, 31) + duration.value(15, 'h'); }
+    function roomOpen() { return request.time < timestamp.date(2027, 2, 28) + duration.value(15, 'h'); }
+
     // 방(코드) 존재 확인용 문서
     match /vtRooms/{code} {
-      allow get: if validCode(code) && signedIn();
+      allow get: if validCode(code) && signedIn() && roomOpen();
       allow list: if false;
       // 새 방 만들기(같은 묶음으로 비밀번호 해시도 만들어야 함), 예전 방은 확인된 개설자만 옮기기
-      allow create: if validCode(code) && signedIn()
+      allow create: if validCode(code) && signedIn() && roomEditOpen()
         && request.resource.data.keys().hasOnly(['createdAt', 'v'])
         && existsAfter(secretPath(code))
         && (!exists(legacyPath(code)) || isCreator(code));
-      allow update: if isCreator(code) && request.resource.data.keys().hasOnly(['createdAt', 'v']);
+      allow update: if roomEditOpen() && isCreator(code) && request.resource.data.keys().hasOnly(['createdAt', 'v']);
       allow delete: if isCreator(code);
     }
 
     // 비밀번호 해시: 아무도 읽을 수 없음
     match /vtRooms/{code}/meta/secret {
       allow read: if false;
-      allow create: if validCode(code) && signedIn() && secretShapeOk(request.resource.data)
+      allow create: if validCode(code) && signedIn() && roomEditOpen() && secretShapeOk(request.resource.data)
         && !exists(roomPath(code)) && existsAfter(roomPath(code))
         && (!exists(legacyPath(code)) || isCreator(code));
       // 개설자, 또는 복구 코드가 맞는 기기(새 복구 코드로 바꾸는 경우만)
-      allow update: if secretShapeOk(request.resource.data)
+      allow update: if roomEditOpen() && secretShapeOk(request.resource.data)
         && (isCreator(code) || recoveryRotated(code));
       allow delete: if isCreator(code);
     }
 
     // 방의 실제 자료(대형·포지션·경기 영상 분석·활동 로그를 JSON 글자로)
     match /vtRooms/{code}/meta/data {
-      allow get: if validCode(code) && isMember(code);
-      allow create, update: if validCode(code) && canEditAfter(code) && blobShapeOk(request.resource.data);
+      allow get: if validCode(code) && roomOpen() && isMember(code);
+      allow create, update: if validCode(code) && roomEditOpen() && canEditAfter(code) && blobShapeOk(request.resource.data);
       allow delete: if isCreator(code);
     }
 
     // 지금 쓰는 경기 폴더 조회 링크 번호(구성원만 볼 수 있음)
     match /vtRooms/{code}/meta/share {
-      allow get: if validCode(code) && isMember(code);
-      allow create, update: if validCode(code) && canEdit(code)
+      allow get: if validCode(code) && roomOpen() && isMember(code);
+      allow create, update: if validCode(code) && roomEditOpen() && canEdit(code)
         && request.resource.data.keys().hasOnly(['id', 'updatedAt'])
         && request.resource.data.id is string
         && request.resource.data.id.size() >= 20 && request.resource.data.id.size() <= 64;
@@ -191,7 +196,7 @@ service cloud.firestore {
     // 입장 시 제출하는 해시(본인만 쓰기, 아무도 읽지 못함, 5초에 한 번)
     match /vtRooms/{code}/claims/{uid} {
       allow read: if false;
-      allow create, update: if validCode(code) && signedIn() && request.auth.uid == uid
+      allow create, update: if validCode(code) && signedIn() && roomOpen() && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['c', 'v', 'r', 'legacy', 'legacyRe', 'at'])
         && request.resource.data.c is string && request.resource.data.c.size() <= 64
         && request.resource.data.v is string && request.resource.data.v.size() <= 64
@@ -206,14 +211,14 @@ service cloud.firestore {
 
     // 구성원(개설자·수정 권한·조회)
     match /vtRooms/{code}/members/{uid} {
-      allow get: if signedIn() && (request.auth.uid == uid || isCreator(code));
-      allow list: if isCreator(code);
+      allow get: if signedIn() && roomOpen() && (request.auth.uid == uid || isCreator(code));
+      allow list: if roomOpen() && isCreator(code);
       // 본인만 만들 수 있고, 개설자는 개설자 비밀번호(또는 복구 코드), 조회는 조회 비밀번호가 맞아야 해요(수정 권한은 개설자만 줘요)
-      allow create: if validCode(code) && signedIn() && request.auth.uid == uid
+      allow create: if validCode(code) && signedIn() && roomOpen() && request.auth.uid == uid
         && memberShapeOk(request.resource.data)
         && ((request.resource.data.role == 'creator' && (creatorOk(code) || recoveryRotated(code)))
             || (request.resource.data.role == 'view' && viewOk(code)));
-      allow update: if validCode(code) && signedIn() && memberShapeOk(request.resource.data) && (
+      allow update: if validCode(code) && signedIn() && roomOpen() && memberShapeOk(request.resource.data) && (
         // 본인: 다시 입장(비밀번호 확인)하거나 이름을 적을 때. 역할은 개설자 비밀번호로만 올릴 수 있어요.
         (request.auth.uid == uid
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'name', 'enteredAt'])
@@ -228,7 +233,7 @@ service cloud.firestore {
     // 조회 링크 번호의 주인 방(아무도 읽지 못함 — 링크로는 코드를 알 수 없어요)
     match /vtShareOwners/{sid} {
       allow read: if false;
-      allow create: if signedIn() && sid.size() >= 20 && sid.size() <= 64
+      allow create: if signedIn() && roomEditOpen() && sid.size() >= 20 && sid.size() <= 64
         && request.resource.data.keys().hasOnly(['room', 'createdAt'])
         && request.resource.data.room is string && validCode(request.resource.data.room)
         && canEdit(request.resource.data.room);
@@ -238,9 +243,9 @@ service cloud.firestore {
 
     // 조회 링크로 보는 자료(경기 영상 분석 폴더만, 보기 전용). 링크 번호를 아는 사람만 열 수 있어요.
     match /vtShares/{sid} {
-      allow get: if true;
+      allow get: if roomOpen();
       allow list: if false;
-      allow create, update: if signedIn() && existsAfter(shareOwnerPath(sid))
+      allow create, update: if signedIn() && roomEditOpen() && existsAfter(shareOwnerPath(sid))
         && canEdit(getAfter(shareOwnerPath(sid)).data.room)
         && blobShapeOk(request.resource.data);
       allow delete: if signedIn() && exists(shareOwnerPath(sid))
@@ -292,7 +297,7 @@ service cloud.firestore {
     // 예전 방식 방(kv/vt:room:코드): 새로 만들거나 고칠 수 없어요.
     // 없는 문서인지 확인하는 것과, 비밀번호가 확인된 개설자가 옮기려고 읽고 지우는 것만 돼요.
     match /kv/{docId} {
-      allow get: if docId.matches('vt:room:.+')
+      allow get: if docId.matches('vt:room:.+') && roomOpen()
         && (resource == null || isCreator(docId.split('vt:room:')[1]));
       allow list: if false;
       allow create, update: if false;
