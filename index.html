@@ -97,6 +97,10 @@
   .atk-team-tag[data-team="own"]{ background:var(--own); }
   .atk-team-tag:empty{ display:none; }
   .atk-pick-wrap .atk-team-tag{ margin-left:10px; }
+  /* TJ 12-23: 편집 단추·팀 칩은 공격자 위치 칸처럼 각지게, 팀 이름표는 직각 */
+  body #simColumn #simStage #quickEditSeg button{ border-radius:4px; }
+  body #simColumn #simStage #quickEditSeg .qe-team{ border-radius:2px; }
+  .atk-team-tag{ border-radius:0; }
   /* 시작·도착 위치 단추 안 우리팀·상대팀(TJ 12-23) */
   .qe-teams{ display:flex; gap:3px; width:100%; max-width:150px; margin-top:3px; }
   .qe-team{ flex:1 1 0; min-height:26px; display:inline-flex; align-items:center; justify-content:center; padding:0 4px; border-radius:6px; border:1px solid var(--border-2); background:transparent; font-size:11.5px; font-weight:600; line-height:1; white-space:nowrap; cursor:pointer; opacity:.8; }
@@ -277,6 +281,7 @@
     .sub-guide{ flex:1 1 auto; min-width:0; margin-left:6px; padding:6px 10px; border-left:3px solid var(--accent); background:var(--panel); border-radius:0 8px 8px 0; font-size:12.5px; line-height:1.4; color:var(--text-dim); word-break:keep-all; }
     .sub-guide b{ color:var(--text-dim); font-weight:700; }
     .sub-guide .ga{ color:var(--accent); font-weight:800; }
+    .sub-guide .gl{ display:block; } /* TJ 12-23: ①·② 위아래 두 줄 */
     .sub-guide[data-on="proc"] .g1, .sub-guide[data-on="pick"] .g2{ color:var(--navy, var(--accent-2)); }
   }
   @media (max-width:899.98px){
@@ -8414,7 +8419,7 @@
     col.dataset.ball = ballOn ? '1' : '';
     const bb = document.getElementById('btnSimBall'); if(bb){ bb.setAttribute('aria-pressed', String(ballOn)); }
     bar.innerHTML = subs.map(([k,l])=>`<button type="button" role="tab" data-simsub="${k}" class="${simSubPick[tab]===k?'active':''}" aria-selected="${simSubPick[tab]===k}">${l}</button>`).join('')
-      + (tab==='combo' ? `<span class="sub-guide" data-on="${simSubPick.combo}"><b class="g1">① 공격 과정</b> 공격을 끝까지 정하고 <span class="ga">→</span> <b class="g2">② 대형 고르기·저장</b> 조합표로 대형을 골라 자리를 맞추고 저장해요</span>` : '');
+      + (tab==='combo' ? `<span class="sub-guide" data-on="${simSubPick.combo}"><span class="gl"><b class="g1">① 공격 과정</b> 공격을 끝까지 정하고 <span class="ga">→</span></span><span class="gl"><b class="g2">② 대형 고르기·저장</b> 조합표로 대형을 골라 자리를 맞추고 저장해요</span></span>` : '');
     bar.hidden = !subs.length;
     // TJ 12-23: PC 공격 과정에서는 ▶ 재생·⟲ 되돌리기만 보여요. 편집(끔·시작·도착·초기화)은 대형 고르기·저장에서
     if(tab==='combo' && simSubPick.combo==='proc' && innerWidth>=900 && (editMode || overrideMode)) setEditMode('off');
