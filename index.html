@@ -3041,6 +3041,39 @@
   body #videoCol div:has(> #newOppNameInput) > *, body #videoCol div:has(> #oppTeamNameInput) > *, body #videoCol div:has(> #matchFolderSelect) > *{ border-radius:0; margin:0; min-height:44px; box-sizing:border-box; }
   body #videoCol :is(#newOurNameInput, #ourTeamNameInput){ border-left:0; }
   body #videoCol div:has(> #matchFolderSelect) > .btn{ margin-left:-1px; }
+  /* TJ 12-23: 설정도 같은 디자인 — 모서리 0~4px, 곧은 주황 제목 띠+점선, 입력 칸과 '변경'은 한 띠. 구성원 관리·활동 로그는 단추를 눌러 따로 창으로 */
+  body #settingsCol :is(.card, .fgroup){ border-radius:4px; }
+  body #settingsCol .card > h2::before{ width:4px; height:20px; top:2px; transform:none; }
+  body #settingsCol .card > h2{ border-bottom-style:dashed; }
+  body #settingsCol :is(button, input, select, textarea), body .set-modal :is(button:not(.modal-close), input, select, textarea){ border-radius:3px !important; }
+  body #settingsCol .preset-input-row{ gap:0; }
+  body #settingsCol .preset-input-row > *{ margin:0; min-height:44px; box-sizing:border-box; }
+  body #settingsCol .preset-input-row > input{ border-radius:3px 0 0 3px !important; min-width:0; }
+  body #settingsCol .preset-input-row > .btn{ border-radius:0 3px 3px 0 !important; margin-left:-1px; min-width:64px; }
+  body #settingsCol .fgroup-danger{ border-style:dashed; }
+  .set-open-list{ display:flex; flex-direction:column; }
+  .set-open{ display:grid; grid-template-columns:auto 1fr auto; grid-template-areas:"t n go" "d d go"; align-items:center; column-gap:8px; row-gap:3px; width:100%; min-height:64px; padding:11px 12px; text-align:left; font:inherit; color:var(--text); background:var(--panel); border:1px solid var(--border-2); cursor:pointer; }
+  .set-open + .set-open{ margin-top:-1px; }
+  .set-open:hover{ border-color:var(--fam, var(--accent)); position:relative; z-index:1; }
+  .set-open:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; position:relative; z-index:2; }
+  .set-open .so-t{ grid-area:t; font-size:14.5px; font-weight:700; }
+  .set-open .so-n{ grid-area:n; font-family:var(--mono); font-size:12px; color:var(--muted); }
+  .set-open .so-d{ grid-area:d; font-size:12px; line-height:1.5; color:var(--text-dim); word-break:keep-all; }
+  .set-open .so-go{ grid-area:go; align-self:stretch; display:flex; align-items:center; padding:0 0 0 12px; border-left:1px dashed var(--border-2); font-size:12.5px; font-weight:700; color:var(--accent-text); }
+  .set-modal .modal-card.set-modal-card{ max-width:720px; border-radius:4px; padding:22px 20px 18px; }
+  .set-modal .set-modal-card > h2{ position:relative; padding:0 40px 10px 13px; margin:0 0 12px; border-bottom:1px dashed var(--border-2); font-size:18px; }
+  .set-modal .set-modal-card > h2::before{ content:''; position:absolute; left:0; top:2px; width:4px; height:20px; background:var(--accent); }
+  .set-modal-sub{ margin-left:6px; font-family:var(--mono); font-size:12px; font-weight:500; color:var(--muted); }
+  .set-modal .modal-close{ z-index:2; border-radius:3px; width:36px; height:36px; top:14px; right:14px; }
+  .set-modal :is(.mm-rows, .chip, .mm-role){ border-radius:3px; }
+  .set-modal #memberModalStatus:empty{ display:none; }
+  .set-modal #memberModalStatus{ margin:0 0 8px; padding:7px 10px; background:var(--panel-2); border-left:3px solid var(--fam, var(--accent)); color:var(--text-dim); }
+  @media (max-width:520px){
+    .set-modal{ padding:0; align-items:stretch; }
+    .set-modal .modal-card.set-modal-card{ max-height:100dvh; height:100dvh; max-width:none; border-radius:0; padding:16px 14px calc(16px + env(safe-area-inset-bottom)); }
+    .set-modal .modal-close{ width:44px; height:44px; top:8px; right:8px; }
+    body #settingsCol .preset-input-row > input{ font-size:16px; }
+  }
 </style>
 <!-- ======================================================================
      FIREBASE 연결 설정
@@ -3409,9 +3442,9 @@
       return {ok:true, code:c, role: member.role, member, data};
     }
 
-    // 개설자: 복구 코드 새로 만들기(예전 복구 코드는 바로 못 써요). 돌려주는 값: 새 복구 코드
-    async function issueRecoveryCode(c){
-      const recoveryCode = makeRecoveryCode();
+    // 개설자: 복구 코드 새로 정하기(직접 적은 값, 없으면 자동 12자리. 예전 복구 코드는 바로 못 써요). 돌려주는 값: 새 복구 코드
+    async function issueRecoveryCode(c, custom){
+      const recoveryCode = custom ? String(custom).trim() : makeRecoveryCode();
       await metaRef(c,'secret').update({recovery: await hashRecovery(c, recoveryCode)});
       return recoveryCode;
     }
@@ -3661,8 +3694,8 @@
       <p class="field-note" style="margin-top:10px;">지금 비밀번호는 아무도 볼 수 없어요. 코드를 만들 때 받은 <b>복구 코드</b>를 넣으면 새 개설자 비밀번호를 정할 수 있어요.</p>
       <label class="field-label" style="margin-top:10px;">코드</label>
       <input type="text" id="recoverCodeInput" class="login-input" maxlength="30">
-      <label class="field-label" style="margin-top:10px;">복구 코드 <span class="field-note" style="display:inline;">(12자리, 예: K7QM-3XRA-9PTB)</span></label>
-      <input type="text" id="recoverKeyInput" class="login-input rc-input" autocomplete="off" spellcheck="false" maxlength="20">
+      <label class="field-label" style="margin-top:10px;">복구 코드 <span class="field-note" style="display:inline;">(자동 12자리 예: K7QM-3XRA-9PTB, 또는 설정에서 직접 정한 코드)</span></label>
+      <input type="text" id="recoverKeyInput" class="login-input rc-input" autocomplete="off" spellcheck="false" maxlength="32">
       <label class="field-label" style="margin-top:10px;">새 개설자 비밀번호 <span class="field-note" style="display:inline;">(6자 이상)</span></label>
       <input type="password" id="recoverPwInput" class="login-input" autocomplete="new-password">
       <label class="field-label" style="margin-top:10px;">새 비밀번호 한 번 더</label>
@@ -3677,6 +3710,35 @@
     <button class="mission-cta" id="btnShowMission" type="button"><span class="mc-body"><span class="mc-k">이 프로그램을 만든 마음</span><span class="mc-t">사람이 아니라 포지션을 기록해요</span></span><span class="mc-go">읽기 →</span></button>
     <button class="btn-link-intro" id="btnShowIntro" type="button">이 프로그램은 무엇을 할 수 있나요?</button>
     <a class="gate-privacy" href="https://yangssaem.com/privacy/#volley" target="_blank" rel="noopener noreferrer">개인정보 안내 · 받는 정보와 지우는 법</a>
+  </div>
+</div>
+
+<!-- 설정 > 구성원 관리 창 -->
+<div id="memberModal" class="modal-overlay set-modal" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="memberModalTitle">
+  <div class="modal-card set-modal-card">
+    <button class="modal-close" type="button" data-close-set aria-label="닫기">✕</button>
+    <h2 id="memberModalTitle">구성원 관리 <span class="set-modal-sub" id="memberCount"></span></h2>
+        <div id="memberManageSection">
+                    <p class="mm-note">조회 비밀번호로 가입한 기기와, 나 말고 개설자 비밀번호로 들어온 기기예요. 같은 사람도 기기마다 따로 보여요. 서버는 이 목록으로 권한을 확인해요.</p>
+          <div id="memberFilters" class="mm-filters">
+            <div class="mm-frow"><span class="mm-flabel">성별</span><div class="chip-row" id="filterGenderRow"><label class="chip"><input type="checkbox" class="filterGender" value="남" checked><span>남</span></label><label class="chip"><input type="checkbox" class="filterGender" value="여" checked><span>여</span></label><label class="chip"><input type="checkbox" class="filterGender" value="" checked><span>미지정</span></label></div><button type="button" class="mm-all" id="btnFilterGenderSelectAll">모두</button></div>
+            <div class="mm-frow"><span class="mm-flabel">출전</span><div class="chip-row" id="filterStatusRow"><label class="chip"><input type="checkbox" class="filterStatus" value="코치" checked><span>코치</span></label><label class="chip"><input type="checkbox" class="filterStatus" value="주전" checked><span>주전</span></label><label class="chip"><input type="checkbox" class="filterStatus" value="후보" checked><span>후보</span></label><label class="chip"><input type="checkbox" class="filterStatus" value="무관" checked><span>무관</span></label></div><button type="button" class="mm-all" id="btnFilterStatusSelectAll">모두</button></div>
+          </div>
+          <div class="edit-hint" id="memberModalStatus" role="status"></div>
+          <div id="memberList" class="mm-list"></div>
+        </div>
+
+  </div>
+</div>
+<!-- 설정 > 활동 로그 창 -->
+<div id="activityModal" class="modal-overlay set-modal" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="activityModalTitle">
+  <div class="modal-card set-modal-card">
+    <button class="modal-close" type="button" data-close-set aria-label="닫기">✕</button>
+    <h2 id="activityModalTitle">활동 로그 <span class="set-modal-sub">최근 30개</span></h2>
+        <div id="activityLogSection">
+                    <p class="mm-note">누가 언제 대형·공격 상황·기록을 고치고 저장했는지 최근 것부터 보여줘요.</p>
+          <div id="activityLogList" class="log-list"></div>
+        </div>
   </div>
 </div>
 
@@ -4013,7 +4075,7 @@
         <div class="guide-note-box">⚠️ <b>참고</b><ul>
           <li>구성원은 자기 권한을 스스로 바꿀 수 없어요(개설자만 가능해요).</li>
           <li>비밀번호는 되돌릴 수 없는 암호(해시)로만 저장돼서, 설정 화면에서도 지금 비밀번호를 보여줄 수 없어요. 바꿀 때만 새 비밀번호를 적고 <b>변경</b>을 눌러요. 조회 비밀번호를 잊었다면 새로 정해서 다시 알려주세요.</li>
-          <li>개설자 비밀번호를 잊었다면 입장 화면 <b>코드로 입장</b> 아래 <b>개설자 비밀번호를 잊었어요</b>에서 복구 코드를 넣고 새로 정해요. 한 번 쓴 복구 코드는 새것으로 바뀌어요. 예전에 만든 코드라 복구 코드가 없다면 설정의 <b>🔑 복구 코드 만들기</b>로 만들어 두세요. 복구 코드까지 잃어버리면 되찾을 수 없어요.</li>
+          <li>개설자 비밀번호를 잊었다면 입장 화면 <b>코드로 입장</b> 아래 <b>개설자 비밀번호를 잊었어요</b>에서 복구 코드를 넣고 새로 정해요. 한 번 쓴 복구 코드는 새것으로 바뀌어요. 예전에 만든 코드라 복구 코드가 없거나 기억하기 쉬운 값으로 바꾸고 싶다면 설정의 <b>새 복구 코드</b> 칸에 직접 적고(영문·숫자 8자 이상, 비우면 자동 12자리) <b>변경</b>을 눌러요. 복구 코드까지 잃어버리면 되찾을 수 없어요.</li>
           <li>비밀번호가 틀리면 5초 뒤에 다시 시도할 수 있어요(무작정 맞혀 보는 걸 막아요).</li>
           <li>구성원은 기기(브라우저)마다 따로 등록돼요. 같은 사람이 다른 기기에서 들어오면 새 구성원으로 등록되니, 필요하면 그 기기에도 수정 권한을 주세요. 개설자 비밀번호로 들어온 기기는 모두 개설자예요.</li>
           <li>보안 개편 전에 만든 코드는 개설자가 개설자 비밀번호로 한 번 입장하면 새 방식으로 옮겨져요. 그전까지는 조회 비밀번호로 들어올 수 없고, 옮긴 뒤에는 예전 구성원도 조회 비밀번호로 다시 입장해야 해요(수정 권한도 다시 줘야 해요).</li>
@@ -5106,38 +5168,31 @@
             <input type="password" id="newViewPwInput" class="login-input" placeholder="새 조회 비밀번호 (바꿀 때만)" style="margin-top:0;" autocomplete="new-password">
             <button class="btn" id="btnChangeViewPw" style="white-space:nowrap;">변경</button>
           </div>
-          <label class="field-label">복구 코드</label>
-          <div class="preset-input-row" style="align-items:center;">
-            <button class="btn" id="btnIssueRecovery" type="button" style="white-space:nowrap;">🔑 복구 코드 만들기</button>
-            <span class="field-note" style="margin:0;">개설자 비밀번호를 잊었을 때 입장 화면의 <b>개설자 비밀번호를 잊었어요</b>에서 써요. 새로 만들면 예전 복구 코드는 못 써요.</span>
+          <label class="field-label">새 복구 코드</label>
+          <div class="preset-input-row">
+            <input type="text" id="newRecoveryInput" class="login-input rc-input" placeholder="영문·숫자 8자 이상 (비우면 자동)" style="margin-top:0;" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32">
+            <button class="btn" id="btnIssueRecovery" type="button" style="white-space:nowrap;">변경</button>
           </div>
-          <div class="field-note" style="margin-top:4px;">비밀번호는 되돌릴 수 없는 암호(해시)로만 저장돼서 지금 비밀번호는 보여줄 수 없어요. 바꿀 때만 새 비밀번호를 적고 <b>변경</b>을 눌러요. 빈 칸으로 두면 기존 비밀번호가 그대로 유지되고, 이미 들어와 있는 구성원은 비밀번호를 바꿔도 계속 쓸 수 있어요(내보내려면 구성원 관리에서 삭제해요).</div>
+          <div class="field-note" style="margin-top:4px;">복구 코드는 개설자 비밀번호를 잊었을 때 입장 화면의 <b>개설자 비밀번호를 잊었어요</b>에서 써요. 직접 정하거나 빈 칸으로 두고 <b>변경</b>을 누르면 12자리를 자동으로 만들어요. 대소문자와 띄어쓰기·하이픈은 구분하지 않고, 바꾸면 예전 복구 코드는 못 써요.</div>
+          <details class="note-more"><summary>자세히</summary><div class="field-note">비밀번호와 복구 코드는 되돌릴 수 없는 암호(해시)로만 저장돼서 지금 값은 보여줄 수 없어요. 바꿀 때만 새로 적고 <b>변경</b>을 눌러요. 빈 칸으로 두면 기존 비밀번호가 그대로 유지되고, 이미 들어와 있는 구성원은 비밀번호를 바꿔도 계속 쓸 수 있어요(내보내려면 <b>구성원 관리</b>에서 삭제해요). 복구 코드는 비밀번호처럼 남이 짐작하기 어려운 값으로 정해요.</div></details>
         </div>
 
-        <div id="memberManageSection" class="fgroup">
-          <div class="fgroup-head"><span class="fg-title">구성원 관리</span><span class="fg-sub" id="memberCount"></span></div>
-          <p class="mm-note">조회 비밀번호로 가입한 기기와, 나 말고 개설자 비밀번호로 들어온 기기예요. 같은 사람도 기기마다 따로 보여요. 서버는 이 목록으로 권한을 확인해요.</p>
-          <div id="memberFilters" class="mm-filters">
-            <div class="mm-frow"><span class="mm-flabel">성별</span><div class="chip-row" id="filterGenderRow"><label class="chip"><input type="checkbox" class="filterGender" value="남" checked><span>남</span></label><label class="chip"><input type="checkbox" class="filterGender" value="여" checked><span>여</span></label><label class="chip"><input type="checkbox" class="filterGender" value="" checked><span>미지정</span></label></div><button type="button" class="mm-all" id="btnFilterGenderSelectAll">모두</button></div>
-            <div class="mm-frow"><span class="mm-flabel">출전</span><div class="chip-row" id="filterStatusRow"><label class="chip"><input type="checkbox" class="filterStatus" value="코치" checked><span>코치</span></label><label class="chip"><input type="checkbox" class="filterStatus" value="주전" checked><span>주전</span></label><label class="chip"><input type="checkbox" class="filterStatus" value="후보" checked><span>후보</span></label><label class="chip"><input type="checkbox" class="filterStatus" value="무관" checked><span>무관</span></label></div><button type="button" class="mm-all" id="btnFilterStatusSelectAll">모두</button></div>
-          </div>
-          <div id="memberList" class="mm-list"></div>
-        </div>
-
-        <div class="fgroup fgroup-danger">
-        <div class="btn-row">
-          <button class="btn" id="btnLogoutRoom">다른 코드로 전환</button>
-          <button class="btn" id="btnDeleteRoom" style="background:#D92D4A; border-color:#D92D4A; color:#fff; display:none;">이 코드 삭제</button>
-        </div>
-        </div>
         <div class="edit-hint" id="settingsStatus"></div>
       </div>
 
       <div id="settingsRightCol" class="settings-col">
-        <div id="activityLogSection" class="fgroup" style="margin-top:0;">
-          <div class="fgroup-head"><span class="fg-title">활동 로그</span><span class="fg-sub">최근 30개</span></div>
-          <p class="mm-note">누가 언제 대형·공격 상황·기록을 고치고 저장했는지 최근 것부터 보여줘요.</p>
-          <div id="activityLogList" class="log-list"></div>
+        <div id="settingsManageGroup" class="fgroup">
+          <div class="fgroup-head"><span class="fg-title">구성원·기록 보기</span><span class="fg-sub">누르면 따로 창이 열려요</span></div>
+          <div class="set-open-list">
+            <button type="button" class="set-open" id="btnOpenMembers"><span class="so-t">구성원 관리</span><span class="so-n" id="memberCountBtn"></span><span class="so-d">가입한 기기의 성별·포지션·출전·권한을 고치고 내보내요</span><span class="so-go" aria-hidden="true">열기</span></button>
+            <button type="button" class="set-open" id="btnOpenActivity"><span class="so-t">활동 로그</span><span class="so-n">최근 30개</span><span class="so-d">누가 언제 대형·공격 상황·기록을 고치고 저장했는지 봐요</span><span class="so-go" aria-hidden="true">열기</span></button>
+          </div>
+        </div>
+        <div class="fgroup fgroup-danger" id="settingsDangerGroup">
+        <div class="btn-row">
+          <button class="btn" id="btnLogoutRoom">다른 코드로 전환</button>
+          <button class="btn" id="btnDeleteRoom" style="background:#D92D4A; border-color:#D92D4A; color:#fff; display:none;">이 코드 삭제</button>
+        </div>
         </div>
       </div>
     </div>
@@ -8813,7 +8868,9 @@
     document.getElementById('btnDeleteRoom').style.display = (level==='creator') ? 'inline-block' : 'none';
     document.getElementById('btnModeSettings').style.display = (level==='creator'||level==='editor') && code ? 'inline-block' : 'none';
     document.getElementById('settingsLeftCol').style.display = (level==='creator') ? 'block' : 'none';
-    document.getElementById('activityLogSection').style.display = (level==='creator'||level==='editor') ? 'block' : 'none';
+    document.getElementById('btnOpenActivity').style.display = (level==='creator'||level==='editor') ? '' : 'none';
+    document.getElementById('btnOpenMembers').style.display = (level==='creator') ? '' : 'none';
+    document.getElementById('settingsDangerGroup').style.display = (level==='creator') ? '' : 'none';
     document.getElementById('btnLocalExit').style.display = (!code) ? 'inline-block' : 'none';
     if(!code){
       document.getElementById('btnShareLink').style.display='none';
@@ -8835,6 +8892,21 @@
     updateTexts(); render();
     if(window.maybeAutoShowFeatureGuide) window.maybeAutoShowFeatureGuide();
   }
+
+  // 설정의 구성원 관리·활동 로그는 단추를 누르면 따로 창으로 열어요.
+  function openSetModal(id){
+    const m = document.getElementById(id); if(!m) return;
+    m.style.display = 'flex'; m.scrollTop = 0;
+    const card = m.querySelector('.modal-card'); if(card) card.scrollTop = 0;
+    const x = m.querySelector('[data-close-set]'); if(x) x.focus({preventScroll:true});
+  }
+  function closeSetModals(){ document.querySelectorAll('.set-modal').forEach(m=>{ m.style.display='none'; }); }
+  document.getElementById('btnOpenMembers').addEventListener('click', ()=>{ if(accessLevel==='creator') refreshMemberList(); openSetModal('memberModal'); });
+  document.getElementById('btnOpenActivity').addEventListener('click', ()=> openSetModal('activityModal'));
+  document.querySelectorAll('.set-modal').forEach(m=>{
+    m.addEventListener('click', e=>{ if(e.target===m || e.target.closest('[data-close-set]')) closeSetModals(); });
+  });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape' && Array.from(document.querySelectorAll('.set-modal')).some(m=>m.style.display!=='none')) closeSetModals(); });
 
   function roleLabel(role){ return {creator:'개설자', editor:'수정 권한', view:'조회'}[role] || role; }
 
@@ -8947,6 +9019,7 @@
     wrap.innerHTML = '';
     if(!roomMembers.length){
       if(countEl) countEl.textContent = '';
+      { const cb = document.getElementById('memberCountBtn'); if(cb) cb.textContent = '0명'; }
       wrap.innerHTML = '<div class="mm-empty">아직 가입 링크로 들어와 이름을 적은 구성원이 없어요.</div>'; return;
     }
 
@@ -8955,6 +9028,7 @@
       filter.genders.includes(m.gender||'') && filter.statuses.includes(m.status||'무관')
     );
     if(countEl) countEl.textContent = visibleMembers.length===roomMembers.length ? `${roomMembers.length}명` : `${roomMembers.length}명 중 ${visibleMembers.length}명`;
+    { const cb = document.getElementById('memberCountBtn'); if(cb) cb.textContent = `${roomMembers.length}명`; }
     if(!visibleMembers.length){ wrap.innerHTML = '<div class="mm-empty">고른 조건에 맞는 구성원이 없어요.</div>'; return; }
 
     // 포지션별로 묶어요(포지션 순서대로, 미지정은 맨 아래).
@@ -8992,7 +9066,7 @@
 
   async function grantRole(memberId, role){
     if(accessLevel!=='creator' || !roomCode) return;
-    const statusEl = document.getElementById('settingsStatus');
+    const statusEl = document.getElementById('memberModalStatus');
     const m = roomMembers.find(x=>x.id===memberId);
     if(!m) return;
     try{
@@ -9005,7 +9079,7 @@
 
   async function removeMember(memberId){
     if(accessLevel!=='creator' || !roomCode) return;
-    const statusEl = document.getElementById('settingsStatus');
+    const statusEl = document.getElementById('memberModalStatus');
     const m = roomMembers.find(x=>x.id===memberId);
     if(!m) return;
     try{
@@ -9018,7 +9092,7 @@
 
   // 설정의 비밀번호 칸: 비밀번호는 되돌릴 수 없는 암호(해시)로만 저장돼서 지금 비밀번호를 보여줄 수 없어요.
   // 바꿀 때만 새 비밀번호를 적고 "변경"을 눌러요.
-  [['newCreatorPwInput','btnChangeCreatorPw'],['newViewPwInput','btnChangeViewPw']].forEach(([inputId, btnId])=>{
+  [['newCreatorPwInput','btnChangeCreatorPw'],['newViewPwInput','btnChangeViewPw'],['newRecoveryInput','btnIssueRecovery']].forEach(([inputId, btnId])=>{
     document.getElementById(inputId).addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById(btnId).click(); });
   });
   async function changePasswordFromInput(kind){
@@ -9042,7 +9116,7 @@
 
   async function updateMember(memberId, patch){
     if(accessLevel!=='creator' || !roomCode) return;
-    const statusEl = document.getElementById('settingsStatus');
+    const statusEl = document.getElementById('memberModalStatus');
     const m = roomMembers.find(x=>x.id===memberId);
     if(!m) return;
     try{
@@ -9392,13 +9466,13 @@
         scene:`<div class="mk-card"><div class="mk-h">처음 오셨네요!</div><div class="mk-row"><div class="mk-input k-name" data-ph="이름"></div><span class="mk-btn big k-go">입장</span></div></div><div class="mk-toast k-toast">구성원으로 등록됐어요</div>`,
         script:[ {type:'.k-name', text:'민수'}, {click:'.k-go', then:(el,sc)=>sc.querySelector('.k-toast').classList.add('show')}, {wait:1600} ] },
       { title:'구성원과 권한을 관리해요',
-        text:'개설자는 구성원마다 성별·포지션·<b>출전 상태</b>(코치·주전·후보·무관)·<b>권한</b>(조회·수정 권한·개설자)을 칸에서 바로 골라요. 위의 성별·출전 버튼으로 걸러 볼 수 있고, 개설자 권한을 줄 때는 한 번 더 물어요.',
+        text:'설정의 <b>구성원 관리</b> 단추를 누르면 따로 창이 열려요. 개설자는 구성원마다 성별·포지션·<b>출전 상태</b>(코치·주전·후보·무관)·<b>권한</b>(조회·수정 권한·개설자)을 칸에서 바로 골라요. 위의 성별·출전 버튼으로 걸러 볼 수 있고, 개설자 권한을 줄 때는 한 번 더 물어요.',
         scene:`<div class="mk-card"><div class="mk-row"><b style="font-size:13px;color:var(--text);min-width:40px;">민수</b></div>
           <div class="mk-row"><span class="mk-lbl">포지션</span><span class="mk-btn">레프트 ▾</span><span class="mk-lbl">출전</span><span class="mk-btn k-main">무관 ▾</span></div>
           <div class="mk-row"><span class="mk-lbl">권한</span><span class="mk-btn k-role">조회 ▾</span></div></div>`,
         script:[ {click:'.k-main', then:el=>{ el.textContent='주전 ▾'; el.classList.add('on'); }}, {click:'.k-role', then:el=>{ el.textContent='수정 권한 ▾'; el.classList.add('on'); }}, {wait:1600} ] },
       { title:'비밀번호를 관리해요',
-        text:'비밀번호는 되돌릴 수 없는 암호로만 저장돼서 <b>지금 비밀번호는 보이지 않아요</b>. 바꿀 때만 새 비밀번호를 적고 <b>변경</b>을 눌러요. 빈 칸으로 두면 기존 비밀번호가 그대로예요. 개설자 비밀번호를 잊으면 입장 화면의 <b>개설자 비밀번호를 잊었어요</b>에서 <b>복구 코드</b>로 새로 정해요.',
+        text:'비밀번호는 되돌릴 수 없는 암호로만 저장돼서 <b>지금 비밀번호는 보이지 않아요</b>. 바꿀 때만 새 비밀번호를 적고 <b>변경</b>을 눌러요. 빈 칸으로 두면 기존 비밀번호가 그대로예요. 개설자 비밀번호를 잊으면 입장 화면의 <b>개설자 비밀번호를 잊었어요</b>에서 <b>복구 코드</b>로 새로 정해요. 복구 코드는 <b>새 복구 코드</b> 칸에 직접 정할 수도 있어요(비우면 자동).',
         scene:`<div class="mk-card"><div class="mk-h">비밀번호 변경</div>
           <div class="mk-row"><span class="mk-lbl" style="width:60px;">개설자</span><div class="mk-input" data-ph="새 개설자 비밀번호 (바꿀 때만)"></div><span class="mk-btn">변경</span></div>
           <div class="mk-row"><span class="mk-lbl" style="width:60px;">조회</span><div class="mk-input k-pw" data-ph="새 조회 비밀번호 (바꿀 때만)"></div><span class="mk-btn k-chg">변경</span></div></div>
@@ -9406,7 +9480,7 @@
         script:[ {click:'.k-pw', then:el=>{ el.classList.add('focus'); }}, {type:'.k-pw', text:'••••••••'},
                  {click:'.k-chg', then:(el,sc)=>{ const p=sc.querySelector('.k-pw'); p.classList.remove('focus'); p.textContent=''; sc.querySelector('.k-toast').classList.add('show'); }}, {wait:1600} ] },
       { title:'활동 로그를 확인해요',
-        text:'수정 권한이 있는 사람은 누가 언제 무엇을 고치고 저장했는지 <b>오늘·어제처럼 날짜별</b>로, 최근 것부터 볼 수 있어요.',
+        text:'수정 권한이 있는 사람은 설정의 <b>활동 로그</b> 단추를 눌러, 누가 언제 무엇을 고치고 저장했는지 <b>오늘·어제처럼 날짜별</b>로 따로 창에서 볼 수 있어요.',
         scene:`<div class="mk-card"><div class="mk-h">활동 로그</div><div class="mk-list k-list"></div></div>`,
         script:[ {wait:300},
                  ...[['09:12','개설자 · \'블로킹 2인 대형\'을 저장했어요'],['09:20','민수 · \'상대 A속공\'을 수정했어요'],['09:31','지훈 · 포지션 배정을 바꿨어요']]
@@ -9655,10 +9729,21 @@
   document.getElementById('btnIssueRecovery').addEventListener('click', async ()=>{
     if(accessLevel!=='creator' || !roomCode) return;
     const statusEl = document.getElementById('settingsStatus');
+    const input = document.getElementById('newRecoveryInput');
+    const custom = input.value.trim();
+    if(custom){
+      // 직접 정한 복구 코드: 영문·숫자만 세요(대소문자·띄어쓰기·하이픈 구분 없음). 짐작하기 쉬운 값은 막아요.
+      if(/[^A-Za-z0-9\s-]/.test(custom)){ statusEl.textContent = '복구 코드는 영문과 숫자로만 정해 주세요(띄어쓰기·하이픈은 괜찮아요).'; input.focus(); return; }
+      const n = custom.toUpperCase().replace(/[^A-Z0-9]/g,''); // Store.normRecovery와 같은 규칙
+      if(n.length < 8){ statusEl.textContent = '복구 코드는 영문·숫자 8자 이상으로 정해 주세요.'; input.focus(); return; }
+      if(/^(.)\1+$/.test(n) || n===String(roomCode).toUpperCase().replace(/[^A-Z0-9]/g,'') || /^(0123|1234|2345|3456|4567|5678|6789|ABCD|QWER|PASSWORD)/.test(n)){ statusEl.textContent = '남이 짐작하기 쉬운 값이에요. 다른 복구 코드로 정해 주세요.'; input.focus(); return; }
+    }
     try{
-      const rc = await Store.issueRecoveryCode(roomCode);
-      showRecoveryCode(roomCode, rc, '🔑 새 복구 코드', '예전 복구 코드는 이제 못 써요. 개설자 비밀번호를 잊었을 때 이 코드로 새 비밀번호를 정해요.');
-    }catch(err){ statusEl.textContent = '복구 코드를 만들지 못했어요: ' + errText(err); }
+      const rc = await Store.issueRecoveryCode(roomCode, custom || null);
+      input.value = '';
+      statusEl.textContent = '';
+      showRecoveryCode(roomCode, rc, custom ? '🔑 복구 코드를 바꿨어요' : '🔑 새 복구 코드', '예전 복구 코드는 이제 못 써요. 개설자 비밀번호를 잊었을 때 이 코드로 새 비밀번호를 정해요.');
+    }catch(err){ statusEl.textContent = '복구 코드를 바꾸지 못했어요: ' + errText(err); }
   });
 
   let entering = false;
