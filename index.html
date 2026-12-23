@@ -3055,6 +3055,18 @@
   body.eye-mode.b-look #btnFeatureGuide:hover, body.eye-mode.b-look #btnLocalExit:hover, body.eye-mode.b-look #themeSeg button:not(.active):hover{ background:rgba(58,50,38,0.06) !important; color:#3A3226; }
   body.eye-mode.b-look #themeSeg button.active{ color:#FBF5EA; }
   body.eye-mode.b-look #themeSeg button.active::before{ background:#5F5644; }
+  /* TJ 12-23: 전술 화면 오른쪽 탭(포지션·상황별 대형·보관함·공유)도 맨 위 메뉴와 같은 하얀 띠 —
+     주황 밑줄 대신 고른 탭을 비스듬한 채운 칸으로(색 선·막대 없이 채운 색으로만 구분) */
+  body.b-look .sim-tabs{ gap:6px; padding:0 8px; border:1px solid var(--border-2); border-radius:0; background:var(--panel); }
+  body.ys-mode.b-look .sim-tabs{ background:#F7F8FB; border-color:#CED4E1; }
+  body.eye-mode.b-look .sim-tabs{ background:#E8DEC8; border-color:#D9CCB0; }
+  body.b-look .sim-tabs button{ position:relative; z-index:0; padding:0 18px; border:0; border-radius:0; background:none; font-weight:600; transition:background .15s ease-out, color .15s ease-out; }
+  body.b-look .sim-tabs button:not(.active):hover{ background:rgba(14,21,48,0.06); color:var(--text); }
+  body.b-look .sim-tabs button.active{ color:#FFFFFF; font-weight:800; }
+  body.b-look .sim-tabs button.active::before{ content:''; position:absolute; inset:6px -2px; background:var(--navy); transform:skewX(-14deg); z-index:-1; }
+  body.eye-mode.b-look .sim-tabs button.active{ color:#FBF5EA; }
+  body.eye-mode.b-look .sim-tabs button:not(.active):hover{ background:rgba(58,50,38,0.06); }
+  @media (prefers-reduced-motion:reduce){ body.b-look .sim-tabs button{ transition:none; } }
   /* TJ 12-23: PC 한 줄 배치 — 모든 단추를 같은 간격으로 나란히, 나가기만 오른쪽 끝 */
   @media (min-width:1101px){
     body.b-look .mode-seg-wrap, body.b-look #appModeSeg, body.b-look #themeSeg{ gap:10px; }
