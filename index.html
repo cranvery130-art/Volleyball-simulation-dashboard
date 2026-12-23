@@ -292,7 +292,6 @@
     .sim-subtabs button{ flex:none; }
     .sub-guide{ flex:1 1 auto; min-width:0; margin-left:6px; padding:6px 10px; border-left:3px solid var(--accent); background:var(--panel); border-radius:0 8px 8px 0; font-size:12.5px; line-height:1.4; color:var(--text-dim); word-break:keep-all; }
     .sub-guide b{ color:var(--text-dim); font-weight:700; }
-    .sub-guide .ga{ color:var(--accent); font-weight:800; }
     .sub-guide .gl{ display:block; } /* TJ 12-23: ①·② 위아래 두 줄 */
     /* TJ 12-23: 대형 고르기·저장 — 요약 줄 오른쪽에 ▶ 조합 재생, 저장 줄은 같은 높이 띠, 모서리 직각 */
     #cardCombo #comboSumRow{ display:flex; align-items:stretch; gap:0; margin-top:6px; }
@@ -8527,7 +8526,7 @@
     col.dataset.ball = ballOn ? '1' : '';
     const bb = document.getElementById('btnSimBall'); if(bb){ bb.setAttribute('aria-pressed', String(ballOn)); }
     bar.innerHTML = subs.map(([k,l])=>`<button type="button" role="tab" data-simsub="${k}" class="${simSubPick[tab]===k?'active':''}" aria-selected="${simSubPick[tab]===k}">${l}</button>`).join('')
-      + (tab==='combo' ? `<span class="sub-guide" data-on="${simSubPick.combo}"><span class="gl"><b class="g1">① 공격 과정</b> 공격을 끝까지 정하고 <span class="ga">→</span></span><span class="gl"><b class="g2">② 대형 고르기·저장</b> 조합표로 대형을 골라 자리를 맞추고 저장해요</span></span>` : '');
+      + (tab==='combo' ? `<span class="sub-guide" data-on="${simSubPick.combo}"><span class="gl"><b class="g1">① 공격 과정</b> 공격을 끝까지 정하고</span><span class="gl"><b class="g2">② 대형 고르기·저장</b> 조합표로 대형을 골라 자리를 맞추고 저장해요</span></span>` : '');
     bar.hidden = !subs.length;
     // TJ 12-23: PC 공격 과정에서는 ▶ 재생·⟲ 되돌리기만 보여요. 편집(끔·시작·도착·초기화)은 대형 고르기·저장에서
     if(tab==='combo' && simSubPick.combo==='proc' && innerWidth>=900 && (editMode || overrideMode)) setEditMode('off');
