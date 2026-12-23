@@ -1532,6 +1532,9 @@
   body.kbd-toss #tossRow .toss-pads, body.kbd-toss #tossRow .tk-touch-note{ display:none; }
   body.kbd-toss #tossRow .toss-kbd{ display:flex; flex-direction:column; gap:4px; margin-top:6px; --tk:var(--own); }
   body.kbd-toss:not(.qr-mode) #tossRow .tk-note{ display:block; }
+  /* 휴대폰 가로(TJ 12-23): PC와 같은 판 하나를 손가락으로 눌러요. 키 글자·키보드 안내만 숨기고, 팀은 아래 단추로 바꿔요 */
+  body.kbd-touch #tossRow .tk-key kbd, body.kbd-touch #tossRow .tk-net em, body.kbd-touch #tossRow .tk-space kbd, body.kbd-touch #tossRow .tk-note{ display:none !important; }
+  body.kbd-touch #tossRow .tk-key{ padding-left:6px; }
   .toss-kbd[data-tteam="opp"]{ --tk:var(--opp) !important; }
   .tk-net{ position:relative; height:12px; margin:0 2px 1px; border-top:3px solid var(--text-dim); border-radius:2px; }
   .tk-net span{ position:absolute; top:-9px; left:50%; transform:translateX(-50%); padding:0 8px; background:var(--panel); font-size:10.5px; font-weight:800; color:var(--text-dim); letter-spacing:.02em; white-space:nowrap; }
@@ -3037,7 +3040,7 @@
   body .va-nav-switch small{ font-size:9.5px; font-weight:600; color:var(--text-dim); white-space:nowrap; }
   body .va-nav-switch:hover{ filter:brightness(.97); }
   @media (max-width:899px){ body .va-nav-item{ width:66px; padding:7px 2px; } body .va-nav-list{ max-height:calc(86vh - 96px); } }
-  /* TJ 12-23: 휴대폰(가로로 들어 PC 너비로 그려도)·태블릿 세로 = 아래 모드(html.va-bottom, 스크립트가 붙여요).
+  /* 좁은 화면(900px 미만, 태블릿 세로 등) = 아래 모드(html.va-bottom, 스크립트가 붙여요). 휴대폰 가로는 PC와 같은 오른쪽 목록(TJ 12-23).
      처음엔 숨기고 화면 아래 오른쪽 책갈피 단추만 → 누르면 아래에서 한 줄(모드 띠 | 가로로 미는 항목 | 탭 바꾸기)이 올라와요 */
   html.va-bottom #videoCol{ padding-right:clamp(8px,2.2vw,40px) !important; }
   html.va-bottom #vaNav{ left:0; right:0; top:auto; bottom:0; transform:none; flex-direction:column; align-items:flex-end; pointer-events:none; }
@@ -4096,13 +4099,13 @@
           <li><b>기록하기</b>를 누르면 결과 버튼, 코트에서 고른 선수와 한 일, 공 방향, 토스 순서가 모두 풀려요(선택 안 함). 화면에 켜진 표시는 늘 지금 고른 것이라 헷갈리지 않아요. 결과와 한 일을 골라야 기록하기가 켜지고, 선수는 몰라도 돼요. 잘못 고른 한 일(공격 자리 포함)은 <b>다시 누르면</b> 체크가 풀려요.</li>
           <li><b>✨ 추천(점선)</b>: 결과 버튼을 누르면 <b>랠리 및 토스 순서의 마지막 토스</b>와 결과로 그럴듯한 한 일 버튼에 점선이 둘러져요(마지막 토스를 올린 팀의 득점·범실 → 그 공격 위치, 상대 팀 득점 → 블로킹, 상대 팀 범실 → 블로킹·리시브, 토스가 없으면 → 서브·서브캐치). 한 일을 고르면 코트 그림과 방식 줄에도 점선이 생겨요: 🔵·🔴 선수(그 공격 자리에 서는 공격수, 맞은편 전위 블로커, 공이 간 곳 가까이 있던 수비, 경기 정보의 <b>서브 순서</b>와 앞 점수로 정한 서버), 블로킹 인원(대형에서 네트 앞에 선 수), 공격 방식(코트에서 누른 공 방향으로: 앞줄 → 페인트·볼처리, 코트 밖 → 터치아웃·아웃), 공 방향(고른 방식으로: 페인트·네트인 → 때린 쪽 앞줄, 볼처리·강타 빈 곳 → 대형에서 빈 자리, 사람 쪽 → 대형 재생 때 공이 간 자리, 터치아웃 → 그쪽 코트 밖). 코트 그림에도 추천 선수는 점선 고리, 추천 공은 점선 공으로 나와요. 점선은 표시만 하고, 눌러야 골라져요. <b>✨ 추천대로</b>(코트 그림 위 도구 줄)를 누르면 아직 고르지 않은 칸 중 추천이 하나인 것을 한 번에 채워요. 공격 기록에서 공 방향을 고르지 않고 기록하면 추천 공 방향이 <b>추천 표시</b>를 단 채 함께 남고, 코트 위치 분석의 <b>✨ 추천 공 방향 포함</b>을 끄면 직접 고른 공 방향만으로 볼 수 있어요(실점 원인의 코트 그림도 같이 바뀌어요). 마지막 토스·앞 점수와 고른 결과가 어긋나면(예: 마지막 토스가 🔴인데 🔵 공격, 앞 점수를 🔴가 냈는데 🔵 서브) 기록하기 위에 ⚠️ 한 줄이 떠요. 기록은 그대로 할 수 있어요.</li>
           <li>세터 배분을 보려면 랠리 중 토스가 올라갈 때마다 결과 버튼 위 "🏐 랠리 및 토스 순서"에서 그 팀 칸(🔵 우리 / 🔴 상대)의 보낸 곳을 눌러요. 팀을 따로 고를 필요가 없고, 다음 차례인 팀 칸이 살짝 밝아져요. 기록하기를 누르면 그 점수에 함께 저장되고, 요약의 "점수별 토스 흐름"에서 점수마다 토스가 어떻게 이어졌는지 볼 수 있어요. 세터가 토스 대신 바로 넘긴 공은 한 일 "2구"(세부 상황 이름은 2구처리), 토스 순서에서도 "2구"로 남겨요. 공격 없이 첫 터치·두 번째 터치로 바로 넘어간 공은 토스 순서의 "다이렉트"로 남겨요.</li>
-          <li><b>⌨️ PC 키보드 단축키</b>(PC 브라우저의 빠른 기록 모드에서만): 양 팀 칸이 키보드 배치 한 장으로 바뀌어요. 윗줄 <b>Q</b> 레프트 · <b>W</b> 앞차 · <b>E</b> A(<b>빠르게 두 번</b> 누르면 B), 가운데 줄 <b>A</b> 백A · <b>S</b> 백차 · <b>D</b> 라이트(네트를 바라보고 선 공격 위치), 아랫줄 <b>Z</b> 2구 · <b>X</b> 3구처리 · <b>C</b> 다이렉트 · <b>V</b> 서브, <b>Space</b>는 토스를 올리는 팀 바꾸기예요(가운데 막대에 지금 팀이 색으로 보여요). E가 아닌 토스 키를 <b>빠르게 두 번</b> 누르면 그 토스가 2단 토스가 되고(A·B의 2단 토스는 <b>↪ 2단</b>이나 칩으로 표시해요), <b>Esc</b>는 가장 최근 것을 지워요. 한/영 상태와 상관없이 키 자리로 알아듣고, 메모처럼 글자를 쓰는 칸에 있을 때는 동작하지 않아요. <b>서브</b>는 토스가 아니라 이번 랠리를 서브한 팀으로 따로 남아서 세터 배분에는 섞이지 않아요. 결과는 숫자 <b>1</b> 우리 득점 · <b>2</b> 상대 득점 · <b>3</b> 우리 범실 · <b>4</b> 상대 범실로 고르고, <b>Enter</b>로 기록해요(버튼에 초점이 있으면 Enter는 그 버튼을 눌러요). 휴대폰·태블릿 터치 화면은 지금처럼 팀 칸과 결과 버튼을 눌러요.</li>
+          <li><b>⌨️ PC 키보드 단축키</b>(PC 브라우저의 빠른 기록 모드에서만): 양 팀 칸이 키보드 배치 한 장으로 바뀌어요. 윗줄 <b>Q</b> 레프트 · <b>W</b> 앞차 · <b>E</b> A(<b>빠르게 두 번</b> 누르면 B), 가운데 줄 <b>A</b> 백A · <b>S</b> 백차 · <b>D</b> 라이트(네트를 바라보고 선 공격 위치), 아랫줄 <b>Z</b> 2구 · <b>X</b> 3구처리 · <b>C</b> 다이렉트 · <b>V</b> 서브, <b>Space</b>는 토스를 올리는 팀 바꾸기예요(가운데 막대에 지금 팀이 색으로 보여요). E가 아닌 토스 키를 <b>빠르게 두 번</b> 누르면 그 토스가 2단 토스가 되고(A·B의 2단 토스는 <b>↪ 2단</b>이나 칩으로 표시해요), <b>Esc</b>는 가장 최근 것을 지워요. 한/영 상태와 상관없이 키 자리로 알아듣고, 메모처럼 글자를 쓰는 칸에 있을 때는 동작하지 않아요. <b>서브</b>는 토스가 아니라 이번 랠리를 서브한 팀으로 따로 남아서 세터 배분에는 섞이지 않아요. 결과는 숫자 <b>1</b> 우리 득점 · <b>2</b> 상대 득점 · <b>3</b> 우리 범실 · <b>4</b> 상대 범실로 고르고, <b>Enter</b>로 기록해요(버튼에 초점이 있으면 Enter는 그 버튼을 눌러요). 휴대폰 가로에서도 PC와 같은 판 한 장이 나오고(키 글자만 빠져요) 손가락으로 눌러 고르며, 팀은 가운데 막대를 눌러 바꿔요. 태블릿 터치 화면은 지금처럼 양 팀 칸을 눌러요.</li>
           <li>리시브가 흔들려 세터가 아닌 선수가 올린 토스는 <b>↪ 2단</b>을 먼저 누르고 보낸 곳을 누르거나, 넣은 뒤 그 토스 칩을 눌러 바꿔요. 그 토스 하나만 "2단"으로 표시되고 세터 배분에 함께 들어가요. 2단 토스가 실수로 바로 실점이 됐다면 한 일은 "2단 토스"(범실)로 골라요.</li>
           <li>득실 위치는 따로 고르지 않아요. 결과 버튼 바로 아래 <b>코트 그림</b>에는 지금 고른 상황(레프트·A 등)과 공격 팀에 맞는 양 팀 대형을 그 상황으로 재생했을 때 명단 선수가 <b>도착한 자리</b>가 실제 코트 비율 그대로 나와요(왼쪽 🔴 상대·오른쪽 🔵 우리, 가운데 네트. 서로 붙은 선수는 겹치지 않게 살짝 벌려 보여줘요). 대형은 <b>🏐 랠리 및 토스 순서의 마지막 공격 토스</b>를 따라가서 그 대형을 재생했을 때 <b>도착한 자리</b>로 보여줘요. 레프트·A 같은 공격 상황을 골랐어도 토스 순서에 공격 토스가 있으면 그 마지막 토스 대형이에요(앞차 = 시간차 대형, 토스를 안 남겼으면 고른 공격 상황 대형). 공격 위치가 없는 상황은 이렇게 따라가요: 블로킹·리시브는 상대가 마지막으로 올린 공격(예: 🔴 라이트 → 우리 팀은 상대 라이트 공격 수비 대형), 다이렉트·2구처리·3구처리·토스 실수는 그 팀이 마지막으로 올린 공격, 파울이나 아직 결과를 안 골랐을 때는 토스 순서의 마지막 공격이에요. 서브는 그 팀이 서브할 때, 서브캐치와 토스 없이 고른 리시브는 상대가 서브할 때이고, 이때는 공이 넘어간 뒤 자리가 아니라 <b>서브 대형의 시작 자리</b>(서브하는 팀은 서브 때 서는 자리, 받는 팀은 서브 리시브 대형)로 보여줘요. 2구·3구처리·다이렉트 토스는 공격 위치가 없어서 그 앞 토스를 봐요. 그림 아래에 "🏐 마지막 토스 🔴라이트 기준 대형"처럼 무엇을 따랐는지 나와요. 공격 상황(레프트·A 등)에서 선수를 고르면 <b>공이 간 방향 화살표</b>가 나와요: 공격한 팀 선수 → 고른 상대 선수, 상대 선수를 안 골랐으면 그 대형을 재생했을 때 공이 떨어진 자리(흰 공)까지예요. 공격이면 코트 그림의 <b>빈 곳을 눌러</b> 공이 향한 곳을 남겨요(분석에서는 앞·중간·뒤 × 왼쪽·중앙·오른쪽으로 읽어요. 페인트·볼처리도 같아요. 아웃은 한 일에서 아웃을 고르고 공이 나간 쪽 코트 선 밖을 눌러요). 그림 아래에 "오른쪽 뒤 · 크로스"처럼 공이 간 곳 이름이 나오고, 같은 곳을 한 번 더 누르면 지워요. <b>서브</b>(서브 범실·서브 에이스)도 코트 그림을 눌러요: 경기장 밖(코트 선 바깥)을 누르면 <b>아웃</b>, 가운데 네트를 누르면 그 자리에서 <b>네트에 맞은</b> 것으로 남고, 서브 범실이면 범실 종류(아웃·네트 걸림)도 같이 골라져요. 서버를 골랐으면 서버에서 그 자리까지 화살표가 나오고, 코트 위치 분석에도 그 길로 그려져요. 왼쪽·오른쪽은 전술 시뮬레이션처럼 <b>공격하는 팀이 네트를 바라볼 때</b> 기준이고, 레프트·라이트처럼 끝에서 때린 공이 같은 쪽으로 가면 직선, 반대쪽이면 크로스예요. 선수를 안 골라도 그 상황에서 때리는 자리부터 화살표를 그려요. 범실에서 방식을 <b>네트 걸림·네트싸움</b>으로 고르면 화살표가 네트에서 멈추고(✕), <b>아웃</b>이면 코트 밖까지 가요(코트를 눌러 고르면 그 방향 그대로 코트 밖까지 나가고, 고른 자리는 작은 흰 점으로 남아요). 화살표는 공격 상황에서만 나오고, 블로킹·리시브·서브·파울은 선수 자리만 보여줘요. 코트 위치 분석의 화살표도 같은 규칙이에요. 동그라미 안은 등번호(명단에 등번호가 없으면 명단 번호), 아래는 포지션이에요. 동그라미를 눌러 🔵·🔴 선수를 고르면, 경기 정보의 명단 포지션과 전술 시뮬레이션에 저장된 그 팀 대형(팀 이름이 들어간 폴더, 없으면 경기 정보의 <b>위치 판단 대형</b>에서 고른 폴더나 기본 대형)으로 코트 위치를 자동으로 정해요(대형의 시작 위치가 아니라 그 상황을 재생했을 때 도착한 자리예요). 실제 경기에서 선수가 대형과 다르게 서 있었으면 코트 그림의 🔵·🔴 <b>동그라미를 끌어 옮겨요</b>(손가락으로도 돼요. 자기 팀 코트 쪽에서만 움직이고, 살짝 누르기만 하면 지금처럼 선수 고르기예요). 옮긴 선수는 바깥 고리가 하나 더 생기고, 그림 위 <b>↺ 대형 자리로</b>를 누르면 모두 대형 자리로 돌아가요. 옮긴 자리는 <b>기록하기</b>를 누를 때 그 기록에만 함께 남아, 코트 위치 분석의 선수 자리와 공 화살표 시작점도 그 자리로 그려요. 다음 기록은 다시 대형 자리부터 시작하고, ✏️ 고치기로 불러오면 옮긴 자리도 함께 돌아와요. 예전에 직접 고른 위치는 기록에 그대로 남아요.</li>
           <li>폴더를 고르면 화면이 그 폴더의 기록과 그 경기 정보(남자부·여자부, 우리팀·상대팀 이름, 포지션 명단)로 바뀌고, 이후 기록은 그 폴더에 자동 저장돼요. 다른 경기를 새로 기록할 땐 새 경기 카드에 이름·날짜·부·팀 이름을 적고 <b>🆕 새 경기 시작</b>을 눌러요. 폴더 목록과 📊 팀 누적 분석은 경기 날짜 순서로 놓여요. 폴더 없이 남긴 기록이 있으면 새 폴더에 담을지 물어봐요.</li>
           <li>예전 버전에서 한 줄에 여러 점수가 합쳐진 기록은 "✂️ 나누기"로 1점씩 나눈 뒤 세트를 확인해주세요.</li>
           <li>방금 한 기록을 <b>↩️ 되돌리기</b>하면 그 기록의 결과·고른 선수와 한 일(관련 선수 포함)·토스 순서가 다시 골라진 채로 돌아와서, 고쳐서 바로 다시 기록할 수 있어요. 되돌리기는 지금 열린 화면에서만 기억해요. 새로고침하거나 다른 폴더를 불러오면 초기화돼요.</li>
-          <li><b>🧭 바로가기</b>: PC·태블릿 가로에서는 화면 오른쪽 가장자리에 늘 붙어 있는 아이콘 줄이에요. 휴대폰과 태블릿 세로처럼 좁은 화면에서는 처음엔 숨어 있다가, 화면 아래 오른쪽의 <b>🧭 바로가기</b> 책갈피를 누르면 아래에서 한 줄로 나와요(옆으로 밀어 넘기고, <b>닫기</b>나 바깥을 누르면 들어가요). 바로가기는 지금 보고 있는 탭에 따라 달라져요. <b>📝 경기 분석(수동)</b>에서는 주황 머리말 아래 경기 폴더·기록·그래프(요약 항목·추세·상세 분석)·종합 분석(주제별)·코치 의견이, <b>📊 팀 누적 분석</b>에서는 파란 머리말 아래 팀 고르기·한눈에·전체 지표·플레이 체제·처음 vs 지금·실점 원인·경기별 흐름·상대팀별·승부 열쇠·상세 분석 누적과 성장·온도표·위기·실점 구성(상대를 한 팀만 고르면 대비 전략도)이 나와요(🏐 우리팀 분석 항목은 <b>우리팀</b>, 📈 누적 경기 분석 항목은 <b>누적</b> 묶음 이름 아래에 모이고, 다른 탭의 항목을 누르면 그 탭으로 바뀌어요). 맨 위 색 칸이 지금 보는 탭(주황 = 수동 분석, 파랑 = 팀 누적)이고, 맨 아래 따로 붙은 <b>탭 바꾸기</b> 단추(📊 팀 누적 / 📝 수동 분석)를 누르면 다른 탭으로 바뀌어요(목록이 길어도 늘 보여요). 아이콘을 누르면 그곳으로 바로 이동해요(휴대폰·태블릿에서는 영상 칸이 빠지고, 빠른 기록 모드 중에는 레일이 숨어요). 지금 보고 있는 곳은 옅은 색 바탕과 제 색 아이콘으로 표시되고(나머지 아이콘은 흐린 회색), 접힌 칸이나 다른 그래프 탭도 알아서 펼쳐요.</li>
+          <li><b>🧭 바로가기</b>: PC·휴대폰 가로·태블릿 가로에서는 화면 오른쪽 가장자리에 늘 붙어 있는 아이콘 줄이에요. 태블릿 세로처럼 좁은 화면에서는 처음엔 숨어 있다가, 화면 아래 오른쪽의 <b>🧭 바로가기</b> 책갈피를 누르면 아래에서 한 줄로 나와요(옆으로 밀어 넘기고, <b>닫기</b>나 바깥을 누르면 들어가요). 바로가기는 지금 보고 있는 탭에 따라 달라져요. <b>📝 경기 분석(수동)</b>에서는 주황 머리말 아래 경기 폴더·기록·그래프(요약 항목·추세·상세 분석)·종합 분석(주제별)·코치 의견이, <b>📊 팀 누적 분석</b>에서는 파란 머리말 아래 팀 고르기·한눈에·전체 지표·플레이 체제·처음 vs 지금·실점 원인·경기별 흐름·상대팀별·승부 열쇠·상세 분석 누적과 성장·온도표·위기·실점 구성(상대를 한 팀만 고르면 대비 전략도)이 나와요(🏐 우리팀 분석 항목은 <b>우리팀</b>, 📈 누적 경기 분석 항목은 <b>누적</b> 묶음 이름 아래에 모이고, 다른 탭의 항목을 누르면 그 탭으로 바뀌어요). 맨 위 색 칸이 지금 보는 탭(주황 = 수동 분석, 파랑 = 팀 누적)이고, 맨 아래 따로 붙은 <b>탭 바꾸기</b> 단추(📊 팀 누적 / 📝 수동 분석)를 누르면 다른 탭으로 바뀌어요(목록이 길어도 늘 보여요). 아이콘을 누르면 그곳으로 바로 이동해요(휴대폰·태블릿에서는 영상 칸이 빠지고, 빠른 기록 모드 중에는 레일이 숨어요). 지금 보고 있는 곳은 옅은 색 바탕과 제 색 아이콘으로 표시되고(나머지 아이콘은 흐린 회색), 접힌 칸이나 다른 그래프 탭도 알아서 펼쳐요.</li>
           <li>쓰는 분이 많아 서버의 하루 사용량이 다 차면 <b>잠시 쉬어 가는 중이에요</b> 카드가 떠서 다시 열리는 시각(보통 한국 시간 오후 5시쯤)을 알려 줘요. 그동안 기록한 것은 이 기기 화면에만 남으니 창을 닫지 말고, 다시 열리면 한 번 더 저장내용 고치기해 주세요.</li>
           <li>"종합 분석"은 AI 평가가 아니라 기록을 집계한 통계예요. <b>🔗 조회 링크</b>를 받은 사람은 코드·비밀번호 없이 링크만 열면 그 경기 폴더의 분석 화면이 바로 열리고(기록 칸은 접혀 있고 종합 분석·그래프가 먼저 크게 보여요. 기록은 맨 아래에 있어요), 조회 링크는 방마다 하나라서 이 방의 다른 경기 폴더와 포지션 명단도 볼 수 있어요. 조회 링크로 들어온 화면에서는 기록을 남기거나 고칠 수 없고, 전술 시뮬레이션·설정 화면은 보이지 않아요. 링크에는 코드·비밀번호 대신 무작위 번호만 담겨서, 받은 사람은 경기 폴더 분석만 보고 방에는 들어갈 수 없어요. 링크는 개설자나 수정 권한 구성원이 처음 한 번 만들어야 하고, 기록이 자동 저장될 때마다 링크 화면도 최신으로 바뀌어요. 링크가 퍼졌다면 <b>🔄 새 링크로 바꾸기</b>나 <b>🚫 링크 끄기</b>를 눌러요(개설자·수정 권한 구성원만 할 수 있고, 모든 폴더의 예전 링크가 함께 끊겨요). 예전 방식 링크(주소에 코드가 보이던 링크)는 더 이상 열리지 않으니 새로 만들어 보내주세요.</li>
         </ul></div>
@@ -9530,7 +9533,7 @@
                  {click:'.k-ob', then:(el,sc)=>{ sc.querySelector('.k-seq').insertAdjacentHTML('beforeend','<span class="mk-lbl">→</span><span class="mk-btn k-c3" style="color:var(--own)">3. 🔵백A</span>'); sc.querySelector('.k-pour').style.borderColor=''; }},
                  {click:'.k-c3', then:el=>{ el.style.borderStyle='dashed'; el.textContent='3. 🔵백A 2단'; }}, {wait:1600} ] },
       { title:'⌨️ PC에서는 키보드로 바로 눌러요',
-        text:'PC 브라우저의 빠른 기록 모드에서는 양 팀 칸이 <b>키보드 배치 한 장</b>으로 바뀌어요. 윗줄은 <b>Q</b> 레프트 · <b>W</b> 앞차 · <b>E</b> A(<b>빠르게 두 번</b> 누르면 B), 가운데 줄은 <b>A</b> 백A · <b>S</b> 백차 · <b>D</b> 라이트, 아랫줄은 <b>Z</b> 2구 · <b>X</b> 3구처리 · <b>C</b> 다이렉트 · <b>V</b> 서브예요. <b>Space</b>로 토스를 올리는 팀을 바꾸고, E가 아닌 토스 키를 <b>빠르게 두 번</b> 누르면 2단 토스, <b>Esc</b>는 가장 최근 것 지우기예요. 결과는 숫자 <b>1~4</b>(우리 득점·상대 득점·우리 범실·상대 범실), 기록은 <b>Enter</b>예요. 한/영 상태와 상관없이 키 자리로 알아듣고, 메모 칸에 글자를 쓰는 중에는 동작하지 않아요. 휴대폰·태블릿은 지금처럼 팀 칸을 눌러요.',
+        text:'PC 브라우저의 빠른 기록 모드에서는 양 팀 칸이 <b>키보드 배치 한 장</b>으로 바뀌어요. 윗줄은 <b>Q</b> 레프트 · <b>W</b> 앞차 · <b>E</b> A(<b>빠르게 두 번</b> 누르면 B), 가운데 줄은 <b>A</b> 백A · <b>S</b> 백차 · <b>D</b> 라이트, 아랫줄은 <b>Z</b> 2구 · <b>X</b> 3구처리 · <b>C</b> 다이렉트 · <b>V</b> 서브예요. <b>Space</b>로 토스를 올리는 팀을 바꾸고, E가 아닌 토스 키를 <b>빠르게 두 번</b> 누르면 2단 토스, <b>Esc</b>는 가장 최근 것 지우기예요. 결과는 숫자 <b>1~4</b>(우리 득점·상대 득점·우리 범실·상대 범실), 기록은 <b>Enter</b>예요. 한/영 상태와 상관없이 키 자리로 알아듣고, 메모 칸에 글자를 쓰는 중에는 동작하지 않아요. 휴대폰 가로도 같은 판을 손가락으로 눌러요(팀은 가운데 막대). 태블릿은 지금처럼 양 팀 칸을 눌러요.',
         scene:`<div class="mk-card"><div class="mk-row k-kseq"><span class="mk-lbl">서브(V)부터 눌러요.</span></div>
           <div class="k-kgrid" style="margin-top:4px;"><span class="mk-btn k-kq"><b>Q</b> 레프트</span><span class="mk-btn"><b>W</b> 앞차</span><span class="mk-btn k-ke"><b>E</b> A</span><span class="mk-btn k-kee"><b>EE</b> B</span></div>
           <div class="k-kgrid" style="margin:4px 0 0 6%;"><span class="mk-btn"><b>A</b> 백A</span><span class="mk-btn"><b>S</b> 백차</span><span class="mk-btn"><b>D</b> 라이트</span></div>
@@ -12271,10 +12274,10 @@
   const TOSS_KEY_ROWS = [4, 3, 4];
   const TOSS_KEY_BY_CODE = Object.fromEntries(TOSS_KEYS.filter(k=>k[0]).map(k=>[k[0], k[2]]));
   let tossKbdTeam = 'our';
-  // PC 브라우저(마우스·키보드)에서만 키보드 배치·단축키를 써요. 휴대폰·태블릿 터치 화면은 양 팀 칸 그대로예요.
+  // PC 브라우저(마우스·키보드)는 키보드 배치·단축키를 써요. 휴대폰 가로도 PC와 같은 판 하나(키 글자만 숨김, TJ 12-23). 태블릿 터치는 양 팀 칸 그대로예요.
   const kbdMQ = window.matchMedia ? window.matchMedia('(hover:hover) and (pointer:fine)') : null;
-  const syncKbdToss = () => document.body.classList.toggle('kbd-toss', !!(kbdMQ && kbdMQ.matches));
-  syncKbdToss(); if(kbdMQ){ if(kbdMQ.addEventListener) kbdMQ.addEventListener('change', syncKbdToss); else if(kbdMQ.addListener) kbdMQ.addListener(syncKbdToss); }
+  const syncKbdToss = () => { const pl = document.documentElement.classList.contains('phone-land'); document.body.classList.toggle('kbd-toss', !!(kbdMQ && kbdMQ.matches) || pl); document.body.classList.toggle('kbd-touch', pl && !(kbdMQ && kbdMQ.matches)); };
+  syncKbdToss(); window.addEventListener('resize', ()=>{ const was = document.body.classList.contains('kbd-toss'); syncKbdToss(); if(was!==document.body.classList.contains('kbd-toss')) renderTossUI(); }); if(kbdMQ){ if(kbdMQ.addEventListener) kbdMQ.addEventListener('change', syncKbdToss); else if(kbdMQ.addListener) kbdMQ.addListener(syncKbdToss); }
   function addToss(team, to){
     if(readOnlyFolderView) return;
     if(to==='서브'){ tossServe = team; toss2ndArmed = false; renderTossUI(); return; }
@@ -12363,7 +12366,7 @@
       });
     });
     const seqEl = document.getElementById('tossSeq');
-    const kbdOn = document.body.classList.contains('kbd-toss');
+    const kbdOn = document.body.classList.contains('kbd-toss') && !document.body.classList.contains('kbd-touch');
     seqEl.innerHTML = (tossSeq.length || tossServe)
       ? tossChipsHTML(tossSeq, true, tossServe)
       : `<span class="field-note" style="margin:0;">${kbdOn ? '랠리가 시작되면 서브(F)부터, 토스가 올라갈 때마다 그 팀으로 바꿔(Space) 보낸 곳 키를 눌러요.' : '랠리가 시작되면 토스가 올라간 팀 칸에서 보낸 곳을 눌러요.'}</span>`;
@@ -13179,8 +13182,9 @@
   (function initVaNav(){
     const nav = document.getElementById('vaNav'); if(!nav) return;
     const fab = document.getElementById('vaNavFab'), fl = fab.querySelector('.fl');
-    // TJ 12-23: 휴대폰(가로로 들면 PC 너비로 그려도)·좁은 화면은 처음엔 숨겨 두고, 화면 아래 책갈피 단추를 누르면 아래에서 한 줄로 나와요
-    const bottomMode = ()=> document.documentElement.classList.contains('phone-land') || window.innerWidth < 900;
+    // 좁은 화면(900px 미만)은 처음엔 숨겨 두고, 화면 아래 책갈피 단추를 누르면 아래에서 한 줄로 나와요.
+    // TJ 12-23: 휴대폰 가로는 PC 너비로 그리니 PC와 똑같이 오른쪽 세로 목록이에요.
+    const bottomMode = ()=> window.innerWidth < 900;
     const syncFab = ()=>{ const o = nav.classList.contains('open'); fab.setAttribute('aria-expanded', o?'true':'false'); if(fl) fl.textContent = bottomMode() ? (o ? '닫기 ▾' : '바로가기 ▴') : '이동'; };
     const syncMode = ()=>{ const b = bottomMode(); if(document.documentElement.classList.contains('va-bottom')!==b){ document.documentElement.classList.toggle('va-bottom', b); nav.classList.remove('open'); } syncFab(); };
     syncMode(); window.addEventListener('resize', syncMode); window.addEventListener('orientationchange', ()=>setTimeout(syncMode, 300));
@@ -16963,6 +16967,24 @@ window.BackGuard=function(o){
     try{ await screen.orientation.lock('landscape'); }catch(e){ gate.classList.remove('can-lock'); }
     if(window.__vtOrient) setTimeout(window.__vtOrient, 200);
   });
+})();
+</script>
+<!-- 휴대폰 가로(TJ 12-23 "PC와 똑같은 구조로"): PC 너비(1280)로 그려도 주소창 때문에 화면 높이가 620px보다 낮아서
+     PC의 '한 화면 기록' 배치(@media (min-width:700px) and (min-height:620px))가 빠졌어요.
+     html.phone-land 일 때만 그 규칙의 조건에서 높이를 빼서 PC와 똑같이 걸어요(규칙 순서·우선순위는 그대로). -->
+<script>
+(function(){
+  try{
+    const PC = '(min-width:700px)and(min-height:620px)', list = [];
+    for(const sh of document.styleSheets){
+      let rules; try{ rules = sh.cssRules; }catch(e){ continue; }
+      for(const r of rules){ if(r instanceof CSSMediaRule && r.media.mediaText.replace(/\s+/g,'') === PC) list.push([r, r.media.mediaText]); }
+    }
+    if(!list.length) return;
+    const de = document.documentElement; let on = null;
+    const sync = ()=>{ const pl = de.classList.contains('phone-land'); if(pl===on) return; on = pl; list.forEach(([r, orig])=>{ r.media.mediaText = pl ? '(min-width:700px)' : orig; }); };
+    sync(); new MutationObserver(sync).observe(de, {attributes:true, attributeFilter:['class']});
+  }catch(e){}
 })();
 </script>
 </body>
