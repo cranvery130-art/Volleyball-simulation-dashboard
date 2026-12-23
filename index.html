@@ -3011,7 +3011,7 @@
   body #videoCol :is(button, input, select, textarea), body.qr-mode :is(button, input, select){ border-radius:3px !important; } /* 빠른 기록 모드 단추까지 모두 각지게 */
   body #videoCol :is(.qr-optional, .qr-toss-box, .toss-pad, .toss-tool, .qr-more, .qr-sub-fold, .qr-bucket-rowlab, .toss-flow-row, .qs-set, .qs-row, .qc-tag, .qc-ex, .qc-ways figure, .qc-touch li, .qc-foul div), body.qr-mode :is(.qs-set, .qs-row, .qs-editbar, .qr-optional, .qr-more-body, .qm-set), body #videoCol .qm-set{ border-radius:4px !important; }
   body .va-nav-fab{ border-radius:3px; }
-  /* TJ 12-23: 바로가기 레일도 같은 각진 결 — 직각·그림자·왼쪽 색 띠 없음, 맨 위 꽉 찬 모드 띠, '우리팀'·'누적' 묶음 이름+점선, 지금 보는 곳은 왼쪽 막대,
+  /* TJ 12-23: 바로가기 레일도 같은 각진 결 — 직각·그림자·색 띠(가장자리 줄) 없음(TJ: 띠 디자인은 쓰지 않아요), 맨 위 꽉 찬 모드 칸, '우리팀'·'누적' 묶음 이름+점선, 지금 보는 곳은 옅은 색 바탕+진한 글자,
      아이콘은 평소 흐린 회색(지금 보는 곳·마우스를 올린 곳만 제 색), 탭 바꾸기 단추는 맨 아래 따로 */
   body .va-nav-panel, body .va-nav-panel.team{ border-radius:0; box-shadow:none; padding:0; border-left:1px solid var(--border) !important; } /* TJ 12-23: 왼쪽 긴 색 띠는 빼요(탭 색은 맨 위 띠로) */
   body .va-nav-mode{ margin:0; padding:7px 2px; border-radius:0; background:var(--accent); color:var(--on-accent); }
@@ -3024,19 +3024,49 @@
   body .va-nav-item.sub .ic{ font-size:15px; }
   body .va-nav-item .lb{ font-size:11.5px; }
   body .va-nav-item:hover .ic, body .va-nav-item.on .ic, body .va-nav-switch .ic{ filter:none; opacity:1; }
-  body .va-nav-item.on{ background:color-mix(in srgb, var(--accent) 12%, var(--panel)); color:var(--accent-text); box-shadow:inset 3px 0 0 var(--accent); }
-  body .va-nav-panel.team .va-nav-item.on{ background:color-mix(in srgb, var(--accent-2) 13%, var(--panel)); color:var(--accent-2); box-shadow:inset 3px 0 0 var(--accent-2); }
+  body .va-nav-item.on{ background:color-mix(in srgb, var(--accent) 12%, var(--panel)); color:var(--accent-text); }
+  body .va-nav-panel.team .va-nav-item.on{ background:color-mix(in srgb, var(--accent-2) 13%, var(--panel)); color:var(--accent-2); }
   body .va-nav-item.on .lb{ font-weight:800; }
   body .va-nav-sep{ height:0; margin:4px 8px; background:none; border-top:1px dashed var(--border-2); }
   body .va-nav-sep.lab{ display:flex; align-items:center; gap:3px; margin:8px 0 3px; padding:0 0 0 7px; border:0; font-size:10px; font-weight:800; letter-spacing:-0.02em; color:var(--text-dim); white-space:nowrap; }
   body .va-nav-sep.lab::after{ content:''; flex:1; border-top:1px dashed var(--border-2); }
   body .va-nav-foot{ border-top:1px solid var(--border); padding:4px 3px; background:var(--panel-2); }
   body .va-nav-foot:empty{ display:none; }
-  body .va-nav-switch{ width:100%; padding:5px 1px 4px; border:1px solid var(--border-2); background:var(--panel); color:var(--text); box-shadow:inset 0 3px 0 var(--accent-2); }
-  body .va-nav-panel.team .va-nav-switch{ box-shadow:inset 0 3px 0 var(--accent); }
+  body .va-nav-switch{ width:100%; padding:5px 1px 4px; border:1px solid var(--border-2); border-color:color-mix(in srgb, var(--accent-2) 45%, var(--border-2)); background:color-mix(in srgb, var(--accent-2) 12%, var(--panel)); color:var(--accent-2); } /* 가는 탭 색 바탕(띠 없음, TJ 12-23) */
+  body .va-nav-panel.team .va-nav-switch{ border-color:color-mix(in srgb, var(--accent) 45%, var(--border-2)); background:color-mix(in srgb, var(--accent) 12%, var(--panel)); color:var(--accent-text); }
   body .va-nav-switch small{ font-size:9.5px; font-weight:600; color:var(--text-dim); white-space:nowrap; }
-  body .va-nav-switch:hover{ background:var(--panel); border-color:var(--text-dim); }
+  body .va-nav-switch:hover{ filter:brightness(.97); }
   @media (max-width:899px){ body .va-nav-item{ width:66px; padding:7px 2px; } body .va-nav-list{ max-height:calc(86vh - 96px); } }
+  /* TJ 12-23: 휴대폰(가로로 들어 PC 너비로 그려도)·태블릿 세로 = 아래 모드(html.va-bottom, 스크립트가 붙여요).
+     처음엔 숨기고 화면 아래 오른쪽 책갈피 단추만 → 누르면 아래에서 한 줄(모드 띠 | 가로로 미는 항목 | 탭 바꾸기)이 올라와요 */
+  html.va-bottom #videoCol{ padding-right:clamp(8px,2.2vw,40px) !important; }
+  html.va-bottom #vaNav{ left:0; right:0; top:auto; bottom:0; transform:none; flex-direction:column; align-items:flex-end; pointer-events:none; }
+  html.va-bottom #vaNav.open{ top:auto; bottom:0; transform:none; }
+  html.va-bottom #vaNav > *{ pointer-events:auto; }
+  html.va-bottom .va-nav-fab, html.va-bottom #vaNav.open .va-nav-fab{ display:flex; flex-direction:row; align-items:center; gap:6px; position:relative; z-index:62; margin-right:18px; min-height:48px; padding:0 18px calc(2px + env(safe-area-inset-bottom)); border:1px solid var(--border-2); border-bottom:0; border-radius:0 !important; border-color:var(--accent); background:var(--accent); color:var(--on-accent); font-size:15px; font-weight:800; opacity:1; box-shadow:none; }
+  html.va-bottom #vaNav:has(.va-nav-panel.team) .va-nav-fab{ border-color:var(--accent-2); background:var(--accent-2); color:#fff; }
+  /* 열렸을 때 '닫기'는 옅은 같은 색 바탕+진한 글자로 '바로가기'와 구분(띠 없음, TJ 12-23) */
+  html.va-bottom #vaNav.open .va-nav-fab{ border-color:var(--border-2); background:color-mix(in srgb, var(--accent) 14%, var(--panel)); color:var(--accent-text); }
+  html.va-bottom #vaNav.open:has(.va-nav-panel.team) .va-nav-fab{ background:color-mix(in srgb, var(--accent-2) 14%, var(--panel)); color:var(--accent-2); }
+  html.va-bottom .va-nav-fab .ic{ font-size:19px; }
+  html.va-bottom .va-nav-fab{ order:-1; } /* 책갈피는 올라온 줄 바로 위에 붙어요 */
+  html.va-bottom #vaNav.open .va-nav-backdrop{ display:block; position:fixed; inset:0; width:auto; z-index:61; background:rgba(0,0,0,.25); }
+  html.va-bottom #vaNav.open .va-nav-fab{ padding-bottom:0; }
+  html.va-bottom .va-nav-panel{ display:none; }
+  html.va-bottom #vaNav.open .va-nav-panel{ display:flex; align-items:stretch; position:relative; z-index:62; align-self:stretch; border:0 !important; border-top:1px solid var(--border-2) !important; padding-bottom:env(safe-area-inset-bottom); }
+  html.va-bottom .va-nav-head{ display:none; }
+  html.va-bottom .va-nav-list{ flex:1 1 auto; min-width:0; flex-direction:row; align-items:stretch; max-height:none; overflow-x:auto; overflow-y:hidden; padding:0 4px; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; }
+  html.va-bottom .va-nav-mode{ flex:none; display:flex; align-items:center; justify-content:center; width:auto; padding:0 12px; margin:0 4px 0 -4px; }
+  html.va-bottom .va-nav-mode b{ font-size:14px; }
+  html.va-bottom .va-nav-item{ flex:none; width:auto; min-width:68px; min-height:64px; justify-content:center; padding:6px 8px; }
+  html.va-bottom .va-nav-item .ic{ font-size:20px; } html.va-bottom .va-nav-item.sub .ic{ font-size:18px; }
+  html.va-bottom .va-nav-item .lb{ font-size:13px; }
+  html.va-bottom .va-nav-sep{ flex:none; height:auto; width:0; margin:12px 4px; border-top:0; border-left:1px dashed var(--border-2); }
+  html.va-bottom .va-nav-sep.lab{ width:auto; margin:0 2px 0 6px; padding:8px 0 0 6px; align-items:flex-start; font-size:11.5px; border-left:1px dashed var(--border-2); }
+  html.va-bottom .va-nav-sep.lab::after{ display:none; }
+  html.va-bottom .va-nav-foot{ flex:none; display:flex; border-top:0; border-left:1px solid var(--border); padding:6px; }
+  html.va-bottom .va-nav-switch{ width:auto; min-width:84px; padding:6px 10px; }
+  html.va-bottom .va-nav-switch .lb{ font-size:13px; } html.va-bottom .va-nav-switch small{ font-size:11px; }
   body #videoCol .card > h2::before{ width:4px; height:20px; top:2px; transform:none; }
   body #videoCol .card > h2{ border-bottom-style:dashed; }
   body #videoCol :is(#analysisCard > h2, #graphCard > .card-title-row)::before{ width:4px; height:20px; top:50%; margin-top:-10px; left:10px; transform:none; }
@@ -4072,7 +4102,7 @@
           <li>폴더를 고르면 화면이 그 폴더의 기록과 그 경기 정보(남자부·여자부, 우리팀·상대팀 이름, 포지션 명단)로 바뀌고, 이후 기록은 그 폴더에 자동 저장돼요. 다른 경기를 새로 기록할 땐 새 경기 카드에 이름·날짜·부·팀 이름을 적고 <b>🆕 새 경기 시작</b>을 눌러요. 폴더 목록과 📊 팀 누적 분석은 경기 날짜 순서로 놓여요. 폴더 없이 남긴 기록이 있으면 새 폴더에 담을지 물어봐요.</li>
           <li>예전 버전에서 한 줄에 여러 점수가 합쳐진 기록은 "✂️ 나누기"로 1점씩 나눈 뒤 세트를 확인해주세요.</li>
           <li>방금 한 기록을 <b>↩️ 되돌리기</b>하면 그 기록의 결과·고른 선수와 한 일(관련 선수 포함)·토스 순서가 다시 골라진 채로 돌아와서, 고쳐서 바로 다시 기록할 수 있어요. 되돌리기는 지금 열린 화면에서만 기억해요. 새로고침하거나 다른 폴더를 불러오면 초기화돼요.</li>
-          <li><b>🧭 바로가기</b>: 화면 오른쪽 가장자리에 붙은 아이콘 줄(PC·태블릿 가로·휴대폰 가로는 항상 보이고, 태블릿 세로처럼 좁은 화면은 오른쪽 가장자리의 <b>🧭 이동</b> 손잡이를 눌러 열어요)은 지금 보고 있는 탭에 따라 달라져요. <b>📝 경기 분석(수동)</b>에서는 주황 머리말 아래 경기 폴더·기록·그래프(요약 항목·추세·상세 분석)·종합 분석(주제별)·코치 의견이, <b>📊 팀 누적 분석</b>에서는 파란 머리말 아래 팀 고르기·한눈에·전체 지표·플레이 체제·처음 vs 지금·실점 원인·경기별 흐름·상대팀별·승부 열쇠·상세 분석 누적과 성장·온도표·위기·실점 구성(상대를 한 팀만 고르면 대비 전략도)이 나와요(🏐 우리팀 분석 항목은 <b>우리팀</b>, 📈 누적 경기 분석 항목은 <b>누적</b> 묶음 이름 아래에 모이고, 다른 탭의 항목을 누르면 그 탭으로 바뀌어요). 맨 위 색 띠가 지금 보는 탭(주황 = 수동 분석, 파랑 = 팀 누적)이고, 맨 아래 따로 붙은 <b>탭 바꾸기</b> 단추(📊 팀 누적 / 📝 수동 분석)를 누르면 다른 탭으로 바뀌어요(목록이 길어도 늘 보여요). 아이콘을 누르면 그곳으로 바로 이동해요(휴대폰·태블릿에서는 영상 칸이 빠지고, 빠른 기록 모드 중에는 레일이 숨어요). 지금 보고 있는 곳은 왼쪽 막대와 제 색 아이콘으로 표시되고(나머지 아이콘은 흐린 회색), 접힌 칸이나 다른 그래프 탭도 알아서 펼쳐요.</li>
+          <li><b>🧭 바로가기</b>: PC·태블릿 가로에서는 화면 오른쪽 가장자리에 늘 붙어 있는 아이콘 줄이에요. 휴대폰과 태블릿 세로처럼 좁은 화면에서는 처음엔 숨어 있다가, 화면 아래 오른쪽의 <b>🧭 바로가기</b> 책갈피를 누르면 아래에서 한 줄로 나와요(옆으로 밀어 넘기고, <b>닫기</b>나 바깥을 누르면 들어가요). 바로가기는 지금 보고 있는 탭에 따라 달라져요. <b>📝 경기 분석(수동)</b>에서는 주황 머리말 아래 경기 폴더·기록·그래프(요약 항목·추세·상세 분석)·종합 분석(주제별)·코치 의견이, <b>📊 팀 누적 분석</b>에서는 파란 머리말 아래 팀 고르기·한눈에·전체 지표·플레이 체제·처음 vs 지금·실점 원인·경기별 흐름·상대팀별·승부 열쇠·상세 분석 누적과 성장·온도표·위기·실점 구성(상대를 한 팀만 고르면 대비 전략도)이 나와요(🏐 우리팀 분석 항목은 <b>우리팀</b>, 📈 누적 경기 분석 항목은 <b>누적</b> 묶음 이름 아래에 모이고, 다른 탭의 항목을 누르면 그 탭으로 바뀌어요). 맨 위 색 칸이 지금 보는 탭(주황 = 수동 분석, 파랑 = 팀 누적)이고, 맨 아래 따로 붙은 <b>탭 바꾸기</b> 단추(📊 팀 누적 / 📝 수동 분석)를 누르면 다른 탭으로 바뀌어요(목록이 길어도 늘 보여요). 아이콘을 누르면 그곳으로 바로 이동해요(휴대폰·태블릿에서는 영상 칸이 빠지고, 빠른 기록 모드 중에는 레일이 숨어요). 지금 보고 있는 곳은 옅은 색 바탕과 제 색 아이콘으로 표시되고(나머지 아이콘은 흐린 회색), 접힌 칸이나 다른 그래프 탭도 알아서 펼쳐요.</li>
           <li>쓰는 분이 많아 서버의 하루 사용량이 다 차면 <b>잠시 쉬어 가는 중이에요</b> 카드가 떠서 다시 열리는 시각(보통 한국 시간 오후 5시쯤)을 알려 줘요. 그동안 기록한 것은 이 기기 화면에만 남으니 창을 닫지 말고, 다시 열리면 한 번 더 저장내용 고치기해 주세요.</li>
           <li>"종합 분석"은 AI 평가가 아니라 기록을 집계한 통계예요. <b>🔗 조회 링크</b>를 받은 사람은 코드·비밀번호 없이 링크만 열면 그 경기 폴더의 분석 화면이 바로 열리고(기록 칸은 접혀 있고 종합 분석·그래프가 먼저 크게 보여요. 기록은 맨 아래에 있어요), 조회 링크는 방마다 하나라서 이 방의 다른 경기 폴더와 포지션 명단도 볼 수 있어요. 조회 링크로 들어온 화면에서는 기록을 남기거나 고칠 수 없고, 전술 시뮬레이션·설정 화면은 보이지 않아요. 링크에는 코드·비밀번호 대신 무작위 번호만 담겨서, 받은 사람은 경기 폴더 분석만 보고 방에는 들어갈 수 없어요. 링크는 개설자나 수정 권한 구성원이 처음 한 번 만들어야 하고, 기록이 자동 저장될 때마다 링크 화면도 최신으로 바뀌어요. 링크가 퍼졌다면 <b>🔄 새 링크로 바꾸기</b>나 <b>🚫 링크 끄기</b>를 눌러요(개설자·수정 권한 구성원만 할 수 있고, 모든 폴더의 예전 링크가 함께 끊겨요). 예전 방식 링크(주소에 코드가 보이던 링크)는 더 이상 열리지 않으니 새로 만들어 보내주세요.</li>
         </ul></div>
@@ -4545,7 +4575,7 @@
       <div class="va-nav-list" id="vaNavList"></div>
       <div class="va-nav-foot" id="vaNavFoot"></div>
     </div>
-    <button type="button" class="va-nav-fab" id="vaNavFab" aria-expanded="false" title="바로가기"><span class="ic">🧭</span>이동</button>
+    <button type="button" class="va-nav-fab" id="vaNavFab" aria-expanded="false" title="바로가기"><span class="ic">🧭</span><span class="fl">이동</span></button>
     <div class="va-nav-backdrop" id="vaNavBackdrop"></div>
   </nav>
   <div class="seg va-tabs" id="vaTabSeg" role="tablist" aria-label="경기 영상 분석 보기">
@@ -13120,12 +13150,18 @@
   }
   (function initVaNav(){
     const nav = document.getElementById('vaNav'); if(!nav) return;
-    const close = ()=>{ nav.classList.remove('open'); document.getElementById('vaNavFab').setAttribute('aria-expanded','false'); };
+    const fab = document.getElementById('vaNavFab'), fl = fab.querySelector('.fl');
+    // TJ 12-23: 휴대폰(가로로 들면 PC 너비로 그려도)·좁은 화면은 처음엔 숨겨 두고, 화면 아래 책갈피 단추를 누르면 아래에서 한 줄로 나와요
+    const bottomMode = ()=> document.documentElement.classList.contains('phone-land') || window.innerWidth < 900;
+    const syncFab = ()=>{ const o = nav.classList.contains('open'); fab.setAttribute('aria-expanded', o?'true':'false'); if(fl) fl.textContent = bottomMode() ? (o ? '닫기 ▾' : '바로가기 ▴') : '이동'; };
+    const syncMode = ()=>{ const b = bottomMode(); if(document.documentElement.classList.contains('va-bottom')!==b){ document.documentElement.classList.toggle('va-bottom', b); nav.classList.remove('open'); } syncFab(); };
+    syncMode(); window.addEventListener('resize', syncMode); window.addEventListener('orientationchange', ()=>setTimeout(syncMode, 300));
+    const close = ()=>{ nav.classList.remove('open'); syncFab(); };
     document.getElementById('vaNavPanel').addEventListener('click', e=>{
       const b = e.target.closest('.va-nav-item'); if(!b) return;
       close(); vaNavGo(b.dataset.target, b.dataset.tab, b.dataset.mode);
     });
-    document.getElementById('vaNavFab').addEventListener('click', ()=>{ renderVaNav(); const o = nav.classList.toggle('open'); document.getElementById('vaNavFab').setAttribute('aria-expanded', o?'true':'false'); });
+    fab.addEventListener('click', ()=>{ renderVaNav(); nav.classList.toggle('open'); syncFab(); window.dispatchEvent(new Event('scroll')); });
     document.getElementById('vaNavClose').addEventListener('click', close);
     document.getElementById('vaNavBackdrop').addEventListener('click', close);
     // 지금 보고 있는 항목을 목록에서 표시해요
@@ -13140,7 +13176,8 @@
         document.querySelectorAll('#vaNavList .va-nav-item').forEach(b=>b.classList.toggle('on', b===cur));
         // 목록이 길어 스크롤될 때 지금 보는 항목이 목록 밖으로 숨지 않게 목록만 살짝 움직여요(화면은 그대로)
         const lst = document.getElementById('vaNavList');
-        if(cur && lst.scrollHeight > lst.clientHeight){ const top = cur.offsetTop - lst.offsetTop, bot = top + cur.offsetHeight; if(top < lst.scrollTop) lst.scrollTop = top - 24; else if(bot > lst.scrollTop + lst.clientHeight) lst.scrollTop = bot - lst.clientHeight + 24; }
+        if(cur && document.documentElement.classList.contains('va-bottom')){ const l = cur.offsetLeft - lst.offsetLeft, r = l + cur.offsetWidth; if(l < lst.scrollLeft) lst.scrollLeft = l - 40; else if(r > lst.scrollLeft + lst.clientWidth) lst.scrollLeft = r - lst.clientWidth + 40; }
+        else if(cur && lst.scrollHeight > lst.clientHeight){ const top = cur.offsetTop - lst.offsetTop, bot = top + cur.offsetHeight; if(top < lst.scrollTop) lst.scrollTop = top - 24; else if(bot > lst.scrollTop + lst.clientHeight) lst.scrollTop = bot - lst.clientHeight + 24; }
       });
     }, {passive:true});
   })();
