@@ -28,6 +28,14 @@
 }catch(e){}})();</script>
 <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
   /* 휴대폰 세로: 가로로 돌려 달라는 안내만 보여요(아이폰 사파리는 방향을 잠글 수 없어서 안내로 막아요) */
+  /* 스크롤 없이 한 화면(TJ 12-23 "휴대폰·태블릿도 꽉 채워지게"): 휴대폰 가로는 화면이 낮아서 최소 높이를 풀고 코트가 줄어들어요 */
+  html.phone-land #simColumn > .sim-top{ min-height:0 !important; }
+  html.phone-land #simStage .court-wrap{ align-self:stretch !important; display:flex; justify-content:center; align-items:center; }
+  html.phone-land #simStage svg#court{ width:auto !important; height:100% !important; max-width:100%; }
+  /* 태블릿 세로: PC와 같은 전술 화면 — 위는 코트·재생 카드, 아래는 편집 탭(칸 안에서만 내려가요) */
+  @media (min-width:700px) and (orientation:portrait) and (pointer:coarse) and (max-width:899.98px){
+    #simColumn > .sim-top{ grid-template-columns:minmax(0,1fr) !important; grid-template-rows:auto minmax(0,1fr); row-gap:12px; min-height:0 !important; }
+  }
   #rotateGate{ display:none; }
   html.phone-port #rotateGate{ display:flex; position:fixed; inset:0; z-index:2147483600; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:max(24px,env(safe-area-inset-top)) 28px max(24px,env(safe-area-inset-bottom)); background:#1D2747; color:#FFFDF8; text-align:center; font-family:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif; }
   html.phone-port, html.phone-port body{ overflow:hidden !important; height:100%; }
@@ -111,12 +119,12 @@
   button.active .qe-team.on{ background:var(--navy, var(--accent-2)); color:#fff; border-color:var(--navy, var(--accent-2)); opacity:1; font-weight:800; }
   #simStage #quickEditSeg button.active .qe-team{ border-color:rgba(255,255,255,.45); }
   #simStage #quickEditSeg button.active .qe-team.on{ background:#fff; color:var(--navy, var(--accent-2)); border-color:#fff; }
-  @media (max-width:899.98px){ #quickEditSeg .qe-teams{ gap:2px; margin-bottom:4px; } #quickEditSeg .qe-team{ font-size:11px; padding:0 3px; } #quickEditSeg .qe-team::before{ margin-right:3px; } #simStage #quickEditSeg button.active .qe-team{ border-color:var(--border-2); } #simStage #quickEditSeg button.active .qe-team.on{ background:var(--navy, var(--accent-2)); color:#fff; border-color:var(--navy, var(--accent-2)); } }
+  @media (max-width:699.98px), (max-width:899.98px) and (pointer:fine), (max-width:899.98px) and (orientation:landscape){ #quickEditSeg .qe-teams{ gap:2px; margin-bottom:4px; } #quickEditSeg .qe-team{ font-size:11px; padding:0 3px; } #quickEditSeg .qe-team::before{ margin-right:3px; } #simStage #quickEditSeg button.active .qe-team{ border-color:var(--border-2); } #simStage #quickEditSeg button.active .qe-team.on{ background:var(--navy, var(--accent-2)); color:#fff; border-color:var(--navy, var(--accent-2)); } }
   #court.lock-own .own-dot, #court.lock-own #ownLabelLayer, #court.lock-opp .opp-dot, #court.lock-opp #oppLabelLayer{ opacity:.38; }
   #overridePhaseRow{ align-items:center; gap:8px; flex-wrap:wrap; width:100%; }
   #overridePhaseRow .op-cap{ font-size:12px; font-weight:700; color:var(--text-dim); }
   #overridePhaseRow .seg{ flex:1 1 auto; margin:0; }
-  @media (min-width:900px){
+  @media (min-width:900px), (min-width:700px) and (orientation:portrait) and (pointer:coarse){
     .qe-info{ position:absolute; top:4px; right:4px; width:20px; height:20px; border-radius:50%; border:1px solid currentColor; display:inline-flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; font-style:normal; line-height:1; opacity:.75; cursor:pointer; }
     .qe-info:hover, .qe-info:focus-visible{ opacity:1; }
   }
@@ -168,7 +176,7 @@
   .atk-pick-wrap .atk-pick-val{ flex:1; padding:0 12px; font-size:17px; font-weight:800; color:var(--accent-text, var(--accent)); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .atk-pick-wrap .atk-pick-arrow{ flex:none; align-self:stretch; display:flex; align-items:center; justify-content:center; width:44px; border-left:1px solid var(--border); font-size:15px; color:var(--text); }
   .atk-pick-wrap select{ position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font-size:16px; border:0; appearance:none; -webkit-appearance:none; }
-  @media (min-width:900px){
+  @media (min-width:900px), (min-width:700px) and (orientation:portrait) and (pointer:coarse){
     /* PC(TJ 12-21): 왼쪽 절반 = 코트 + 재생 카드, 오른쪽 절반 = 편집 탭. 둘 다 한 화면 높이 안에 들어가고, 오른쪽은 칸 안에서만 내려가요(높이는 스크립트가 남은 화면에 맞춰요) */
     #mainAppCol .app > .topbar{ display:none; }
     #simColumn > .sim-top{ display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); column-gap:22px; height:calc(100vh - 24px); height:var(--sim-h, calc(100dvh - 24px)); min-height:560px; }
@@ -312,7 +320,7 @@
     #simStage .timeline-bar{ border-top:0; border-radius:0 0 var(--radius-lg) var(--radius-lg); }
     .sub-guide[data-on="proc"] .g1, .sub-guide[data-on="pick"] .g2{ color:var(--navy, var(--accent-2)); }
   }
-  @media (max-width:899.98px){
+  @media (max-width:699.98px), (max-width:899.98px) and (pointer:fine), (max-width:899.98px) and (orientation:landscape){ /* 태블릿 세로(터치)는 PC 구조 */
     #simColumn > .sim-top{ display:grid; grid-template-columns:minmax(0, 56fr) minmax(0, 44fr); gap:8px; align-items:start; }
     #simPanel{ display:contents; }
     .sim-subtabs{ display:none; }
@@ -709,7 +717,7 @@
   .stage-top .scenario-title::after{ content:'▾'; display:inline-flex; align-items:center; justify-content:center; align-self:stretch; min-width:34px; margin-left:8px; font-size:14px; color:var(--text); border-left:1px solid var(--border); }
   .stage-top .scenario-title{ min-height:42px; }
   .stage-top .scenario-title::before{ white-space:nowrap; }
-  @media (max-width:899.98px){
+  @media (max-width:699.98px), (max-width:899.98px) and (pointer:fine), (max-width:899.98px) and (orientation:landscape){ /* 태블릿 세로(터치)는 PC 구조 */
     .stage-top .scenario-title-wrap{ display:flex; width:100%; padding-left:10px; }
     .stage-top .scenario-title{ flex:1; justify-content:space-between; line-height:1.25; }
     .stage-top .scenario-title::before{ display:none; }
@@ -1588,7 +1596,7 @@
   .who-split{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 10px; align-items:start; }
   .who-split .chip-pick{ gap:4px; }
   .who-split .chip-btn{ flex:1 1 100%; justify-content:flex-start; text-align:left; }
-  @media (min-width:900px){ #atkWhoBox .who-split .chip-btn{ flex:1 1 calc(50% - 4px); flex-direction:row; align-items:baseline; justify-content:space-between; gap:4px; min-height:30px; padding:4px 8px; } } /* PC: 칸마다 두 줄씩이라 스크롤 없이 한 화면 */
+  @media (min-width:900px), (min-width:700px) and (orientation:portrait) and (pointer:coarse){ #atkWhoBox .who-split .chip-btn{ flex:1 1 calc(50% - 4px); flex-direction:row; align-items:baseline; justify-content:space-between; gap:4px; min-height:30px; padding:4px 8px; } } /* PC: 칸마다 두 줄씩이라 스크롤 없이 한 화면 */
   .who-split #btnViaToggle{ width:100%; font-size:12px; padding:6px 8px; }
   .who-split #viaNote{ font-size:11.5px; }
   .who-split #btnAtkClearFakes{ width:100%; font-size:12px; padding:6px 8px; }
@@ -2743,6 +2751,14 @@
   .pick-court .pc-dot.active circle:last-of-type{ filter:drop-shadow(0 0 4px color-mix(in srgb, var(--text) 35%, transparent)); }
   @container (min-width:720px){
     .qcs-body{ display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); align-items:start; gap:10px; }
+  }
+  /* 휴대폰·태블릿(TJ 12-23): 코트와 한 일 칸이 위아래로 쌓일 때는 '~이 한 일' 칸을 위로, '코트에서 선수를 눌러요'를 아래로 */
+  @media (pointer:coarse){
+    .qr-court-stage{ display:flex; flex-direction:column; }
+    @container (max-width:719.98px){
+      .qr-court-stage > .qcs-body{ display:contents; }
+      .qr-court-stage .qr-act-panel{ order:-1; margin-bottom:10px; }
+    }
   }
   /* 고른 선수가 한 일 칸 */
   .qr-act-panel{ min-width:0; display:flex; flex-direction:column; gap:6px; }
@@ -4099,7 +4115,7 @@
           <li>점수 계산: 우리 점수 = 우리팀 득점 + 상대팀 범실, 상대 점수 = 상대팀 득점 + 우리팀 범실이에요. 팀·결과 없이 남긴 "🔴 자유 기록"은 점수에 들어가지 않아요. 기록 입력 아래 메모 칸에 적고(예: 상대 작전타임, 교체) Enter나 🔴 자유 기록을 누르면 그 메모가 바로 기록 목록에 남아요.</li>
           <li><b>🎯 빠른 기록 모드</b>는 기록 입력 칸을 촘촘하게 줄여 스크롤 없이 한 화면에서 세트 → 토스 → 결과 → 코트에서 선수·한 일 → 기록하기까지 끝내요. 휴대폰은 <b>가로</b> 화면에서 PC와 같은 배치로 보이고, 태블릿을 가로로 돌려도 한 화면에 맞춰져요. PC·태블릿 가로·휴대폰 가로는 오른쪽에 점수 기록 칸이 붙고, 기록 칸이 넓으면 코트 그림 옆에, 좁으면 아래에 한 일 칸이 나와요. 기본 화면은 접힌 경기 영상 → 종합 분석·그래프(넓은 화면은 왼쪽 종합 분석·오른쪽 그래프로 반반, 좁은 화면은 위아래) → 접힌 기록 순서로 놓이고, 접힌 칸은 제목을 누르면 펼쳐져요.</li>
           <li><b>📊 팀 누적 분석</b>: 맨 위 <b>📊 팀 누적 분석</b> 탭을 누르면 팀 누적 분석만 크게 보여요(한 경기 기록·그래프·종합 분석은 <b>📝 경기 분석(수동)</b> 탭에 있어요). 먼저 <b>남자부·여자부</b>를 고르고 팀 이름을 적거나 팀 이름 버튼을 누르면, 그 부에서 그 팀이 나온 저장 폴더만 모아(같은 이름의 팀이어도 다른 부 기록은 섞이지 않아요. 부를 아직 안 정한 예전 폴더는 "부 미지정"으로 따로 모여요) 전체 성적·지금의 플레이 체제·경기별·상대팀별 분석과 승부 열쇠를 그래프로 보여줘요. 맨 위 한눈에(전적·세트·득점률) 아래는 두 탭으로 나뉘어요. <b>🏐 우리팀 분석</b>(지금 이 팀의 모습)에는 전체 지표·대비 전략·지금의 플레이 체제와 그 옆 처음 vs 지금 레이더·그 아래 실점 원인·상세 분석 누적이, <b>📈 누적 경기 분석</b>(경기가 쌓이며 달라진 것)에는 성장 분석·경기별 흐름(최근 2경기 비교 포함)·경기별 지표 온도표·위기 관리·실점 구성 변화·상대팀별·승부 열쇠가 있어요. <b>📈 성장 분석</b>은 경기 날짜 순서로 ① 지표 6개의 성장 곡선(점 = 그 경기, 굵은 선 = 최근 3경기 평균, 점선 = 모든 경기 평균), ② 처음 → 최근 득점률 사이를 공격·서브·블로킹·그 밖 자력 득점·상대 범실이 몇 %p씩 바꿨는지 쌓은 폭포 그래프예요(경기가 6개보다 적으면 반씩 나눠 비교해요). 🏐 우리팀 분석 탭에서 지금의 플레이 체제 오른쪽(좁은 화면은 아래)에 있는 <b>🕸️ 처음 vs 지금</b>은 처음 3경기와 최근 3경기의 지표 모양을 겹친 레이더예요(범실·리시브 실점 비중은 100에서 뺀 "억제율"이라 바깥이 좋아요). <b>🌡️ 온도표</b>는 경기마다 지표 칸을 그 팀 평균보다 좋으면 파랑·나쁘면 빨강으로 칠해요. 칸 하나를 누르면(PC는 커서를 올리면) 그 칸만 <b>어떤 기록 몇 개로 계산됐는지</b>(예: 공격 득점 12 ÷ 공격 30번, 득점 자리·범실 종류, 평균보다 몇 %p 좋은지) 안내창으로 떠요. <b>🧯 위기 관리</b>는 세트당 3점 이상 연속 실점 횟수(막대)와 어느 팀이든 20점에 닿은 뒤 득점률(선)을, <b>🧩 실점 구성 변화</b>는 경기마다 실점 100%를 서브 범실·공격 범실·리시브 실점·파울·그 밖 범실·상대가 낸 점수로 나눠 보여줘요. 이 그래프들은 ECharts를 인터넷으로 받아 그려서, 인터넷이 없으면 안내 글만 나와요. 경기가 1개뿐이면 성장 분석은 "2개 이상 쌓이면 보여요"로 안내해요. 다른 팀을 볼 때는 첫 탭 이름이 그 팀 이름으로 바뀌어요. 팀 이름 칩으로 분석할 팀(우리팀)을 고르면 그 칩에 <b>📊 분석 중</b>이 붙고, 그 팀과 한 경기가 있는 칩은 점선으로 바뀌어요. 점선 칩을 차례로 누르면 <b>상대팀을 여러 개</b> 고르고(✓, 다시 누르면 빠져요), 분석할 팀을 바꾸려면 📊 분석 중 칩을 한 번 더 누른 뒤 새 팀을 눌러요. <b>📋 전체 지표</b>에서 상대팀 버튼을 누르면 그 팀과 한 경기만으로 지표를 다시 계산하고(점선 = 모든 경기 평균), 바로 아래에 <b>🧠 vs 그 팀 대비 전략</b>이 나와요. 상대팀 버튼을 여러 개 누르면(✓ 표시) 고른 팀들과 한 경기만 모두 합쳐 계산하고, 다시 누르면 빠지고 <b>전체</b>를 누르면 모든 경기로 돌아가요(대비 전략은 한 팀만 골랐을 때 나와요). 서브·리시브·토스(세터)·공격·블로킹·수비·범실 영역마다 이 팀 평소(모든 경기) → 그 상대전 값, 그 상대의 전력(그 팀이 나온 모든 경기: 우리와 한 경기 + 다른 팀과 한 경기), 대비책 한 줄을 정리하고 노릴 점·대비할 점을 맨 위에 모아요(상대 기록이 적으면 있는 만큼으로 계산하고 참고용이라고 알려요). 이때 아래 지금의 플레이 체제·실점 원인·경기별 흐름·승부 열쇠·상세 분석 누적도 모두 고른 상대와 한 경기만으로 바뀌고 제목 옆에 "vs ○○ 기준"(여러 팀이면 "vs 한빛·청솔 기준", 3팀부터 "vs 한빛 외 2팀 기준")이 붙어요(상대팀별 카드는 그대로 모든 상대를 비교해요). 📈 누적 경기 분석의 <b>🆚 상대팀별</b>에서 <b>팀 줄</b>(이름·막대 어디든)을 눌러도 상대팀 버튼과 똑같이 고르고 빼요(고른 팀은 ✓ 표시, 카드 맨 위에 고른 팀 목록과 <b>모두 빼기</b>). 여러 팀을 차례로 눌러도 누른 줄이 손가락 아래 그대로 있어요. 플레이 체제와 처음 vs 지금 아래의 <b>🔻 실점 원인</b> 카드는 왼쪽 <b>이 팀 코트</b>와 오른쪽 두 순위(<b>⚠️ 이 팀 범실로 내준 점수</b>·<b>🔴 상대가 잘해서 낸 점수</b>)로 나뉘어요(좁은 화면은 코트가 위). 두 순위는 각각 1위부터 매기고, 묶음마다 80%를 만드는 원인을 진하게 보여줘요. 줄에 커서를 대면(휴대폰은 누르면) 코트에는 그 원인이 난 구역만 남고, 그 묶음 아래 칸에 자세한 내역이 나와요(누르면 고정, 한 번 더 누르면 전체): 상대 득점은 <b>팀끼리 먼저 묶고 그 안에서 어느 선수(포지션)</b>가 냈는지(명단에 이름이 없으면 등번호, 선수를 안 남겼으면 "선수 미기록"과 공격 자리), 범실은 어떤 종류였는지예요. 범실 묶음 아래에는 <b>파울 종류</b>(네트터치·오버넷 등)도 늘 한 줄로 보여요. <b>코트 그림</b>은 이 팀 코트만 가로로 눕혀(오른쪽이 네트, 위가 네트를 볼 때 왼쪽) 앞·가운데·뒤 9구역과 네트 칸을 보여줘요. <b>색이 진할수록 그 구역에서 많이 잃은 것</b>이고, 숫자는 잃은 점수예요. 공 방향·9칸·블로킹 위치를 기록한 실점만 칠하고(✨ 추천 공 방향은 코트 위치 분석에서 켰을 때만), 상대 코트 쪽에 떨어진 공과 자리 기록이 없는 실점은 그림 아래에 몇 점인지 따로 적어요. 묶음마다 원인이 많아도 8개까지는 순위 막대로 보여주고 나머지는 "그 밖"으로 묶어요. 맨 아래 <b>🔎 상세 분석 누적</b>에서는 ⚔️ 공격 · 🧱 블로킹 · 🏐 토스 · 📍 코트 위치 득·범·실 네 탭으로 그 팀이 나온 모든 경기를 합쳐 봐요(🔵 그 팀 / 🔴 상대한 팀들). 🏐 토스는 세터 배분과 같은 네트 막대 그림과 표로 보여주고, 📍 코트 위치는 득점·범실·실점만 골라 봐요. 코트 위치 3D 지도 위 <b>👀 두 팀 모두 · 🔵 우리팀 · 🔴 상대팀</b> 버튼을 누르면 그 팀 포지션의 공 궤적과 도넛만 남아서 두 팀을 나눠 볼 수 있어요(버튼 아래 작은 글씨는 팀 이름과 횟수예요). 코트 자리는 경기마다 그 경기 명단·대형으로 정해 그 팀이 늘 아래쪽에 오게 모아요. 경기별 흐름의 점은 그 경기 득점률(파랑 승·빨강 패, 점선 50%)이고, 상대팀별 막대가 오른쪽(파랑)이면 우세·왼쪽(빨강)이면 열세예요. 강했던 면(▲)·약했던 면(▼)은 그 팀의 전체 평균과 5%p 이상 차이 난 지표(공격 결정률·자력 득점 비중·서브 효율·블로킹 효율·범실 실점 비중·리시브 실점 비중)이고, 3회보다 적게 나온 지표는 빼요. 경기 이름은 폴더 제목 대신 <b>그 팀 vs 상대팀</b>(예: 위드나인 vs 한빛)으로 보여주고, 폴더 제목은 작은 글씨로 따로 적어요. 승패는 기록된 세트 점수로 판단하고, 기본 이름 "상대팀"으로 남은 경기는 "이름 없는 상대"로 모아요. 🔎 상세 분석 누적의 그림 범례·읽는 법은 그림 아래에 늘어놓지 않고 카드·그림 제목 옆 <b>ⓘ 참고</b> 단추를 누르면 안내창으로 떠요(바깥이나 ×를 누르면 닫혀요).</li>
-          <li><b>🏟️ 코트에서 선수 → 그 선수가 한 일</b>: 결과 버튼을 누르면 토스 칸은 넣은 토스 한 줄로 접히고(<b>토스 칸 펼치기</b>로 다시 열어요), 바로 아래 코트 그림에서 <b>그 플레이를 한 선수</b>를 눌러요. 결과 버튼 팀의 첫 선수가 <b>점수 주인공</b>이고, 옆(넓은 화면)·아래(좁은 화면) 칸에서 그 선수가 한 일을 골라요: 공격(강타·빈 곳·강타·사람 쪽·볼처리·페인트·터치아웃·네트인·삑사리, 범실이면 아웃·네트 걸림·네트싸움 짐·네트터치·오버네트·안테나·홀딩) · 넘기기(3구처리·2구·다이렉트) · 네트(네트싸움 이김·블로킹) · 서브·연결(서브 에이스, 범실이면 서브·서브캐치·리시브·토스·2단 토스·2단 연결) · 반칙(파울). 공격을 고르면 <b>공격 자리</b>는 그 팀의 마지막 공격 토스, 없으면 그 선수 포지션으로 정해지고 '공격 자리' 줄에서 바꿀 수 있어요(둘 다 없으면 그 줄을 눌러 골라요). 고른 상황에 따라 방식·블로킹 인원·범실 종류·파울 종류 줄이 함께 나와요. 다른 선수(상대 선수나 같은 팀 두 번째 선수)를 더 누르면 <b>관련 선수</b>가 되고 그 선수가 한 일(블로킹 뚫림·네트싸움 짐·수비 못 받음·블로킹 등)을 골라 함께 남겨요. 관련 선수는 점수에 들어가지 않고 그 기록 1줄에 붙어요(점수 기록 칸, 기록 목록의 👥 관련, 내보낸 CSV의 '관련 선수' 열). 블로킹 득점은 고른 블로커 수로 'n인 블로킹'이 자동으로 골라지고, 블로킹 인원을 직접 고르면 다른 선수를 눌러도 그 점수를 기록하거나 취소할 때까지 그대로예요(고른 인원을 다시 누르면 풀려서 블로커 수로 돌아가요). 칸 위 칩 줄을 누르면 그 선수의 한 일 칸으로 바뀌고, 지금 고르는 선수(굵은 테두리)를 코트에서 한 번 더 누르거나 ✕를 누르면 빠져요. 누가 했는지 모르면 <b>🏐 팀 전체·모름</b>을 누르거나 선수를 안 고른 채 한 일만 골라요. 코트 위 범례 칩은 <b>고른 선수</b>(색칠) · <b>✨ 추천</b>(점선 고리) · <b>옮긴 자리</b>(겹고리) · <b>공 길</b>(점선 화살표) · <b>범실</b>(✕) · <b>블로킹</b>(네트 앞 막대)이에요.</li>
+          <li><b>🏟️ 코트에서 선수 → 그 선수가 한 일</b>: 결과 버튼을 누르면 토스 칸은 넣은 토스 한 줄로 접히고(<b>토스 칸 펼치기</b>로 다시 열어요), 바로 아래 코트 그림에서 <b>그 플레이를 한 선수</b>를 눌러요. 결과 버튼 팀의 첫 선수가 <b>점수 주인공</b>이고, 옆(넓은 화면) 칸에서 그 선수가 한 일을 골라요(휴대폰·태블릿처럼 좁은 화면은 한 일 칸이 코트 위에 있어요): 공격(강타·빈 곳·강타·사람 쪽·볼처리·페인트·터치아웃·네트인·삑사리, 범실이면 아웃·네트 걸림·네트싸움 짐·네트터치·오버네트·안테나·홀딩) · 넘기기(3구처리·2구·다이렉트) · 네트(네트싸움 이김·블로킹) · 서브·연결(서브 에이스, 범실이면 서브·서브캐치·리시브·토스·2단 토스·2단 연결) · 반칙(파울). 공격을 고르면 <b>공격 자리</b>는 그 팀의 마지막 공격 토스, 없으면 그 선수 포지션으로 정해지고 '공격 자리' 줄에서 바꿀 수 있어요(둘 다 없으면 그 줄을 눌러 골라요). 고른 상황에 따라 방식·블로킹 인원·범실 종류·파울 종류 줄이 함께 나와요. 다른 선수(상대 선수나 같은 팀 두 번째 선수)를 더 누르면 <b>관련 선수</b>가 되고 그 선수가 한 일(블로킹 뚫림·네트싸움 짐·수비 못 받음·블로킹 등)을 골라 함께 남겨요. 관련 선수는 점수에 들어가지 않고 그 기록 1줄에 붙어요(점수 기록 칸, 기록 목록의 👥 관련, 내보낸 CSV의 '관련 선수' 열). 블로킹 득점은 고른 블로커 수로 'n인 블로킹'이 자동으로 골라지고, 블로킹 인원을 직접 고르면 다른 선수를 눌러도 그 점수를 기록하거나 취소할 때까지 그대로예요(고른 인원을 다시 누르면 풀려서 블로커 수로 돌아가요). 칸 위 칩 줄을 누르면 그 선수의 한 일 칸으로 바뀌고, 지금 고르는 선수(굵은 테두리)를 코트에서 한 번 더 누르거나 ✕를 누르면 빠져요. 누가 했는지 모르면 <b>🏐 팀 전체·모름</b>을 누르거나 선수를 안 고른 채 한 일만 골라요. 코트 위 범례 칩은 <b>고른 선수</b>(색칠) · <b>✨ 추천</b>(점선 고리) · <b>옮긴 자리</b>(겹고리) · <b>공 길</b>(점선 화살표) · <b>범실</b>(✕) · <b>블로킹</b>(네트 앞 막대)이에요.</li>
           <li><b>기록하기</b>를 누르면 결과 버튼, 코트에서 고른 선수와 한 일, 공 방향, 토스 순서가 모두 풀려요(선택 안 함). 화면에 켜진 표시는 늘 지금 고른 것이라 헷갈리지 않아요. 결과와 한 일을 골라야 기록하기가 켜지고, 선수는 몰라도 돼요. 잘못 고른 한 일(공격 자리 포함)은 <b>다시 누르면</b> 체크가 풀려요.</li>
           <li><b>✨ 추천(점선)</b>: 결과 버튼을 누르면 <b>랠리 및 토스 순서의 마지막 토스</b>와 결과로 그럴듯한 한 일 버튼에 점선이 둘러져요(마지막 토스를 올린 팀의 득점·범실 → 그 공격 위치, 상대 팀 득점 → 블로킹, 상대 팀 범실 → 블로킹·리시브, 토스가 없으면 → 서브·서브캐치). 한 일을 고르면 코트 그림과 방식 줄에도 점선이 생겨요: 🔵·🔴 선수(그 공격 자리에 서는 공격수, 맞은편 전위 블로커, 공이 간 곳 가까이 있던 수비, 경기 정보의 <b>서브 순서</b>와 앞 점수로 정한 서버), 블로킹 인원(대형에서 네트 앞에 선 수), 공격 방식(코트에서 누른 공 방향으로: 앞줄 → 페인트·볼처리, 코트 밖 → 터치아웃·아웃), 공 방향(고른 방식으로: 페인트·네트인 → 때린 쪽 앞줄, 볼처리·강타 빈 곳 → 대형에서 빈 자리, 사람 쪽 → 대형 재생 때 공이 간 자리, 터치아웃 → 그쪽 코트 밖). 코트 그림에도 추천 선수는 점선 고리, 추천 공은 점선 공으로 나와요. 점선은 표시만 하고, 눌러야 골라져요. <b>✨ 추천대로</b>(코트 그림 위 도구 줄)를 누르면 아직 고르지 않은 칸 중 추천이 하나인 것을 한 번에 채워요. 공격 기록에서 공 방향을 고르지 않고 기록하면 추천 공 방향이 <b>추천 표시</b>를 단 채 함께 남고, 코트 위치 분석의 <b>✨ 추천 공 방향 포함</b>을 끄면 직접 고른 공 방향만으로 볼 수 있어요(실점 원인의 코트 그림도 같이 바뀌어요). 마지막 토스·앞 점수와 고른 결과가 어긋나면(예: 마지막 토스가 🔴인데 🔵 공격, 앞 점수를 🔴가 냈는데 🔵 서브) 기록하기 위에 ⚠️ 한 줄이 떠요. 기록은 그대로 할 수 있어요.</li>
           <li>세터 배분을 보려면 랠리 중 토스가 올라갈 때마다 결과 버튼 위 "🏐 랠리 및 토스 순서"에서 그 팀 칸(🔵 우리 / 🔴 상대)의 보낸 곳을 눌러요. 팀을 따로 고를 필요가 없고, 다음 차례인 팀 칸이 살짝 밝아져요. 기록하기를 누르면 그 점수에 함께 저장되고, 요약의 "점수별 토스 흐름"에서 점수마다 토스가 어떻게 이어졌는지 볼 수 있어요. 세터가 토스 대신 바로 넘긴 공은 한 일 "2구"(세부 상황 이름은 2구처리), 토스 순서에서도 "2구"로 남겨요. 공격 없이 첫 터치·두 번째 터치로 바로 넘어간 공은 토스 순서의 "다이렉트"로 남겨요.</li>
@@ -5645,7 +5661,8 @@
 
   // ---------- state ----------
   // 전술 시뮬레이션 코트: 휴대폰은 세로로 세우고(2026-12-21), PC(900px 이상)는 가로로 눕혀 위에 단추 줄을 둬요(TJ 12-22)
-  const WIDE_MQ = matchMedia('(min-width:900px)');
+  const WIDE_MQ = matchMedia('(min-width:900px), (min-width:700px) and (orientation:portrait) and (pointer:coarse)'); // 태블릿 세로(터치)도 PC와 같은 전술 화면 구조(TJ 12-23)
+  const simWide = () => WIDE_MQ.matches;
   let landscape = WIDE_MQ.matches;
   function toDisplay(p){ return landscape ? [p[1], 400-p[0]] : [p[0],p[1]]; }
   function fromDisplay(p){ return landscape ? [400-p[1], p[0]] : [p[0],p[1]]; }
@@ -8661,7 +8678,7 @@
     renderAttackWho();
     progress = 0; playing = true; updatePlayBtn();
     // 휴대폰: 코트가 다 보이고 바로 아래에 이 띠가 오게 화면을 맞춰요
-    if(innerWidth < 900){
+    if(!simWide()){
       const st = document.getElementById('simStage'), bn = document.getElementById('comboAtkBanner');
       const want = st.offsetHeight + 12, top = bn.getBoundingClientRect().top;
       if(top < want) scrollBy({top: top - want, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
@@ -8708,7 +8725,7 @@
       + (tab==='combo' ? `<span class="sub-guide" data-on="${simSubPick.combo}"><span class="gl"><b class="g1">① 공격 과정</b> 공격을 끝까지 정하고</span><span class="gl"><b class="g2">② 대형 고르기·저장</b> 조합표로 대형을 골라 자리를 맞추고 저장해요</span></span>` : '');
     bar.hidden = !subs.length;
     // TJ 12-23: PC 공격 과정에서는 ▶ 재생·⟲ 되돌리기만 보여요. 편집(끔·시작·도착·초기화)은 대형 고르기·저장에서
-    if(tab==='combo' && simSubPick.combo==='proc' && innerWidth>=900 && (editMode || overrideMode)) setEditMode('off');
+    if(tab==='combo' && simSubPick.combo==='proc' && simWide() && (editMode || overrideMode)) setEditMode('off');
     drawLandingOverlay();
   }
   document.getElementById('simTabs').addEventListener('click', e=>{
@@ -8734,11 +8751,11 @@
   (function(){
     const top = document.querySelector('#simColumn > .sim-top'); if(!top) return;
     const fit = () => {
-      if(innerWidth < 900){ top.style.removeProperty('--sim-h'); return; }
+      if(!simWide()){ top.style.removeProperty('--sim-h'); return; }
       const r = top.getBoundingClientRect(), y = r.top + scrollY;
       const host = document.getElementById('desktopSplit') || document.getElementById('mainAppCol');
       const below = host ? Math.max(0, host.getBoundingClientRect().bottom - r.bottom) : 24; // 코트 칸 아래 여백(카드 바깥 여백)만큼 빼서 페이지가 내려가지 않게
-      top.style.setProperty('--sim-h', Math.max(520, innerHeight - y - below - 2) + 'px');
+      top.style.setProperty('--sim-h', Math.max(document.documentElement.classList.contains('phone-land') ? 280 : 520, innerHeight - y - below - 2) + 'px');
     };
     addEventListener('resize', fit); fit();
     if(window.ResizeObserver){ const ro = new ResizeObserver(()=>requestAnimationFrame(fit)); ro.observe(top); const bar = document.querySelector('.mode-seg-wrap'); if(bar) ro.observe(bar); } // 로그인 뒤 보이게 될 때·위 메뉴 높이가 바뀔 때
@@ -9791,7 +9808,7 @@
           <div class="mk-toast k-toast">🎁 상대 범실 → 우리 +1</div>`,
         script:[{click:'.k-b1', then:el=>el.classList.add('on')}, {wait:500}, {click:'.k-b2', then:(el,sc)=>{ sc.querySelector('.k-b1').classList.remove('on'); el.classList.add('on'); sc.querySelector('.k-toast').classList.add('show'); }}, {wait:1600} ] },
       { title:'코트에서 선수를 누르고, 그 선수가 한 일을 골라요',
-        text:'결과 버튼 아래 <b>코트 그림</b>(왼쪽 🔴 상대·오른쪽 🔵 우리, 지금 상황의 대형 자리)에서 그 플레이를 한 선수 동그라미를 눌러요(안은 등번호, 아래는 포지션). 옆(좁은 화면은 아래) 칸에서 <b>그 선수가 한 일</b>을 골라요: 공격(강타·빈 곳·강타·사람 쪽·볼처리·페인트·터치아웃·네트인·삑사리) · 넘기기(3구처리·2구·다이렉트) · 네트(네트싸움 이김·블로킹) · 서브. 공격 자리는 마지막 공격 토스(없으면 선수 포지션)로 정해지고 <b>공격 자리</b> 줄에서 바꿔요. 네트싸움처럼 상대 선수가 얽혔으면 상대 선수도 눌러 <b>관련 선수</b>로 한 일(네트싸움 짐 등)을 남겨요. 관련 선수는 점수에 안 들어가요. 누가 했는지 모르면 <b>🏐 팀 전체·모름</b>. 실제로 다르게 서 있었으면 동그라미를 <b>끌어 옮기고</b>(<b>↺ 대형 자리로</b> = 되돌리기), 공격이면 코트의 빈 곳을 눌러 공이 간 곳을 남겨요. <b>서브</b>면 공이 나간 경기장 밖을 눌러 <b>아웃</b>, 네트를 눌러 <b>네트 걸림</b>으로 남겨요(서브 범실이면 범실 종류도 같이 골라져요). 고른 한 일을 <b>다시 누르면</b> 체크가 풀려요. 헷갈리면 <b>ℹ️ 고르는 기준</b>을 봐요.',
+        text:'결과 버튼 아래 <b>코트 그림</b>(왼쪽 🔴 상대·오른쪽 🔵 우리, 지금 상황의 대형 자리)에서 그 플레이를 한 선수 동그라미를 눌러요(안은 등번호, 아래는 포지션). 옆 칸(휴대폰·태블릿처럼 좁은 화면은 코트 위 칸)에서 <b>그 선수가 한 일</b>을 골라요: 공격(강타·빈 곳·강타·사람 쪽·볼처리·페인트·터치아웃·네트인·삑사리) · 넘기기(3구처리·2구·다이렉트) · 네트(네트싸움 이김·블로킹) · 서브. 공격 자리는 마지막 공격 토스(없으면 선수 포지션)로 정해지고 <b>공격 자리</b> 줄에서 바꿔요. 네트싸움처럼 상대 선수가 얽혔으면 상대 선수도 눌러 <b>관련 선수</b>로 한 일(네트싸움 짐 등)을 남겨요. 관련 선수는 점수에 안 들어가요. 누가 했는지 모르면 <b>🏐 팀 전체·모름</b>. 실제로 다르게 서 있었으면 동그라미를 <b>끌어 옮기고</b>(<b>↺ 대형 자리로</b> = 되돌리기), 공격이면 코트의 빈 곳을 눌러 공이 간 곳을 남겨요. <b>서브</b>면 공이 나간 경기장 밖을 눌러 <b>아웃</b>, 네트를 눌러 <b>네트 걸림</b>으로 남겨요(서브 범실이면 범실 종류도 같이 골라져요). 고른 한 일을 <b>다시 누르면</b> 체크가 풀려요. 헷갈리면 <b>ℹ️ 고르는 기준</b>을 봐요.',
         scene:`<div class="mk-card"><div class="mk-row" style="justify-content:center;gap:10px;"><span class="mk-btn" style="border-radius:999px;color:var(--opp)">7 라이트</span><span class="mk-lbl" style="color:var(--accent)">┃네트┃</span><span class="mk-btn k-p4" style="border-radius:999px;color:var(--own)">4 레프트</span></div>
           <div class="mk-row k-acts" style="display:none;"><span class="mk-lbl" style="width:34px;">공격</span><span class="mk-btn">강타·빈 곳</span><span class="mk-btn">페인트</span><span class="mk-btn">터치아웃</span></div>
           <div class="mk-row k-acts" style="display:none;"><span class="mk-lbl" style="width:34px;">네트</span><span class="mk-btn k-net">네트싸움 이김</span><span class="mk-btn">블로킹</span></div>
