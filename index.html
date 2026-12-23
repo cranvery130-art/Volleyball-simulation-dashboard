@@ -945,6 +945,16 @@
   .only-local{ display:none; }
   body.local-mode .only-local{ display:inline; }
   body.local-mode .only-room{ display:none; }
+  .only-local-block{ display:none; }
+  body.local-mode .only-local-block{ display:block; }
+  .bk-info{ font-size:13px; line-height:1.55; color:var(--text-dim); margin:0 0 10px; }
+  .bk-info b{ color:var(--text); }
+  .bk-info .bk-warn{ color:#A85400; }
+  #backupNag{ position:fixed; left:50%; bottom:calc(14px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:950; display:flex; align-items:center; gap:8px; flex-wrap:wrap; max-width:min(94vw,560px); padding:10px 12px; background:var(--panel); color:var(--text); border:1px solid var(--border-2); border-radius:4px; box-shadow:0 2px 10px rgba(14,21,48,.12); font-size:14px; line-height:1.45; }
+  #backupNag .bn-t{ flex:1 1 220px; }
+  #backupNag .btn{ min-height:44px; }
+  body.qr-mode #backupNag{ display:none; }
+  #aboutGroup a.btn{ text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
   .mission-skip{ margin:0; font-size:12px; color:var(--muted); text-align:center; }
   /* 기능 설명을 아직 안 열어 본 기기: 버튼 오른쪽 위에 작은 주황 점 */
   #btnFeatureGuide{ position:relative; }
@@ -3704,7 +3714,7 @@
   <div class="login-card">
     <div class="login-brand"><img src="icons/yangssaem-face.webp" alt="" width="26" height="26"><span><b>양쌤스튜디오</b> · 배구</span></div>
     <h1>9인제 배구 경기분석 전술 시뮬레이터</h1>
-    <p class="login-sub">팀 코드를 만들거나, 받은 코드로 들어와요.</p>
+    <p class="login-sub">예전에 만든 <b>팀 코드</b>로 들어와요. 새 기록은 코드 없이 <b>이 기기</b>에 저장돼요.</p>
     <div id="storageWarning" class="note-box" style="display:none;"></div>
     <div id="autoRejoinStatus" class="login-status" style="display:none;"></div>
 
@@ -3750,7 +3760,7 @@
       <button class="login-forgot" id="btnRecoverBack" type="button">← 코드로 입장으로 돌아가기</button>
     </div>
 
-    <button class="btn" id="btnSkipLogin" style="width:100%; margin-top:16px;">코드 없이 계속하기 (이 기기에만 저장)</button>
+    <button class="btn" id="btnSkipLogin" style="width:100%; margin-top:16px;">← 코드 없이 이 기기 기록으로 쓰기</button>
     <button class="mission-cta" id="btnShowMission" type="button"><span class="mc-body"><span class="mc-k">이 프로그램을 만든 마음</span><span class="mc-t">사람이 아니라 포지션을 기록해요</span></span><span class="mc-go">읽기 →</span></button>
     <button class="btn-link-intro" id="btnShowIntro" type="button">이 프로그램은 무엇을 할 수 있나요?</button>
     <a class="gate-privacy" href="https://yangssaem.com/privacy/#volley" target="_blank" rel="noopener noreferrer">개인정보 안내 · 받는 정보와 지우는 법</a>
@@ -3944,7 +3954,7 @@
     </div>
     <div class="mission-actions">
       <button class="btn primary" id="btnMissionOk" type="button">알겠어요, 시작할게요</button>
-      <p class="mission-skip">처음 한 번만 떠요. 다시 보려면 입장 화면의 '이 프로그램을 만든 마음'을 눌러요.</p>
+      <p class="mission-skip">처음 한 번만 떠요. 다시 보려면 ⚙️ 설정의 '이 프로그램을 만든 마음'을 눌러요.</p>
     </div>
   </div>
 </div>
@@ -3982,20 +3992,14 @@
         <li><b>팀 누적 분석</b>저장한 경기 폴더에서 <b>한 팀의 경기</b>를 모아 지금의 모습(<b>우리팀 분석</b>)과 경기가 쌓이며 달라진 것(<b>누적 경기 분석</b>)을 보여 줘요. 우리팀을 정해 두면 다른 팀은 상대 전력 분석으로 바뀌어요.</li>
         <li><b>경기 분석(AI)</b>정확도를 높이는 중이라 잠시 쉬어요.</li>
         <li><b>공유</b>대형은 <b>보기 전용 링크나 GIF</b>로, 경기 분석은 <b>조회 링크</b>로 보내요.</li>
-        <li><b>팀과 함께 쓰기</b><b>코드</b>를 만들어 팀원과 나누면 같은 대형·기록을 함께 보고 고쳐요. 누가 언제 무엇을 고쳤는지 활동 로그에 남아요.</li>
+        <li><b>이 기기에 저장</b>코드·비밀번호 없이 바로 시작해요. 대형·기록·분석은 <b>이 기기 브라우저</b>에 저장돼서 인터넷이 끊겨도 기록할 수 있어요. ⚙️ 설정의 <b>💾 백업 파일 받기</b>로 파일 하나에 모두 받아 두고, 다른 기기에서는 <b>📂 백업 파일 불러오기</b>로 열어요.</li>
         <li><b>화면 모드</b>기본(양쌤)·눈 보호 중에서 골라요. 모든 탭(전술 시뮬레이션·경기 분석(수동)·팀 누적 분석)이 같은 대시보드 구조와 주황 코트(청록 바닥)로 보여서 탭을 바꿔도 화면 구조가 그대로예요. 기본은 흰 바탕에 남색 글자로 또렷하고, 눈 보호는 따뜻한 종이색 바탕과 갈색 글자로 파란빛·눈부심을 줄이고 움직임 효과를 줄이며 글 줄 간격을 넓혀요.</li>
         <li><b>휴대폰은 가로로</b>휴대폰에서는 <b>가로 화면</b>으로만 써요. 세로로 들면 '가로로 돌려 주세요' 안내가 나오고, 가로로 돌리면 PC와 같은 배치(위 메뉴줄, 왼쪽 코트, 오른쪽 편집 칸)로 보여요. 글자가 작으면 두 손가락으로 벌려 키워요.</li>
         <li><b>뒤로가기</b>휴대폰·태블릿에서 뒤로가기를 누르면 열린 창을 닫고 바로 전에 보던 탭으로 돌아가요. 맨 처음 화면에서는 한 번 더 눌러야 나가요.</li>
       </ul>
-      <p><b>코드는 이렇게 만들어요.</b></p>
-      <ol>
-        <li>"새 코드 만들기" 탭에서 원하는 코드 이름을 정해요.</li>
-        <li><b>개설자 비밀번호</b>와 <b>조회 비밀번호</b>를 서로 다르게, 6자 이상으로 하나씩 정해요.</li>
-        <li>코드를 만들면 <b>복구 코드</b>(12자리)를 한 번 보여줘요. 개설자 비밀번호를 잊었을 때 새로 정하는 데 쓰니 꼭 적어 두세요.</li>
-        <li>완성된 코드와 조회 비밀번호를 팀원들에게 공유하면, 팀원들이 이름을 적고 들어와서 함께 볼 수 있어요.</li>
-      </ol>
-      <p><b>개설자 비밀번호</b>로 들어온 사람은 모든 기능을 다 쓸 수 있는 개설자가 돼요. <b>조회 비밀번호</b>로 들어온 사람은 처음엔 보기만 할 수 있고, 이후 개설자가 수정 권한을 줄 수 있어요. 두 비밀번호 모두 설정 화면에서 언제든 바꿀 수 있고요. 비밀번호는 되돌릴 수 없는 암호(해시)로만 저장되고, 누가 개설자·수정 권한·조회인지는 서버가 직접 확인해요. 한 번 들어온 기기는 다음부터 비밀번호 없이 자동으로 들어오고, 다른 기기에서는 비밀번호로 다시 들어와요.</p>
-      <p style="opacity:0.8;">참고 — "코드 없이 계속하기"로 쓰면 이 기기의 이 브라우저에만 저장되고 다른 사람과 공유되지 않아요. 브라우저 기록(사이트 데이터)을 지우거나 시크릿 창으로 쓰면 함께 사라지니, 중요한 경기 기록은 📊 기록 내보내기로 받아 두세요.</p>
+      <p><b>예전 팀 코드(방)를 쓰던 분께</b></p>
+      <p>새 팀 코드는 더 만들지 않아요. 예전에 만든 코드는 그대로 열려요. 그 기기는 자동으로 방에 들어가고, 다른 기기는 ⚙️ 설정의 <b>예전 팀 코드로 들어가기</b>에서 코드와 비밀번호로 들어와요. 방 기록을 이 기기로 옮기는 기능은 곧 더해요.</p>
+      <p style="opacity:0.8;">참고 — 이 기기에 저장한 기록은 다른 사람과 공유되지 않아요. 브라우저 기록(사이트 데이터)을 지우거나 시크릿 창으로 쓰면 함께 사라지니, 경기를 마치면 ⚙️ 설정의 💾 백업 파일 받기로 받아 두세요.</p>
     </div>
   </div>
 </div>
@@ -4042,7 +4046,7 @@
           <li>화면 배치: <b>PC</b>는 화면 왼쪽 절반에 코트를 <b>가로로 눕혀</b>(우리 팀 오른쪽, 상대 왼쪽) 두고, 코트 <b>바로 위 한 줄</b>에 ▶ 재생·⟲ 다시보기, 편집(끔·시작 위치·도착 위치) 단추가 있어요. <b>공격 과정</b> 탭의 공격 동작에서 <b>공격자 위치</b>와 <b>템포</b> 사이 <b>공 착지 방향 설정</b> 줄에 <b>자동 착지 | 공 착지 방향 설정</b> 단추가 있어요. 방향 설정을 누르면 공을 받는 팀 코트 위에 <b>착지 9칸이 반투명하게 덮여</b> 칸마다 이름이 보이고, 코트의 칸을 눌러 고르면 바로 적용돼요(고른 칸은 파랗게 채워져요). 상대 서브는 칸마다 A·B·C·D 4칸으로 나뉘어요. <b>자동 착지</b>를 누르면 직접 고른 착지를 지우고 덮인 칸도 닫혀요(자동 착지 글자 밑 <b>ⓘ 기준</b>을 누르면 어디로 떨어지는지 짧은 창이 떠요). 시작 위치·도착 위치 단추 안의 <b>ⓘ</b>를 누르면 짧은 참고사항 창이 떠요. <b>휴대폰</b>도 가로로 돌리면 PC와 같은 배치예요. 태블릿 세로처럼 좁은 화면은 코트를 세로로 세우고 코트 아래 재생 카드를 써요. 오른쪽 탭에서 <b>포지션</b> · <b>상황별 대형</b>(공격 과정(공격 상황·위치·템포·공격 선수·페이크, 공 착지 방향 설정은 공격자 위치 아래 줄) · 대형 고르기·저장. 공격 과정을 먼저 정하고 대형을 바꿔 가며 그 공격을 돌려 보면 좋아요) · <b>보관함·공유</b>(불러오기 · 저장내용 고치기 · 공유)를 고르고, 그 아래 작은 단추로 한 묶음씩 보여 줘요. <b>휴대폰</b>은 위쪽 왼편에 코트, 오른편에 대형 조합 1·2·3 단계가 있고, 그 아래로 공격 상황 편집·포지션 배정·📂 대형 보관함(불러오기·저장) → 공유가 이어져요.</li>
           <li><b>대형 조합</b>: ① <b>리시브 대형</b>(상대 서브 때 서는 자리: 3-4-1-1 기본형·3-2-3-1 수비형·3-5-1 3명 리시브·2-6-1 2명 리시브, 숫자는 뒤(서브 받는 줄)부터 네트 쪽으로 몇 명씩), ② <b>블로킹 대형</b>(상대 공격 때 '네트 앞에서 막는 사람 수 – 뒤에서 받는 사람 수': 6-3부터 1-8까지, 레백·센백·라백은 블로킹하지 않아요), ③ <b>상대 공격</b>(레프트·앞차·백차·라이트·B속공·시간차·A속공·백A속공)을 고르고 <b>▶ 조합 재생</b>을 누르면 서브부터 이어서 보여 줘요. <b>상대팀 공격</b>을 골랐으면 ① 우리 서브(센터백이 끝선 뒤에서 서브해요. 블로킹 대형의 블로킹 인원은 처음부터 자기 자리에서 네트 쪽으로 곧장 나간 네트 앞에 서 있다가, ② 상대 공격 방향에 맞춰 블로킹 자리로 옮겨요) → 상대 리시브 → ② 상대 공격·블로킹 순서로, 리시브 대형은 쓰지 않아요. <b>우리팀 공격</b>을 골랐으면 ① 상대 서브·우리 리시브 대형 → ② 우리 공격·커버 순서예요. ③ 공격은 <b>공격 과정</b> 탭(좁은 화면은 공격 상황 편집 카드) 맨 위 <b>공격 상황</b>의 <b>고치는 공격</b> 목록(▾)에서 <b>상대팀 공격</b>(서브 포함)이나 <b>우리팀 공격</b>을 골라요. 상대 공격은 고른 리시브·블로킹 대형으로 바로 재생되고, 우리 공격은 커버 장면이 재생돼요. 아래 공격 설정(공격하는 선수·페이크 선수)도 고른 팀에 맞춰 바뀌고 팀 이름표가 붙어요. 그 아래 <b>공격 동작</b>에서 공격자 위치·템포와 <b>공격하는 선수</b>(왼쪽)·<b>페이크 선수</b>(오른쪽)를 고쳐 보면 돼요. 상대 공격도 누가 때릴지 바꿀 수 있어요. 두 칸 모두 <b>A 옆 백A</b>를 고르면 속공수(A)가 백A 자리에서 때리거나 페이크해요. 레백·센백·라백은 두 칸 모두 목록에 없어요. 시작 위치를 고르면 ① 서브 리시브 장면, 도착 위치를 고르면 ② 블로킹 장면이 나오고, <b>조합 끄기</b>를 누르면 원래 대형으로 돌아가요. 자리를 바꾸려면 편집 단추(PC·휴대폰 가로는 <b>대형 고르기·저장</b> 탭의 코트 위 단추 줄, 좁은 화면은 코트 아래 재생 카드)에서 <b>시작 위치</b>(① 리시브 자리)나 <b>도착 위치</b>(② 블로킹·수비 자리) 단추 안의 <b>우리팀</b>·<b>상대팀</b>을 눌러 옮길 팀을 고르고 그 팀 점을 끌어요(고르지 않은 팀 점은 흐려지고 움직이지 않아요. 상대 공격수·페이크 공격수의 도착은 공격 과정이 정해요). PC의 <b>공격 과정</b> 탭에는 ▶ 재생·⟲ 되돌리기만 있어요. 공격을 끝까지 정한 뒤 <b>대형 고르기·저장</b>으로 넘어가 조합표로 대형을 고르고 자리를 맞춰 저장해요. 네트 앞 블로킹 칸에 놓은 선수가 블로커가 되고, 뒤에서 받는 선수도 원하는 자리로 옮겨요. 시간차처럼 페이크가 있는 공격에서는 블로커가 네트 앞 줄에 선 채로 페이크 쪽으로 옆걸음했다가 진짜 공격 쪽으로 고쳐 가요(뒤쪽 수비 자리로 내려가지 않아요). <b>고친 자리는 그 대형의 기본값</b>으로 남아(칩에 '고침' 표시) 다음에 골라도 그대로예요. 블로킹 자리는 블로킹 대형과 상대 공격마다 따로 남고, 편집 단추 줄 끝의 <b>초기화</b>를 누르면 지금 고른 편집(시작 위치·도착 위치)의 점이 처음 자리로 돌아가요. 페이크가 있는 공격의 도착 위치에서는 단추 줄 아래 <b>최종 도착 위치 / 반응(페이크) 위치</b>를 골라 고쳐요. 보관함 대형은 저장할 때만 바뀌고, 보관함에서 대형을 불러오거나 코트 위 제목에서 상황을 바꾸면 조합이 꺼져요. PC의 <b>조합표</b>는 리시브 × 블로킹 칸을 눌러 바로 재생하고, 이 기기에서 한 번 재생해 본 조합에 ✓를 달아요. <b>조합 저장</b>에서 '파일 선택 후 내용입력' 칸을 눌러 📂 대형 보관함 폴더를 고르고(<b>+ 새 폴더 만들기</b>도 돼요, 고르지 않으면 '대형 조합' 폴더) 이름을 넣어 저장하면 '이름 · ① 서브 리시브'와 '이름 · ② (공격) 블로킹' 대형 2개로 저장돼요(블로킹 대형은 도착 위치까지). 그 폴더에 같은 이름이 있으면 <b>💾 덮어쓰기</b>, 없으면 <b>💾 새로 저장</b>이에요. 공격자 위치·템포·공격 선수·페이크는 같은 <b>상황별 대형</b> 탭 아래 <b>공격 상황 편집</b>에서 고쳐요. 대형 자리는 9인제에서 널리 쓰는 모양을 바탕으로 한 출발점이니, 불러와서 팀에 맞게 고쳐 써요.</li>
           <li><b>📂 대형 보관함</b>: 맨 위 폴더 칸 하나가 <b>불러올 목록이자 저장할 곳</b>이에요. 폴더를 고르면 그 폴더의 대형이 버튼으로 나오고, 누르면 바로 코트에 불러와요(지금 코트의 대형은 테두리로 표시돼요). 대형 버튼은 <b>상대가 공격할 때(우리 수비)</b>·<b>우리가 공격할 때(커버)</b>로 나뉘어 보여요. 🔍 찾기 칸에 적으면 모든 폴더에서 대형·폴더 이름으로 찾아요. 폴더 이름 바꾸기·복사·삭제와 💡 폴더 이름 Tip은 폴더 칸 옆 <b>⋯ 폴더</b>에 있고, 새 폴더는 폴더 칸 맨 아래 <b>+ 새 폴더 만들기</b>로 만들어요. 불러온 대형은 목록 아래에서 <b>✏️ 이름</b>을 바꾸거나 <b>🗑️ 삭제</b>해요. 공격 옵션(레프트·A속공 등)이나 공격 상황을 바꿔도 지금 고른 폴더를 그대로 지켜요: 그 폴더에 그 상황 대형이 있으면 그것을 불러오고, 없으면 지금 대형을 그대로 둬요(기본 대형 폴더일 때만 기본 대형으로 바뀌어요). 맨 아래 저장 줄은 위 <b>공격 옵션 목록</b>에서 이름을 고르거나(+ 새 공격 옵션 추가로 목록에 넣을 수 있어요) 칸에 적어요. 이름이 불러온 대형과 같으면 <b>💾 덮어쓰기</b>, 다르면 <b>💾 새로 저장</b>이 되고, <b>➕ 새 이름으로</b>는 불러온 대형은 그대로 두고 하나 더 저장해요. 도트를 고치면 '● 고쳤어요'가 뜨고, 저장하지 않고 다른 대형을 누르면 한 번 물어봐요. 대형 조합은 <b>대형 고르기·저장</b> 탭의 <b>조합 저장</b>에서, 불러온 대형은 여기 저장 줄에서 저장해요.</li>
-          <li>처음 쓰는 사람(코드 없이 계속하기·새 코드 만들기)은 <b>기본 대형(3인블로킹 기준)</b> 폴더의 대형 12가지로 시작해요. 고쳐서 저장하면 그 방에서는 내 대형이 기준이 되고, 이미 대형을 저장해 둔 방은 그대로예요.</li>
+          <li>처음 쓰는 사람(이 기기 저장으로 바로 시작)은 <b>기본 대형(3인블로킹 기준)</b> 폴더의 대형 12가지로 시작해요. 고쳐서 저장하면 그 방에서는 내 대형이 기준이 되고, 이미 대형을 저장해 둔 방은 그대로예요.</li>
           <li><b>기본 시작 대형</b>: 기본 대형 폴더의 12가지 상황은 모두 같은 자리에서 출발해요. 실제 경기에서 서브가 들어가고 공이 세터에게 가기 전 양 팀이 서 있는 자리예요(서브 상황은 서버만 끝선에서 시작해요). 공격 옵션을 고르면 이 자리에서 공격이 펼쳐지니, 도착 위치만 조금씩 고치면 돼요. 내가 따로 저장한 폴더의 대형은 바뀌지 않아요. 시작 위치를 고르고 <b>초기화</b>를 누르면 이 자리로 돌아와요.</li>
           <li>이동 동선·착지 이동선·커버리지·블로킹 범위는 항상 코트에 함께 표시돼요. <b>공 진행 방향</b>은 흰 화살표와 과녁(◎)으로 노린 착지 자리까지 그려요. 공이 블로커 손에 걸리면 네트에서 화살표가 끊기고, <b>빨간 막대·빨간 화살표</b>(🚫 블로킹에 막힘, 공격한 팀 쪽으로 튕김) 또는 <b>연두 화살표</b>(↪ 블로킹 맞고 빗겨나감, 손 바깥쪽으로 꺾임)로 결과를 보여줘요. 원래 노린 자리는 흐린 점선과 ✕로 남아요. 블로커가 두 명 이상 걸리면 막히고, 한 명만 걸리면 빗겨나가요. 선수별 수비 범위(파란 부채꼴)는 늘 보이고, 도트와 함께 시작 위치에서 도착 위치로 움직여요.</li>
           <li>블로킹 인원은 네트 앞 블로킹 존에 놓인 도트 수로 판단해요. 대형 조합에서 블로킹 대형(예: 5-4)을 고르면 그 수만큼 네트 앞에 자동으로 세워요.</li>
@@ -4052,7 +4056,7 @@
           <li>도트 크기는 실제 9인제 코트(21m×10.5m) 비율에 맞춰져 있어요. 포지션 아래 칸에 이름을 적으면 도트에 이름이 보여요.</li>
           <li>여러 사람이 동시에 편집하면 서로의 변경이 바로 보이지 않아요. 저장한 뒤 새로고침하면 반영돼요.</li>
           <li>오른쪽 위 🏐 기본 / 🌿 눈 보호로 화면 모드를 고를 수 있고, 이 설명은 ❓ 기능 설명으로 언제든 다시 볼 수 있어요.</li>
-          <li>"코드 없이 계속하기"로 들어오면 이 기기의 이 브라우저에만 저장되고 다른 사람과 공유되지 않아요. 브라우저 기록을 지우면 함께 사라져요.</li>
+          <li>기록은 이 기기의 이 브라우저에만 저장되고 다른 사람과 공유되지 않아요. 브라우저 기록을 지우면 함께 사라지니 ⚙️ 설정의 💾 백업 파일 받기로 받아 두세요.</li>
           <li><b>휴대폰은 가로 화면으로만</b> 써요: 세로로 들면 '가로로 돌려 주세요' 안내만 나오고, 가로로 돌리면 PC와 같은 배치(위 메뉴줄, 왼쪽 코트, 오른쪽 편집 칸)를 화면 너비에 맞춰 줄여 보여 줘요. 글자가 작으면 두 손가락으로 벌려 키우고, 화면이 돌아가지 않으면 휴대폰의 자동 회전(회전 잠금)을 확인해요. 안드로이드는 안내 화면의 <b>전체 화면 가로로 열기</b>로 가로를 고정할 수 있어요. 태블릿은 세로·가로 모두 그대로 써요.</li>
           <li>앱처럼 쓰려면: PC 크롬은 오른쪽 위 ⋮ → <b>저장 및 공유 → 바로가기 만들기</b>("창으로 열기" 체크), 휴대폰은 <b>홈 화면에 추가</b>를 누르면 배구공 9 아이콘으로 바로 열 수 있어요.</li>
         </ul></div>
@@ -4117,6 +4121,9 @@
         <button class="btn gd-more-btn" type="button">⚠️ 참고사항 더 보기 ▾</button>
         <div class="gd-more" style="display:none;">
         <div class="guide-note-box">⚠️ <b>참고</b><ul>
+          <li>새로 쓰는 분은 코드 없이 이 기기에 저장해요. 아래 가입 링크·구성원·비밀번호·활동 로그는 <b>예전에 만든 팀 코드 방</b>에서만 써요(새 팀 코드는 더 만들지 않아요).</li>
+          <li>이 기기 기록은 브라우저 기록(사이트 데이터)을 지우거나 기기를 바꾸면 사라져요. <b>💾 백업 파일 받기</b>로 받은 파일만 되살릴 수 있으니 경기를 마치면 받아 두세요. 파일에는 선수 이름도 들어 있어요.</li>
+          <li>한 번 연 뒤에는 인터넷이 끊겨도 앱을 다시 열고 기록할 수 있어요(팀 누적 분석 그래프는 한 번 이상 열어 본 기기에서만 오프라인으로 보여요).</li>
           <li>구성원은 자기 권한을 스스로 바꿀 수 없어요(개설자만 가능해요).</li>
           <li>비밀번호는 되돌릴 수 없는 암호(해시)로만 저장돼서, 설정 화면에서도 지금 비밀번호를 보여줄 수 없어요. 바꿀 때만 새 비밀번호를 적고 <b>변경</b>을 눌러요. 조회 비밀번호를 잊었다면 새로 정해서 다시 알려주세요.</li>
           <li>개설자 비밀번호를 잊었다면 입장 화면 <b>코드로 입장</b> 아래 <b>개설자 비밀번호를 잊었어요</b>에서 복구 코드를 넣고 새로 정해요. 한 번 쓴 복구 코드는 새것으로 바뀌어요. 예전에 만든 코드라 복구 코드가 없거나 기억하기 쉬운 값으로 바꾸고 싶다면 설정의 <b>새 복구 코드</b> 칸에 직접 적고(영문·숫자 8자 이상, 비우면 자동 12자리) <b>변경</b>을 눌러요. 복구 코드까지 잃어버리면 되찾을 수 없어요.</li>
@@ -5183,7 +5190,30 @@
 <div id="settingsCol" class="mode-hidden">
   <div class="card" id="settingsCard">
     <h2>설정</h2>
-    <div class="field-note" style="margin-top:0;">현재 코드: <b id="settingsCodeLabel">-</b> · <span id="settingsRoleLabel">-</span></div>
+    <div class="field-note" style="margin-top:0;"><span class="only-room">현재 코드: </span><b id="settingsCodeLabel">-</b> · <span id="settingsRoleLabel">-</span></div>
+
+    <div class="fgroup" id="localSaveGroup">
+      <div class="fgroup-head"><span class="fg-ic">💾</span><span class="fg-title">이 기기 저장 · 백업 파일</span><span class="fg-sub only-local">기록·대형·분석은 이 기기 브라우저에 저장돼요(서버에 안 올라가요)</span><span class="fg-sub only-room">이 방의 대형·경기 폴더를 파일 하나로 받아요</span></div>
+      <div class="bk-info" id="backupInfo"></div>
+      <div class="btn-row" style="margin-bottom:0;">
+        <button class="btn primary" id="btnBackupExport" type="button">💾 백업 파일 받기</button>
+        <button class="btn" id="btnBackupImport" type="button">📂 백업 파일 불러오기</button>
+        <button class="btn" id="btnBackupUndo" type="button" style="display:none;">↩ 불러오기 전으로 되돌리기</button>
+        <input type="file" id="backupFileInput" accept=".json,application/json" hidden>
+      </div>
+      <details class="note-more"><summary>자세히</summary><div class="field-note">백업 파일(.json) 하나에 모든 경기 폴더·기록·대형·포지션·선수 이름이 들어가요. 브라우저 기록(사이트 데이터)을 지우거나 기기를 바꾸면 이 기기 기록이 사라지니, 경기를 마치면 백업 파일을 받아 두세요. 마지막으로 받은 지 7일이 지나면 화면 아래에 알려 드려요. 다른 기기·브라우저에서는 <b>📂 백업 파일 불러오기</b>로 같은 기록을 열어요(그 기기의 지금 기록은 파일 내용으로 바뀌고, 바로 전 기록은 한 번 되돌릴 수 있어요). 아이폰·아이패드는 사파리를 오래 안 쓰면 저장 내용을 지울 수 있어서, 공유 단추의 <b>홈 화면에 추가</b>로 설치해 쓰면 더 안전해요. 파일에는 선수 이름이 들어 있으니 아무에게나 보내지 말아 주세요.</div></details>
+    </div>
+
+    <div class="fgroup" id="aboutGroup">
+      <div class="fgroup-head"><span class="fg-ic">🏐</span><span class="fg-title">이 프로그램</span></div>
+      <div class="btn-row" style="margin-bottom:0;">
+        <button class="btn" id="btnSetMission" type="button">이 프로그램을 만든 마음</button>
+        <button class="btn" id="btnSetIntro" type="button">무엇을 할 수 있나요?</button>
+        <a class="btn" href="https://yangssaem.com/privacy/#volley" target="_blank" rel="noopener noreferrer">개인정보 안내</a>
+        <a class="btn only-local" id="btnOldRoom" href="?login=1">예전 팀 코드로 들어가기</a>
+      </div>
+      <div class="field-note only-local-block" style="margin-top:6px;">예전에 팀 코드(방)를 만들어 쓰던 분만 눌러요. 새로 쓰는 분은 코드가 필요 없어요.</div>
+    </div>
 
     <div class="settings-columns">
       <div id="settingsLeftCol" class="settings-col">
@@ -5236,7 +5266,7 @@
         </div>
         <div class="fgroup fgroup-danger" id="settingsDangerGroup">
         <div class="btn-row">
-          <button class="btn" id="btnLogoutRoom">다른 코드로 전환</button>
+          <button class="btn" id="btnLogoutRoom">방 나가기 (이 기기 기록으로)</button>
           <button class="btn" id="btnDeleteRoom" style="background:#D92D4A; border-color:#D92D4A; color:#fff; display:none;">이 코드 삭제</button>
         </div>
         </div>
@@ -8795,14 +8825,14 @@
   (async function checkStorageOnce(){
     const warnEl = document.getElementById('storageWarning');
     if(!storageOk){
-      warnEl.textContent = '아직 코드 저장 기능은 서버 연결 준비 중이에요. 지금 바로 쓰시려면 "코드 없이 계속하기"를 이용해주세요.';
+      warnEl.textContent = '아직 코드 저장 기능은 서버 연결 준비 중이에요. 지금 바로 쓰시려면 "코드 없이 이 기기 기록으로 쓰기"를 눌러 주세요.';
       warnEl.style.display='block';
       return;
     }
     try{
       await Store.ensureSignedIn(); // 이 기기의 익명 로그인(이름·이메일 없음)
     }catch(err){
-      warnEl.textContent = '서버에 연결하지 못했어요 (' + errText(err) + '). 지금 바로 쓰시려면 "코드 없이 계속하기"를 이용해주세요.';
+      warnEl.textContent = '서버에 연결하지 못했어요 (' + errText(err) + '). 지금 바로 쓰시려면 "코드 없이 이 기기 기록으로 쓰기"를 눌러 주세요.';
       warnEl.style.display='block';
     }
   })();
@@ -8817,15 +8847,17 @@
     let lastCode = null;
     try{ lastCode = localStorage.getItem(LAST_CODE_KEY); }catch(err){ return; }
     if(!lastCode) return;
+    if(params.get('login')) return; // 설정의 '예전 팀 코드로 들어가기'는 입장 화면을 보여요
     const statusEl = document.getElementById('autoRejoinStatus');
     statusEl.textContent = `이 기기에 저장된 코드(${lastCode})로 자동 입장 중...`;
     statusEl.style.display='block';
     try{
       const r = await Store.rejoin(lastCode);
-      if(!r.ok){ forgetDevice(lastCode); statusEl.style.display='none'; return; } // 구성원에서 빠졌거나 새 보안 방식으로 다시 입장해야 해요
+      if(!r.ok){ forgetDevice(lastCode); statusEl.style.display='none'; startLocalMode('예전 팀 코드 방에 다시 들어가지 못해서 이 기기 기록으로 열었어요. 방에 들어가려면 ⚙️ 설정의 예전 팀 코드로 들어가기를 눌러요.'); return; } // 구성원에서 빠졌거나 새 보안 방식으로 다시 입장해야 해요
       enterApp(r.code, r.role, r.data && r.data.state, r.member.id, {member:r.member, data:r.data});
     }catch(err){
       statusEl.style.display='none';
+      startLocalMode('예전 팀 코드 방에 연결하지 못해서 이 기기 기록으로 열었어요. 인터넷이 되면 ⚙️ 설정의 예전 팀 코드로 들어가기를 눌러요.');
     }
   })();
 
@@ -8847,24 +8879,76 @@
   // the separate, easy-to-miss "변경사항 저장" button actually wrote to the server.
   let autoSaveTimer = null;
   const ACTIVITY_LOG_MAX = 30;
-  // 코드 없이 쓰는 모드: 서버 대신 이 브라우저(localStorage)에 저장해요. 새로고침하거나 다시 들어와도 그대로 남아요.
+  // 코드 없이 쓰는 모드(2026-12-23부터 기본): 서버 대신 이 기기 브라우저에 저장해요. 새로고침하거나 다시 들어와도 그대로 남아요.
+  // 본본은 IndexedDB(vt-local/kv 'state')이고, 옮기는 동안(계획서 1~4단계) localStorage 'vt:local-state'에도 같은 사본을 남겨요.
+  // 둘 다 {v, savedAt, state}이고, 불러올 때는 savedAt이 더 늦은 쪽을 써요. 화면을 떠날 때도 localStorage에는 바로 써져서 마지막 수정이 남아요.
   // 공유받은 대형 보기·조회 링크(둘 다 코드 없음)는 남의 자료라서 이 기기 저장소를 덮어쓰지 않게 따로 막아요.
   const LOCAL_STATE_KEY = 'vt:local-state';
-  let localSaveTimer = null;
-  function saveLocalState(){
-    const statusEl = document.getElementById('autoSaveStatus');
-    try{
-      localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify({v:1, savedAt: Date.now(), state: serializeRoomState()}));
-      if(statusEl) statusEl.textContent = '✓ 이 기기에 저장됨 (' + new Date().toLocaleTimeString('ko-KR') + ')';
-      if(window.onRoomSaveResult) window.onRoomSaveResult(true);
-    }catch(err){
-      const msg = '이 기기에 저장하지 못했어요. 브라우저 저장 공간이 가득 찼거나 시크릿 창일 수 있어요. 기록은 📊 기록 내보내기로 받아 두세요.';
-      if(statusEl) statusEl.textContent = msg;
-      if(window.onRoomSaveResult) window.onRoomSaveResult(false, msg);
+  const LocalDB = (function(){
+    let dbp = null;
+    function open(){
+      if(dbp) return dbp;
+      dbp = new Promise((ok, no)=>{
+        try{
+          const rq = indexedDB.open('vt-local', 1);
+          rq.onupgradeneeded = ()=>{ rq.result.createObjectStore('kv'); };
+          rq.onsuccess = ()=>ok(rq.result);
+          rq.onerror = ()=>no(rq.error);
+          rq.onblocked = ()=>no(new Error('blocked'));
+        }catch(err){ no(err); }
+      });
+      dbp.catch(()=>{ dbp = null; });
+      return dbp;
     }
+    function run(mode, fn){
+      return open().then(db=>new Promise((ok, no)=>{
+        const tx = db.transaction('kv', mode); const st = tx.objectStore('kv');
+        let out; const rq = fn(st); if(rq) rq.onsuccess = ()=>{ out = rq.result; };
+        tx.oncomplete = ()=>ok(out); tx.onerror = ()=>no(tx.error); tx.onabort = ()=>no(tx.error || new Error('abort'));
+      }));
+    }
+    return {
+      get: k => run('readonly', st=>st.get(k)),
+      set: (k, v) => run('readwrite', st=>st.put(v, k)),
+      del: k => run('readwrite', st=>st.delete(k))
+    };
+  })();
+  window.VTLocalDB = LocalDB;
+  const parseRec = raw => { try{ const j = typeof raw==='string' ? JSON.parse(raw) : raw; return (j && j.state) ? j : null; }catch(err){ return null; } };
+  let localSaveTimer = null;
+  let localSaveBlocked = false; // 백업 파일을 불러와 새로고침하는 동안에는 화면의 예전 내용으로 덮어쓰지 않아요
+  let lastLocalSavedAt = 0;
+  function saveLocalState(){
+    if(localSaveBlocked) return;
+    const statusEl = document.getElementById('autoSaveStatus');
+    const savedAt = Date.now();
+    let json;
+    try{ json = JSON.stringify({v:1, savedAt, state: serializeRoomState()}); }
+    catch(err){ if(statusEl) statusEl.textContent = '이 기기에 저장하지 못했어요(' + (err && err.message || err) + ').'; return; }
+    let lsOk = false;
+    try{ localStorage.setItem(LOCAL_STATE_KEY, json); lsOk = true; }catch(err){}
+    const done = ok => {
+      if(ok){
+        lastLocalSavedAt = savedAt;
+        if(statusEl) statusEl.textContent = '✓ 이 기기에 저장됨 (' + new Date(savedAt).toLocaleTimeString('ko-KR') + ')';
+        if(window.onRoomSaveResult) window.onRoomSaveResult(true);
+      }else{
+        const msg = '이 기기에 저장하지 못했어요. 브라우저 저장 공간이 가득 찼거나 시크릿 창일 수 있어요. ⚙️ 설정의 💾 백업 파일 받기로 기록을 받아 두세요.';
+        if(statusEl) statusEl.textContent = msg;
+        if(window.onRoomSaveResult) window.onRoomSaveResult(false, msg);
+      }
+    };
+    LocalDB.set('state', json).then(()=>done(true), ()=>done(lsOk));
   }
-  function loadLocalState(){
-    try{ const raw = localStorage.getItem(LOCAL_STATE_KEY); const j = raw ? JSON.parse(raw) : null; return (j && j.state) || null; }catch(err){ return null; }
+  async function loadLocalStateAsync(){
+    let fromLs = null, fromDb = null;
+    try{ fromLs = parseRec(localStorage.getItem(LOCAL_STATE_KEY)); }catch(err){}
+    try{ fromDb = parseRec(await LocalDB.get('state')); }catch(err){}
+    const pick = (fromDb && (!fromLs || (fromDb.savedAt||0) >= (fromLs.savedAt||0))) ? fromDb : fromLs;
+    if(pick) lastLocalSavedAt = pick.savedAt || 0;
+    // localStorage에만 있던 예전 기록은 IndexedDB에도 옮겨 둬요
+    if(pick && pick===fromLs && fromLs) LocalDB.set('state', JSON.stringify(fromLs)).catch(()=>{});
+    return pick ? pick.state : null;
   }
   function flushLocalSave(){ if(localSaveTimer){ clearTimeout(localSaveTimer); localSaveTimer = null; saveLocalState(); } }
   window.addEventListener('pagehide', flushLocalSave);
@@ -9017,18 +9101,23 @@
     document.getElementById('loginOverlay').style.display='none';
     { const mm=document.getElementById('missionModal'); if(mm) mm.style.display='none'; }
     document.querySelector('.app').style.display='block';
-    document.getElementById('settingsCodeLabel').textContent = code || '(로컬)';
-    document.getElementById('topCodeLabel').textContent = code || (window.__guestShareView ? '조회 링크' : '로컬');
+    const localMode = !code && !!window.__localMode;
+    document.getElementById('settingsCodeLabel').textContent = code || (localMode ? '이 기기 저장' : '(로컬)');
+    document.getElementById('topCodeLabel').textContent = code || (window.__guestShareView ? '조회 링크' : '이 기기');
+    if(localMode){ const pill = document.getElementById('topCodePill'); if(pill) pill.firstChild.textContent = '저장: '; }
     const roleLabels = {creator:'개설자', editor:'수정 권한(구성원)', view:'조회 전용'};
-    document.getElementById('settingsRoleLabel').textContent = roleLabels[level] || '로컬 전용(공유 안 됨)';
+    document.getElementById('settingsRoleLabel').textContent = roleLabels[level] || (localMode ? '기록은 이 기기에만 있어요(다른 사람과 같이 고치지 않아요)' : '로컬 전용(공유 안 됨)');
     myDisplayName = (opts.member && opts.member.name) || ((level==='creator') ? '개설자' : null);
     document.getElementById('btnDeleteRoom').style.display = (level==='creator') ? 'inline-block' : 'none';
-    document.getElementById('btnModeSettings').style.display = (level==='creator'||level==='editor') && code ? 'inline-block' : 'none';
+    document.getElementById('btnModeSettings').style.display = ((level==='creator'||level==='editor') && code) || localMode ? 'inline-block' : 'none';
+    document.getElementById('settingsManageGroup').style.display = code ? '' : 'none';
+    document.getElementById('localSaveGroup').style.display = (localMode || ((level==='creator'||level==='editor') && code)) ? '' : 'none';
+    document.getElementById('btnBackupImport').style.display = localMode ? '' : 'none';
     document.getElementById('settingsLeftCol').style.display = (level==='creator') ? 'block' : 'none';
     document.getElementById('btnOpenActivity').style.display = (level==='creator'||level==='editor') ? '' : 'none';
     document.getElementById('btnOpenMembers').style.display = (level==='creator') ? '' : 'none';
     document.getElementById('settingsDangerGroup').style.display = (level==='creator') ? '' : 'none';
-    document.getElementById('btnLocalExit').style.display = (!code) ? 'inline-block' : 'none';
+    document.getElementById('btnLocalExit').style.display = (!code && !localMode) ? 'inline-block' : 'none';
     if(!code){
       document.getElementById('btnShareLink').style.display='none';
       document.getElementById('btnSaveRoom').style.display='none';
@@ -9048,6 +9137,7 @@
     renderPosGrid(); renderOppPosGrid(); updateDotLabels(); renderPresets();
     updateTexts(); render();
     if(window.maybeAutoShowFeatureGuide) window.maybeAutoShowFeatureGuide();
+    try{ refreshBackupInfo(); }catch(err){}
   }
 
   // 설정의 구성원 관리·활동 로그는 단추를 누르면 따로 창으로 열어요.
@@ -9317,14 +9407,163 @@
   document.getElementById('btnShowMission').addEventListener('click', openMission);
   (function(){
     let hide=false; try{ hide = localStorage.getItem(MISSION_KEY)==='1'; }catch(e){}
-    // 자동 입장·조회 링크로 바로 들어가면 로그인 화면이 없으니 띄우지 않아요
-    if(!hide && document.getElementById('loginOverlay').style.display!=='none') openMission();
+    // 자동 입장·조회 링크로 바로 들어가면 로그인 화면이 없으니 띄우지 않아요. 이 기기 저장으로 바로 열면 startLocalMode가 띄워요.
+    const p = urlParams();
+    if(!hide && (p.get('code') || p.get('login')) && document.getElementById('loginOverlay').style.display!=='none') openMission();
   })();
 
-  document.getElementById('btnSkipLogin').addEventListener('click', ()=>{
+  // ---------- 이 기기 저장으로 바로 시작(2026-12-23, 계획서 1단계) ----------
+  // 공유 링크(?share=·#vshare=)·가입 링크(?code=)·'예전 팀 코드로 들어가기'(?login=1)·자동 입장할 방이 없으면 입장 화면 없이 바로 열어요.
+  const BACKUP_AT_KEY = 'vt:backup-at', LOCAL_SINCE_KEY = 'vt:local-since', BACKUP_SNOOZE_KEY = 'vt:backup-snooze';
+  const DAY_MS = 864e5;
+  let localStarted = false, storagePersisted = null;
+  async function startLocalMode(note){
+    if(localStarted || roomCode) return;
+    localStarted = true;
     window.__localMode = true;
-    enterApp(null, null, loadLocalState());
+    let st = null; try{ st = await loadLocalStateAsync(); }catch(err){}
+    enterApp(null, null, st);
+    try{ if(!localStorage.getItem(LOCAL_SINCE_KEY)) localStorage.setItem(LOCAL_SINCE_KEY, String(Date.now())); }catch(err){}
+    requestPersist();
+    let hide = false; try{ hide = localStorage.getItem(MISSION_KEY)==='1'; }catch(e){}
+    if(!hide) openMission(); // 처음 온 기기는 '이 프로그램을 만든 마음'을 한 번 보여요
+    if(note && window.vtToast) window.vtToast(note, 7000);
+    LocalDB.get('prev').then(v=>{ document.getElementById('btnBackupUndo').style.display = v ? '' : 'none'; }).catch(()=>{});
+    setTimeout(maybeBackupReminder, 2500);
+  }
+  window.__startLocalMode = startLocalMode;
+  // 브라우저에 '이 사이트 저장 내용은 지우지 말아 달라'고 부탁해요(크롬은 설치·자주 쓴 사이트, 사파리는 홈 화면 앱에서 잘 받아 줘요)
+  async function requestPersist(){
+    try{
+      if(navigator.storage && navigator.storage.persist){
+        storagePersisted = await navigator.storage.persisted();
+        if(!storagePersisted) storagePersisted = await navigator.storage.persist();
+      }
+    }catch(err){}
+    refreshBackupInfo();
+  }
+  function lsNum(k){ try{ return Number(localStorage.getItem(k)) || 0; }catch(err){ return 0; } }
+  function fmtDay(t){ const d = new Date(t); return `${d.getMonth()+1}월 ${d.getDate()}일`; }
+  function daysAgo(t){ const n = Math.floor((Date.now() - t) / DAY_MS); return n<=0 ? '오늘' : n===1 ? '어제' : n + '일 전'; }
+  function hasLocalRecords(){
+    const vs = window.getVideoAnalysisState ? window.getVideoAnalysisState() : {};
+    return !!((vs.matchFolders||[]).length || (vs.records||[]).length);
+  }
+  function refreshBackupInfo(){
+    const el = document.getElementById('backupInfo'); if(!el) return;
+    const at = lsNum(BACKUP_AT_KEY);
+    const parts = [];
+    if(window.__localMode && !roomCode){
+      parts.push('저장 위치: <b>이 기기 브라우저</b>' + (lastLocalSavedAt ? ` · 마지막 저장 ${new Date(lastLocalSavedAt).toLocaleTimeString('ko-KR', {hour:'2-digit', minute:'2-digit'})}` : ''));
+      if(storagePersisted===true) parts.push('브라우저가 이 기록을 지우지 않고 <b>보관하기로 했어요</b>.');
+      else if(storagePersisted===false) parts.push('<span class="bk-warn">브라우저 저장 공간이 모자라면 지워질 수 있어요.</span> ' + (document.documentElement.classList.contains('ios') ? '홈 화면에 추가해 쓰고, ' : '') + '백업 파일을 받아 두세요.');
+    }
+    parts.push(at ? `마지막 백업 파일: <b>${fmtDay(at)}</b> (${daysAgo(at)})` : '마지막 백업 파일: <b>아직 없어요</b>');
+    el.innerHTML = parts.join('<br>');
+  }
+  function backupFileName(){
+    const d = new Date(); const p = n => String(n).padStart(2,'0');
+    return `배구기록_백업_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`;
+  }
+  async function exportBackup(){
+    if(!roomCode) flushLocalSave();
+    const payload = {app:'vt-volley9', kind:'backup', v:1, exportedAt: new Date().toISOString(), from: roomCode ? 'room' : 'device', state: serializeRoomState()};
+    const blob = new Blob([JSON.stringify(payload)], {type:'application/json'});
+    const name = backupFileName();
+    const mark = ()=>{ try{ localStorage.setItem(BACKUP_AT_KEY, String(Date.now())); }catch(err){} hideBackupNag(); refreshBackupInfo(); };
+    // 아이폰·아이패드는 내려받기 대신 공유 창(파일에 저장·카카오톡 등)으로 보내는 편이 확실해요
+    if(document.documentElement.classList.contains('ios') && navigator.canShare){
+      try{
+        const file = new File([blob], name, {type:'application/json'});
+        if(navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:name}); mark(); if(window.vtToast) window.vtToast('백업 파일을 보냈어요. 파일 앱이나 메일에 잘 보관해 두세요.'); return; }
+      }catch(err){ if(err && err.name==='AbortError') return; }
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url), 4000);
+    mark();
+    if(window.vtToast) window.vtToast(`'${name}' 파일을 받았어요. 내려받기 폴더에서 찾을 수 있어요.`);
+  }
+  async function writeLocalAndReload(rec, prevRec){
+    localSaveBlocked = true; clearTimeout(localSaveTimer); localSaveTimer = null;
+    try{
+      if(prevRec) await LocalDB.set('prev', JSON.stringify(prevRec));
+      const json = JSON.stringify(rec);
+      await LocalDB.set('state', json);
+      try{ localStorage.setItem(LOCAL_STATE_KEY, json); }catch(err){ try{ localStorage.removeItem(LOCAL_STATE_KEY); }catch(e){} }
+    }catch(err){
+      localSaveBlocked = false;
+      alert('이 기기에 저장하지 못했어요. 지금 기록은 그대로예요. (' + (err && err.message || err) + ')');
+      return;
+    }
+    location.reload();
+  }
+  function importBackupText(text){
+    let j = null; try{ j = JSON.parse(text); }catch(err){}
+    if(!j || j.app!=='vt-volley9' || j.kind!=='backup' || !j.state || typeof j.state!=='object'){
+      alert('이 앱의 💾 백업 파일 받기로 만든 파일(.json)이 아니에요. 경기 기록 CSV는 경기 분석(수동)의 📥 기록 불러오기로 열어요.');
+      return;
+    }
+    const va = j.state.videoAnalysis || {};
+    const folders = (va.matchFolders || []).length, forms = (j.state.presets || []).length;
+    const when = j.exportedAt ? new Date(j.exportedAt).toLocaleString('ko-KR', {year:'numeric', month:'long', day:'numeric', hour:'2-digit', minute:'2-digit'}) : '날짜 모름';
+    if(!confirm(`${when}에 받은 백업 파일이에요.\n경기 폴더 ${folders}개 · 저장한 대형 ${forms}개\n\n지금 이 기기의 기록을 이 파일 내용으로 바꿀까요?\n바꾸기 전 기록은 설정의 '↩ 불러오기 전으로 되돌리기'로 한 번 되돌릴 수 있어요.`)) return;
+    const prev = {v:1, savedAt: Date.now(), state: serializeRoomState()};
+    writeLocalAndReload({v:1, savedAt: Date.now(), state: j.state}, prev);
+  }
+  document.getElementById('btnBackupExport').addEventListener('click', exportBackup);
+  document.getElementById('btnBackupImport').addEventListener('click', ()=>{ if(roomCode) return; document.getElementById('backupFileInput').click(); });
+  document.getElementById('backupFileInput').addEventListener('change', e=>{
+    const f = e.target.files && e.target.files[0]; if(!f) return;
+    const reader = new FileReader();
+    reader.onload = ()=>{ importBackupText(String(reader.result || '')); e.target.value = ''; };
+    reader.onerror = ()=>{ alert('파일을 읽지 못했어요.'); e.target.value = ''; };
+    reader.readAsText(f, 'utf-8');
   });
+  document.getElementById('btnBackupUndo').addEventListener('click', async ()=>{
+    if(roomCode) return;
+    let prev = null; try{ prev = parseRec(await LocalDB.get('prev')); }catch(err){}
+    if(!prev){ alert('되돌릴 기록이 없어요.'); return; }
+    if(!confirm('백업 파일을 불러오기 바로 전 기록으로 되돌릴까요?\n지금 기록은 다시 한 번 되돌릴 수 있게 남겨 둬요.')) return;
+    writeLocalAndReload({v:1, savedAt: Date.now(), state: prev.state}, {v:1, savedAt: Date.now(), state: serializeRoomState()});
+  });
+  // 마지막 백업 파일(없으면 이 기기에서 처음 쓴 날)부터 7일이 지나면 화면 아래에 작게 알려요. '나중에'는 하루 뒤 다시.
+  function hideBackupNag(){ const n = document.getElementById('backupNag'); if(n) n.remove(); }
+  function maybeBackupReminder(){
+    if(!window.__localMode || roomCode || window.__guestShareView || !hasLocalRecords()) return;
+    const base = lsNum(BACKUP_AT_KEY) || lsNum(LOCAL_SINCE_KEY);
+    if(!base || Date.now() - base < 7 * DAY_MS || Date.now() < lsNum(BACKUP_SNOOZE_KEY)) return;
+    if(document.getElementById('backupNag')) return;
+    const mm = document.getElementById('missionModal'); if(mm && mm.style.display==='flex'){ setTimeout(maybeBackupReminder, 4000); return; } // 처음 안내창이 떠 있으면 닫은 뒤에
+    const n = document.createElement('div'); n.id = 'backupNag'; n.setAttribute('role', 'status');
+    n.innerHTML = `<span class="bn-t">💾 ${lsNum(BACKUP_AT_KEY) ? '마지막 백업 파일을 받은 지 ' + Math.floor((Date.now()-base)/DAY_MS) + '일이 지났어요' : '아직 백업 파일을 받지 않았어요'}. 기록은 이 기기에만 있으니 파일로 받아 두세요.</span><button class="btn primary" type="button" data-bn="go">지금 받기</button><button class="btn" type="button" data-bn="later">나중에</button>`;
+    n.addEventListener('click', e=>{
+      const b = e.target.closest('[data-bn]'); if(!b) return;
+      if(b.dataset.bn==='go') exportBackup();
+      else { try{ localStorage.setItem(BACKUP_SNOOZE_KEY, String(Date.now() + DAY_MS)); }catch(err){} hideBackupNag(); }
+    });
+    document.body.appendChild(n);
+  }
+  document.getElementById('btnSetMission').addEventListener('click', openMission);
+  document.getElementById('btnSetIntro').addEventListener('click', ()=>{ document.getElementById('introModal').style.display='flex'; });
+
+  document.getElementById('btnSkipLogin').addEventListener('click', ()=>{
+    location.href = location.pathname;
+  });
+  // 입장 화면은 예전 팀 코드로 들어올 때만 써요(새 코드 만들기는 닫았어요)
+  (function(){
+    const createBtn = document.querySelector('#loginModeSeg [data-mode="create"]');
+    if(createBtn) createBtn.style.display = 'none';
+    document.querySelectorAll('#loginModeSeg button').forEach(b=>b.classList.toggle('active', b.dataset.mode==='enter'));
+    document.getElementById('createPane').style.display = 'none';
+    document.getElementById('enterPane').style.display = 'block';
+    const p = urlParams();
+    if(p.get('code') || p.get('share') || p.get('login') || location.hash.startsWith('#vshare=')) return;
+    let last = null; try{ last = localStorage.getItem(LAST_CODE_KEY); }catch(err){}
+    if(last && storageOk) return; // 위의 tryAutoRejoin이 방으로 다시 들어가고, 안 되면 이 기기 기록으로 열어요
+    startLocalMode(last ? '예전 팀 코드 방에 연결하지 못해서 이 기기 기록으로 열었어요.' : '');
+  })();
 
   document.getElementById('btnShowIntro').addEventListener('click', ()=>{
     document.getElementById('introModal').style.display='flex';
@@ -9614,7 +9853,15 @@
         script:[ {click:'.k-t1', then:(el,sc)=>{ el.classList.add('on'); sc.querySelector('.k-res').style.display='flex'; }}, {wait:2200} ] }
     ],
     settings: [
-      { title:'가입 링크를 공유해요',
+      { title:'기록은 이 기기에 저장돼요',
+        text:'코드·비밀번호 없이 바로 시작해요. 대형·경기 기록·분석은 <b>이 기기 브라우저</b>에 저장되고 서버에는 올라가지 않아요. 경기를 마치면 설정의 <b>💾 백업 파일 받기</b>로 파일 하나에 모두 받아 두세요. 마지막으로 받은 지 7일이 지나면 화면 아래에 알려 드려요.',
+        scene:`<div class="mk-card"><div class="mk-h">이 기기 저장 · 백업 파일</div><div class="mk-row"><span class="mk-btn big k-bk">💾 백업 파일 받기</span><span class="mk-btn">📂 백업 파일 불러오기</span></div></div><div class="mk-toast k-toast">배구기록_백업 파일을 받았어요</div>`,
+        script:[ {click:'.k-bk', then:(el,sc)=>sc.querySelector('.k-toast').classList.add('show')}, {wait:1800} ] },
+      { title:'다른 기기에서는 백업 파일을 불러와요',
+        text:'휴대폰·다른 PC에서 <b>📂 백업 파일 불러오기</b>로 받은 파일을 고르면 같은 기록이 보여요. 그 기기의 지금 기록은 파일 내용으로 바뀌고, 바로 전 기록은 <b>↩ 불러오기 전으로 되돌리기</b>로 한 번 되돌릴 수 있어요. 아이폰은 공유 단추의 <b>홈 화면에 추가</b>로 설치해 쓰면 기록이 더 오래 남아요.',
+        scene:`<div class="mk-card"><div class="mk-h">이 기기 저장 · 백업 파일</div><div class="mk-row"><span class="mk-btn">💾 백업 파일 받기</span><span class="mk-btn big k-im">📂 백업 파일 불러오기</span></div></div><div class="mk-toast k-toast">경기 폴더 12개 · 저장한 대형 20개를 불러왔어요</div>`,
+        script:[ {click:'.k-im', then:(el,sc)=>sc.querySelector('.k-toast').classList.add('show')}, {wait:1800} ] },
+      { title:'가입 링크를 공유해요 (예전 팀 코드 방)',
         text:'<b>가입 링크 공유</b>로 링크를 만들어 보내요. 링크를 열면 코드가 자동으로 입력돼요.',
         scene:`<div class="mk-card"><div class="mk-h">구성원 초대</div><div class="mk-row"><span class="mk-btn big k-share">🔗 가입 링크 공유</span></div></div><div class="mk-toast k-toast">링크를 복사했어요 · 단톡방에 붙여넣기</div>`,
         script:[ {click:'.k-share', then:(el,sc)=>sc.querySelector('.k-toast').classList.add('show')}, {wait:1800} ] },
@@ -9780,7 +10027,7 @@
 
   document.getElementById('btnCreateRoom').addEventListener('click', async ()=>{
     const statusEl=document.getElementById('createStatus');
-    if(!storageOk){ statusEl.textContent='이 환경에서는 코드 저장을 쓸 수 없어요. "코드 없이 계속하기"를 이용해주세요.'; return; }
+    if(!storageOk){ statusEl.textContent='이 환경에서는 코드 저장을 쓸 수 없어요. "코드 없이 이 기기 기록으로 쓰기"를 눌러 주세요.'; return; }
     const code=document.getElementById('createCodeInput').value.trim();
     const cpw=document.getElementById('createCreatorPw').value;
     const vpw=document.getElementById('createViewPw').value;
@@ -9906,7 +10153,7 @@
   let entering = false;
   document.getElementById('btnEnterRoom').addEventListener('click', async ()=>{
     const statusEl=document.getElementById('enterStatus');
-    if(!storageOk){ statusEl.textContent='이 환경에서는 코드 입장을 쓸 수 없어요. "코드 없이 계속하기"를 이용해주세요.'; return; }
+    if(!storageOk){ statusEl.textContent='이 환경에서는 코드 입장을 쓸 수 없어요. "코드 없이 이 기기 기록으로 쓰기"를 눌러 주세요.'; return; }
     if(entering) return;
     const code=document.getElementById('enterCodeInput').value.trim();
     const pw=document.getElementById('enterPwInput').value;
@@ -9968,7 +10215,7 @@
     try{
       await Store.deleteRoom(roomCode);
     }catch(err){
-      alert('삭제 중 문제가 있었어요: ' + errText(err) + '\n그래도 로그인 화면으로 돌아갑니다.');
+      alert('삭제 중 문제가 있었어요: ' + errText(err) + '\n이 기기 기록 화면으로 돌아가요.');
     }
     forgetDevice(roomCode);
     location.href = location.pathname;
@@ -16986,6 +17233,10 @@ window.BackGuard=function(o){
     sync(); new MutationObserver(sync).observe(de, {attributes:true, attributeFilter:['class']});
   }catch(e){}
 })();
+</script>
+<script>
+// 인터넷이 끊겨도 다시 열 수 있게 화면 파일을 기기에 보관해요(sw.js, 늘 인터넷에서 먼저 받아요)
+if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){ addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
 </script>
 </body>
 </html>
