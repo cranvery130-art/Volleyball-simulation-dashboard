@@ -124,6 +124,17 @@
   .qe-pop b.t{ display:block; font-size:14px; margin-bottom:4px; color:var(--navy, var(--accent-2)); }
   .qe-pop .x{ position:absolute; top:4px; right:6px; width:28px; height:28px; border:0; background:none; font-size:18px; line-height:1; cursor:pointer; color:var(--text-dim); }
   .qe-pop p{ margin:0 0 6px; } .qe-pop p:last-child{ margin:0; color:var(--text-dim); font-size:12px; }
+  /* TJ 12-23: 분석 그림 제목 옆 'ⓘ 참고' 단추 → 범례·읽는 법 안내창(.ref-pop) */
+  .ref-btn{ position:relative; display:inline-flex; align-items:center; height:26px; padding:0 8px; margin-left:6px; border:1px solid var(--border-2); border-radius:4px; background:var(--panel); color:var(--text-dim); font:700 12px/1 var(--body, inherit); vertical-align:middle; cursor:pointer; white-space:nowrap; flex:none; }
+  .ref-btn::after{ content:''; position:absolute; inset:-9px -4px; } /* 손가락으로 누르기 쉽게 누르는 자리는 44px */
+  .ref-btn:hover, .ref-btn[aria-expanded="true"]{ color:var(--accent-text, var(--accent)); border-color:currentColor; }
+  .ref-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .ref-pop{ width:340px; font-weight:400; max-height:calc(100vh - 16px); max-height:calc(100dvh - 16px); overflow:auto; overscroll-behavior:contain; }
+  .ref-pop ul{ margin:2px 0 0; padding-left:18px; } .ref-pop li{ margin:0 0 5px; } .ref-pop li:last-child{ margin:0; }
+  .ref-pop p:last-child{ color:inherit; font-size:13px; }
+  .ref-pop .ref-key{ display:flex; flex-direction:column; gap:4px; margin:0 0 8px; padding:0 0 8px; border-bottom:1px dashed var(--border-2); font-size:12.5px; }
+  .ref-pop .ref-key span{ display:flex; align-items:center; gap:7px; } .ref-pop .ref-key i{ flex:none; width:18px; height:11px; border-radius:2px; border:1px solid var(--border); background:var(--text-dim); }
+  .ref-pop .ref-key i.bf-f{ background-image:repeating-linear-gradient(45deg, transparent 0 3px, rgba(10,11,13,.55) 3px 5px); }
   .tl-ball-btn{ display:none; flex-direction:column; align-items:center; justify-content:center; min-height:56px; padding:6px 4px; border:1px dashed var(--accent); border-radius:12px; background:var(--panel); color:var(--text); font:inherit; font-size:12.5px; font-weight:700; line-height:1.25; cursor:pointer; word-break:keep-all; }
   .tl-ball-btn[aria-pressed="true"]{ border-style:solid; background:var(--accent); border-color:var(--accent); color:#fff; }
   /* TJ 12-23: 공 착지·적용 단추는 공격자 위치와 템포 사이 한 줄(코트는 가리지 않아요) */
@@ -4050,7 +4061,7 @@
           <li><b>📥 기록 불러오기</b>: <b>📊 기록 내보내기</b>로 받은 CSV 파일을 다시 읽어 기록(세트·팀·결과·상황·방식·위치·선수·메모·토스 순서·관련 선수)을 되살려요. 파일의 팀 이름이 다르면 어느 쪽이 우리팀인지 물어보고, 지금 기록을 바꿀지 뒤에 덧붙일지 고를 수 있어요. 엑셀에서 고쳤다면 "CSV" 형식으로 저장해 불러와요.</li>
           <li>점수 계산: 우리 점수 = 우리팀 득점 + 상대팀 범실, 상대 점수 = 상대팀 득점 + 우리팀 범실이에요. 팀·결과 없이 남긴 "🔴 자유 기록"은 점수에 들어가지 않아요. 기록 입력 아래 메모 칸에 적고(예: 상대 작전타임, 교체) Enter나 🔴 자유 기록을 누르면 그 메모가 바로 기록 목록에 남아요.</li>
           <li><b>🎯 빠른 기록 모드</b>는 기록 입력 칸을 촘촘하게 줄여 스크롤 없이 한 화면에서 세트 → 토스 → 결과 → 코트에서 선수·한 일 → 기록하기까지 끝내요. 휴대폰은 <b>가로</b> 화면에서 PC와 같은 배치로 보이고, 태블릿을 가로로 돌려도 한 화면에 맞춰져요. PC·태블릿 가로·휴대폰 가로는 오른쪽에 점수 기록 칸이 붙고, 기록 칸이 넓으면 코트 그림 옆에, 좁으면 아래에 한 일 칸이 나와요. 기본 화면은 접힌 경기 영상 → 종합 분석·그래프(넓은 화면은 왼쪽 종합 분석·오른쪽 그래프로 반반, 좁은 화면은 위아래) → 접힌 기록 순서로 놓이고, 접힌 칸은 제목을 누르면 펼쳐져요.</li>
-          <li><b>📊 팀 누적 분석</b>: 맨 위 <b>📊 팀 누적 분석</b> 탭을 누르면 팀 누적 분석만 크게 보여요(한 경기 기록·그래프·종합 분석은 <b>📝 경기 분석(수동)</b> 탭에 있어요). 먼저 <b>남자부·여자부</b>를 고르고 팀 이름을 적거나 팀 이름 버튼을 누르면, 그 부에서 그 팀이 나온 저장 폴더만 모아(같은 이름의 팀이어도 다른 부 기록은 섞이지 않아요. 부를 아직 안 정한 예전 폴더는 "부 미지정"으로 따로 모여요) 전체 성적·지금의 플레이 체제·경기별·상대팀별 분석과 승부 열쇠를 그래프로 보여줘요. 맨 위 한눈에(전적·세트·득점률) 아래는 두 탭으로 나뉘어요. <b>🏐 우리팀 분석</b>(지금 이 팀의 모습)에는 전체 지표·대비 전략·지금의 플레이 체제와 그 옆 처음 vs 지금 레이더·그 아래 실점 원인·상세 분석 누적이, <b>📈 누적 경기 분석</b>(경기가 쌓이며 달라진 것)에는 성장 분석·경기별 흐름(최근 2경기 비교 포함)·경기별 지표 온도표·위기 관리·실점 구성 변화·상대팀별·승부 열쇠가 있어요. <b>📈 성장 분석</b>은 경기 날짜 순서로 ① 지표 6개의 성장 곡선(점 = 그 경기, 굵은 선 = 최근 3경기 평균, 점선 = 모든 경기 평균), ② 처음 → 최근 득점률 사이를 공격·서브·블로킹·그 밖 자력 득점·상대 범실이 몇 %p씩 바꿨는지 쌓은 폭포 그래프예요(경기가 6개보다 적으면 반씩 나눠 비교해요). 🏐 우리팀 분석 탭에서 지금의 플레이 체제 오른쪽(좁은 화면은 아래)에 있는 <b>🕸️ 처음 vs 지금</b>은 처음 3경기와 최근 3경기의 지표 모양을 겹친 레이더예요(범실·리시브 실점 비중은 100에서 뺀 "억제율"이라 바깥이 좋아요). <b>🌡️ 온도표</b>는 경기마다 지표 칸을 그 팀 평균보다 좋으면 파랑·나쁘면 빨강으로 칠해요. 칸 하나를 누르면(PC는 커서를 올리면) 그 칸만 <b>어떤 기록 몇 개로 계산됐는지</b>(예: 공격 득점 12 ÷ 공격 30번, 득점 자리·범실 종류, 평균보다 몇 %p 좋은지) 안내창으로 떠요. <b>🧯 위기 관리</b>는 세트당 3점 이상 연속 실점 횟수(막대)와 어느 팀이든 20점에 닿은 뒤 득점률(선)을, <b>🧩 실점 구성 변화</b>는 경기마다 실점 100%를 서브 범실·공격 범실·리시브 실점·파울·그 밖 범실·상대가 낸 점수로 나눠 보여줘요. 이 그래프들은 ECharts를 인터넷으로 받아 그려서, 인터넷이 없으면 안내 글만 나와요. 경기가 1개뿐이면 성장 분석은 "2개 이상 쌓이면 보여요"로 안내해요. 다른 팀을 볼 때는 첫 탭 이름이 그 팀 이름으로 바뀌어요. 팀 이름 칩으로 분석할 팀(우리팀)을 고르면 그 칩에 <b>📊 분석 중</b>이 붙고, 그 팀과 한 경기가 있는 칩은 점선으로 바뀌어요. 점선 칩을 차례로 누르면 <b>상대팀을 여러 개</b> 고르고(✓, 다시 누르면 빠져요), 분석할 팀을 바꾸려면 📊 분석 중 칩을 한 번 더 누른 뒤 새 팀을 눌러요. <b>📋 전체 지표</b>에서 상대팀 버튼을 누르면 그 팀과 한 경기만으로 지표를 다시 계산하고(점선 = 모든 경기 평균), 바로 아래에 <b>🧠 vs 그 팀 대비 전략</b>이 나와요. 상대팀 버튼을 여러 개 누르면(✓ 표시) 고른 팀들과 한 경기만 모두 합쳐 계산하고, 다시 누르면 빠지고 <b>전체</b>를 누르면 모든 경기로 돌아가요(대비 전략은 한 팀만 골랐을 때 나와요). 서브·리시브·토스(세터)·공격·블로킹·수비·범실 영역마다 이 팀 평소(모든 경기) → 그 상대전 값, 그 상대의 전력(그 팀이 나온 모든 경기: 우리와 한 경기 + 다른 팀과 한 경기), 대비책 한 줄을 정리하고 노릴 점·대비할 점을 맨 위에 모아요(상대 기록이 적으면 있는 만큼으로 계산하고 참고용이라고 알려요). 이때 아래 지금의 플레이 체제·실점 원인·경기별 흐름·승부 열쇠·상세 분석 누적도 모두 고른 상대와 한 경기만으로 바뀌고 제목 옆에 "vs ○○ 기준"(여러 팀이면 "vs 한빛·청솔 기준", 3팀부터 "vs 한빛 외 2팀 기준")이 붙어요(상대팀별 카드는 그대로 모든 상대를 비교해요). 📈 누적 경기 분석의 <b>🆚 상대팀별</b>에서 <b>팀 줄</b>(이름·막대 어디든)을 눌러도 상대팀 버튼과 똑같이 고르고 빼요(고른 팀은 ✓ 표시, 카드 맨 위에 고른 팀 목록과 <b>모두 빼기</b>). 여러 팀을 차례로 눌러도 누른 줄이 손가락 아래 그대로 있어요. 플레이 체제와 처음 vs 지금 아래의 <b>🔻 실점 원인</b> 카드는 가운데 <b>실점 원인 지도</b>, 왼쪽 <b>⚠️ 이 팀 범실로 내준 점수</b>, 오른쪽 <b>🔴 상대가 잘해서 낸 점수</b>로 나뉘어요(좁은 화면은 범실 → 지도 → 상대 득점 순서로 위아래). 두 순위는 각각 1위부터 매기고, 묶음마다 80%를 만드는 원인을 진하게 보여줘요. 줄에 커서를 대면(휴대폰은 누르면) 그 묶음 아래 칸에 자세한 내역이 나와요: 상대 득점은 <b>팀끼리 먼저 묶고 그 안에서 어느 선수(포지션)</b>가 냈는지(명단에 이름이 없으면 등번호, 선수를 안 남겼으면 "선수 미기록"과 공격 자리), 범실은 어떤 종류였는지예요. 범실 묶음 아래에는 <b>파울 종류</b>(네트터치·오버넷 등)도 늘 한 줄로 보여요. 가운데 <b>실점 원인 지도</b>는 원인마다 공이 지나간 길을 입체로 그려요(서브·토스·공격은 공중 궤적, 리시브·디그는 바닥 가까운 낮은 궤적, 블로킹은 네트 위 벽, 파울은 ✕ · 선 굵기 = 실점 수 · 번호표 = 양옆 순위(노랑 동그라미 = 이 팀 범실, 빨강 네모 = 상대 득점)). 지도를 좌우로 끌면 360도 돌고, 위아래로 끌거나 Ctrl+휠·<b>＋/－</b>(휴대폰은 두 손가락으로 벌려)로 확대·축소하고, Shift+끌기나 <b>✥ 옮기기</b>를 켜고 끌어 옮겨 봐요. <b>↺ 처음으로</b>는 방향·확대·위치를 한 번에 되돌려요. 궤적이나 순위 줄에 커서를 대면(휴대폰은 누르면) 지도와 순위에서 같은 원인만 또렷하게 보여요. 묶음마다 원인이 많아도 8개까지는 순위 막대로 보여주고 나머지는 "그 밖"으로 묶어요. 맨 아래 <b>🔎 상세 분석 누적</b>에서는 ⚔️ 공격 · 🧱 블로킹 · 🏐 토스 · 📍 코트 위치 득·범·실 네 탭으로 그 팀이 나온 모든 경기를 합쳐 봐요(🔵 그 팀 / 🔴 상대한 팀들). 🏐 토스는 세터 배분과 같은 3D 지도에 토스 기록만 모아 그리고, 📍 코트 위치는 득점·범실·실점만 골라 봐요. 3D 지도 위 <b>👀 두 팀 모두 · 🔵 우리팀 · 🔴 상대팀</b> 버튼을 누르면 그 팀 포지션의 공 궤적과 도넛만 남아서 두 팀을 나눠 볼 수 있어요(버튼 아래 작은 글씨는 팀 이름과 횟수예요). 코트 자리는 경기마다 그 경기 명단·대형으로 정해 그 팀이 늘 아래쪽에 오게 모아요. 경기별 흐름의 점은 그 경기 득점률(파랑 승·빨강 패, 점선 50%)이고, 상대팀별 막대가 오른쪽(파랑)이면 우세·왼쪽(빨강)이면 열세예요. 강했던 면(▲)·약했던 면(▼)은 그 팀의 전체 평균과 5%p 이상 차이 난 지표(공격 결정률·자력 득점 비중·서브 효율·블로킹 효율·범실 실점 비중·리시브 실점 비중)이고, 3회보다 적게 나온 지표는 빼요. 경기 이름은 폴더 제목 대신 <b>그 팀 vs 상대팀</b>(예: 위드나인 vs 한빛)으로 보여주고, 폴더 제목은 작은 글씨로 따로 적어요. 승패는 기록된 세트 점수로 판단하고, 기본 이름 "상대팀"으로 남은 경기는 "이름 없는 상대"로 모아요.</li>
+          <li><b>📊 팀 누적 분석</b>: 맨 위 <b>📊 팀 누적 분석</b> 탭을 누르면 팀 누적 분석만 크게 보여요(한 경기 기록·그래프·종합 분석은 <b>📝 경기 분석(수동)</b> 탭에 있어요). 먼저 <b>남자부·여자부</b>를 고르고 팀 이름을 적거나 팀 이름 버튼을 누르면, 그 부에서 그 팀이 나온 저장 폴더만 모아(같은 이름의 팀이어도 다른 부 기록은 섞이지 않아요. 부를 아직 안 정한 예전 폴더는 "부 미지정"으로 따로 모여요) 전체 성적·지금의 플레이 체제·경기별·상대팀별 분석과 승부 열쇠를 그래프로 보여줘요. 맨 위 한눈에(전적·세트·득점률) 아래는 두 탭으로 나뉘어요. <b>🏐 우리팀 분석</b>(지금 이 팀의 모습)에는 전체 지표·대비 전략·지금의 플레이 체제와 그 옆 처음 vs 지금 레이더·그 아래 실점 원인·상세 분석 누적이, <b>📈 누적 경기 분석</b>(경기가 쌓이며 달라진 것)에는 성장 분석·경기별 흐름(최근 2경기 비교 포함)·경기별 지표 온도표·위기 관리·실점 구성 변화·상대팀별·승부 열쇠가 있어요. <b>📈 성장 분석</b>은 경기 날짜 순서로 ① 지표 6개의 성장 곡선(점 = 그 경기, 굵은 선 = 최근 3경기 평균, 점선 = 모든 경기 평균), ② 처음 → 최근 득점률 사이를 공격·서브·블로킹·그 밖 자력 득점·상대 범실이 몇 %p씩 바꿨는지 쌓은 폭포 그래프예요(경기가 6개보다 적으면 반씩 나눠 비교해요). 🏐 우리팀 분석 탭에서 지금의 플레이 체제 오른쪽(좁은 화면은 아래)에 있는 <b>🕸️ 처음 vs 지금</b>은 처음 3경기와 최근 3경기의 지표 모양을 겹친 레이더예요(범실·리시브 실점 비중은 100에서 뺀 "억제율"이라 바깥이 좋아요). <b>🌡️ 온도표</b>는 경기마다 지표 칸을 그 팀 평균보다 좋으면 파랑·나쁘면 빨강으로 칠해요. 칸 하나를 누르면(PC는 커서를 올리면) 그 칸만 <b>어떤 기록 몇 개로 계산됐는지</b>(예: 공격 득점 12 ÷ 공격 30번, 득점 자리·범실 종류, 평균보다 몇 %p 좋은지) 안내창으로 떠요. <b>🧯 위기 관리</b>는 세트당 3점 이상 연속 실점 횟수(막대)와 어느 팀이든 20점에 닿은 뒤 득점률(선)을, <b>🧩 실점 구성 변화</b>는 경기마다 실점 100%를 서브 범실·공격 범실·리시브 실점·파울·그 밖 범실·상대가 낸 점수로 나눠 보여줘요. 이 그래프들은 ECharts를 인터넷으로 받아 그려서, 인터넷이 없으면 안내 글만 나와요. 경기가 1개뿐이면 성장 분석은 "2개 이상 쌓이면 보여요"로 안내해요. 다른 팀을 볼 때는 첫 탭 이름이 그 팀 이름으로 바뀌어요. 팀 이름 칩으로 분석할 팀(우리팀)을 고르면 그 칩에 <b>📊 분석 중</b>이 붙고, 그 팀과 한 경기가 있는 칩은 점선으로 바뀌어요. 점선 칩을 차례로 누르면 <b>상대팀을 여러 개</b> 고르고(✓, 다시 누르면 빠져요), 분석할 팀을 바꾸려면 📊 분석 중 칩을 한 번 더 누른 뒤 새 팀을 눌러요. <b>📋 전체 지표</b>에서 상대팀 버튼을 누르면 그 팀과 한 경기만으로 지표를 다시 계산하고(점선 = 모든 경기 평균), 바로 아래에 <b>🧠 vs 그 팀 대비 전략</b>이 나와요. 상대팀 버튼을 여러 개 누르면(✓ 표시) 고른 팀들과 한 경기만 모두 합쳐 계산하고, 다시 누르면 빠지고 <b>전체</b>를 누르면 모든 경기로 돌아가요(대비 전략은 한 팀만 골랐을 때 나와요). 서브·리시브·토스(세터)·공격·블로킹·수비·범실 영역마다 이 팀 평소(모든 경기) → 그 상대전 값, 그 상대의 전력(그 팀이 나온 모든 경기: 우리와 한 경기 + 다른 팀과 한 경기), 대비책 한 줄을 정리하고 노릴 점·대비할 점을 맨 위에 모아요(상대 기록이 적으면 있는 만큼으로 계산하고 참고용이라고 알려요). 이때 아래 지금의 플레이 체제·실점 원인·경기별 흐름·승부 열쇠·상세 분석 누적도 모두 고른 상대와 한 경기만으로 바뀌고 제목 옆에 "vs ○○ 기준"(여러 팀이면 "vs 한빛·청솔 기준", 3팀부터 "vs 한빛 외 2팀 기준")이 붙어요(상대팀별 카드는 그대로 모든 상대를 비교해요). 📈 누적 경기 분석의 <b>🆚 상대팀별</b>에서 <b>팀 줄</b>(이름·막대 어디든)을 눌러도 상대팀 버튼과 똑같이 고르고 빼요(고른 팀은 ✓ 표시, 카드 맨 위에 고른 팀 목록과 <b>모두 빼기</b>). 여러 팀을 차례로 눌러도 누른 줄이 손가락 아래 그대로 있어요. 플레이 체제와 처음 vs 지금 아래의 <b>🔻 실점 원인</b> 카드는 가운데 <b>실점 원인 지도</b>, 왼쪽 <b>⚠️ 이 팀 범실로 내준 점수</b>, 오른쪽 <b>🔴 상대가 잘해서 낸 점수</b>로 나뉘어요(좁은 화면은 범실 → 지도 → 상대 득점 순서로 위아래). 두 순위는 각각 1위부터 매기고, 묶음마다 80%를 만드는 원인을 진하게 보여줘요. 줄에 커서를 대면(휴대폰은 누르면) 그 묶음 아래 칸에 자세한 내역이 나와요: 상대 득점은 <b>팀끼리 먼저 묶고 그 안에서 어느 선수(포지션)</b>가 냈는지(명단에 이름이 없으면 등번호, 선수를 안 남겼으면 "선수 미기록"과 공격 자리), 범실은 어떤 종류였는지예요. 범실 묶음 아래에는 <b>파울 종류</b>(네트터치·오버넷 등)도 늘 한 줄로 보여요. 가운데 <b>실점 원인 지도</b>는 원인마다 공이 지나간 길을 입체로 그려요(서브·토스·공격은 공중 궤적, 리시브·디그는 바닥 가까운 낮은 궤적, 블로킹은 네트 위 벽, 파울은 ✕ · 선 굵기 = 실점 수 · 번호표 = 양옆 순위(노랑 동그라미 = 이 팀 범실, 빨강 네모 = 상대 득점)). 지도를 좌우로 끌면 360도 돌고, 위아래로 끌거나 Ctrl+휠·<b>＋/－</b>(휴대폰은 두 손가락으로 벌려)로 확대·축소하고, Shift+끌기나 <b>✥ 옮기기</b>를 켜고 끌어 옮겨 봐요. <b>↺ 처음으로</b>는 방향·확대·위치를 한 번에 되돌려요. 궤적이나 순위 줄에 커서를 대면(휴대폰은 누르면) 지도와 순위에서 같은 원인만 또렷하게 보여요. 묶음마다 원인이 많아도 8개까지는 순위 막대로 보여주고 나머지는 "그 밖"으로 묶어요. 맨 아래 <b>🔎 상세 분석 누적</b>에서는 ⚔️ 공격 · 🧱 블로킹 · 🏐 토스 · 📍 코트 위치 득·범·실 네 탭으로 그 팀이 나온 모든 경기를 합쳐 봐요(🔵 그 팀 / 🔴 상대한 팀들). 🏐 토스는 세터 배분과 같은 3D 지도에 토스 기록만 모아 그리고, 📍 코트 위치는 득점·범실·실점만 골라 봐요. 3D 지도 위 <b>👀 두 팀 모두 · 🔵 우리팀 · 🔴 상대팀</b> 버튼을 누르면 그 팀 포지션의 공 궤적과 도넛만 남아서 두 팀을 나눠 볼 수 있어요(버튼 아래 작은 글씨는 팀 이름과 횟수예요). 코트 자리는 경기마다 그 경기 명단·대형으로 정해 그 팀이 늘 아래쪽에 오게 모아요. 경기별 흐름의 점은 그 경기 득점률(파랑 승·빨강 패, 점선 50%)이고, 상대팀별 막대가 오른쪽(파랑)이면 우세·왼쪽(빨강)이면 열세예요. 강했던 면(▲)·약했던 면(▼)은 그 팀의 전체 평균과 5%p 이상 차이 난 지표(공격 결정률·자력 득점 비중·서브 효율·블로킹 효율·범실 실점 비중·리시브 실점 비중)이고, 3회보다 적게 나온 지표는 빼요. 경기 이름은 폴더 제목 대신 <b>그 팀 vs 상대팀</b>(예: 위드나인 vs 한빛)으로 보여주고, 폴더 제목은 작은 글씨로 따로 적어요. 승패는 기록된 세트 점수로 판단하고, 기본 이름 "상대팀"으로 남은 경기는 "이름 없는 상대"로 모아요. 🔎 상세 분석 누적의 그림 범례·읽는 법은 그림 아래에 늘어놓지 않고 카드·그림 제목 옆 <b>ⓘ 참고</b> 단추를 누르면 안내창으로 떠요(바깥이나 ×를 누르면 닫혀요).</li>
           <li><b>🏟️ 코트에서 선수 → 그 선수가 한 일</b>: 결과 버튼을 누르면 토스 칸은 넣은 토스 한 줄로 접히고(<b>토스 칸 펼치기</b>로 다시 열어요), 바로 아래 코트 그림에서 <b>그 플레이를 한 선수</b>를 눌러요. 결과 버튼 팀의 첫 선수가 <b>점수 주인공</b>이고, 옆(넓은 화면)·아래(좁은 화면) 칸에서 그 선수가 한 일을 골라요: 공격(강타·빈 곳·강타·사람 쪽·볼처리·페인트·터치아웃·네트인·삑사리, 범실이면 아웃·네트 걸림·네트싸움 짐·네트터치·오버네트·안테나·홀딩) · 넘기기(3구처리·2구·다이렉트) · 네트(네트싸움 이김·블로킹) · 서브·연결(서브 에이스, 범실이면 서브·서브캐치·리시브·토스·2단 토스·2단 연결) · 반칙(파울). 공격을 고르면 <b>공격 자리</b>는 그 팀의 마지막 공격 토스, 없으면 그 선수 포지션으로 정해지고 '공격 자리' 줄에서 바꿀 수 있어요(둘 다 없으면 그 줄을 눌러 골라요). 고른 상황에 따라 방식·블로킹 인원·범실 종류·파울 종류 줄이 함께 나와요. 다른 선수(상대 선수나 같은 팀 두 번째 선수)를 더 누르면 <b>관련 선수</b>가 되고 그 선수가 한 일(블로킹 뚫림·네트싸움 짐·수비 못 받음·블로킹 등)을 골라 함께 남겨요. 관련 선수는 점수에 들어가지 않고 그 기록 1줄에 붙어요(점수 기록 칸, 기록 목록의 👥 관련, 내보낸 CSV의 '관련 선수' 열). 블로킹 득점은 고른 블로커 수로 'n인 블로킹'이 자동으로 골라지고, 블로킹 인원을 직접 고르면 다른 선수를 눌러도 그 점수를 기록하거나 취소할 때까지 그대로예요(고른 인원을 다시 누르면 풀려서 블로커 수로 돌아가요). 칸 위 칩 줄을 누르면 그 선수의 한 일 칸으로 바뀌고, 지금 고르는 선수(굵은 테두리)를 코트에서 한 번 더 누르거나 ✕를 누르면 빠져요. 누가 했는지 모르면 <b>🏐 팀 전체·모름</b>을 누르거나 선수를 안 고른 채 한 일만 골라요. 코트 위 범례 칩은 <b>고른 선수</b>(색칠) · <b>✨ 추천</b>(점선 고리) · <b>옮긴 자리</b>(겹고리) · <b>공 길</b>(점선 화살표) · <b>범실</b>(✕) · <b>블로킹</b>(네트 앞 막대)이에요.</li>
           <li><b>기록하기</b>를 누르면 결과 버튼, 코트에서 고른 선수와 한 일, 공 방향, 토스 순서가 모두 풀려요(선택 안 함). 화면에 켜진 표시는 늘 지금 고른 것이라 헷갈리지 않아요. 결과와 한 일을 골라야 기록하기가 켜지고, 선수는 몰라도 돼요. 잘못 고른 한 일(공격 자리 포함)은 <b>다시 누르면</b> 체크가 풀려요.</li>
           <li><b>✨ 추천(점선)</b>: 결과 버튼을 누르면 <b>랠리 및 토스 순서의 마지막 토스</b>와 결과로 그럴듯한 한 일 버튼에 점선이 둘러져요(마지막 토스를 올린 팀의 득점·범실 → 그 공격 위치, 상대 팀 득점 → 블로킹, 상대 팀 범실 → 블로킹·리시브, 토스가 없으면 → 서브·서브캐치). 한 일을 고르면 코트 그림과 방식 줄에도 점선이 생겨요: 🔵·🔴 선수(그 공격 자리에 서는 공격수, 맞은편 전위 블로커, 공이 간 곳 가까이 있던 수비, 경기 정보의 <b>서브 순서</b>와 앞 점수로 정한 서버), 블로킹 인원(대형에서 네트 앞에 선 수), 공격 방식(코트에서 누른 공 방향으로: 앞줄 → 페인트·볼처리, 코트 밖 → 터치아웃·아웃), 공 방향(고른 방식으로: 페인트·네트인 → 때린 쪽 앞줄, 볼처리·강타 빈 곳 → 대형에서 빈 자리, 사람 쪽 → 대형 재생 때 공이 간 자리, 터치아웃 → 그쪽 코트 밖). 코트 그림에도 추천 선수는 점선 고리, 추천 공은 점선 공으로 나와요. 점선은 표시만 하고, 눌러야 골라져요. <b>✨ 추천대로</b>(코트 그림 위 도구 줄)를 누르면 아직 고르지 않은 칸 중 추천이 하나인 것을 한 번에 채워요. 공격 기록에서 공 방향을 고르지 않고 기록하면 추천 공 방향이 <b>추천 표시</b>를 단 채 함께 남고, 코트 위치 분석의 <b>✨ 추천 공 방향 포함</b>을 끄면 직접 고른 공 방향만으로 볼 수 있어요(실점 원인 지도도 같이 바뀌어요). 마지막 토스·앞 점수와 고른 결과가 어긋나면(예: 마지막 토스가 🔴인데 🔵 공격, 앞 점수를 🔴가 냈는데 🔵 서브) 기록하기 위에 ⚠️ 한 줄이 떠요. 기록은 그대로 할 수 있어요.</li>
@@ -13102,6 +13113,40 @@
   }));
   // ---------- 🔎 상세 분석: 공격·블로킹·토스를 양 팀 나란히(가운데 항목, 왼쪽 우리·오른쪽 상대) 비교해요 ----------
   function dEsc(t){ return String(t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+  // TJ 12-23: 그림 범례·읽는 법은 그림 밑에 늘어놓지 않고 제목 옆 'ⓘ 참고' 단추 → 안내창으로(눈 피로 줄이기)
+  //   body는 안내창에 넣을 HTML. 단추 바로 뒤 <template>에 담아 두고, 누를 때 그 내용으로 창을 띄워요
+  function refBtn(title, body){
+    return `<button type="button" class="ref-btn" data-ref-title="${dEsc(title)}" aria-haspopup="dialog" aria-expanded="false" aria-label="${dEsc(title)} 참고사항">ⓘ 참고</button><template class="ref-tpl">${body}</template>`;
+  }
+  (function(){
+    let pop = null, from = null;
+    const close = () => { if(pop){ pop.remove(); pop = null; } if(from){ from.setAttribute('aria-expanded','false'); from = null; } };
+    document.addEventListener('click', e=>{
+      const b = e.target.closest && e.target.closest('.ref-btn');
+      if(b){
+        e.preventDefault(); e.stopPropagation();
+        const same = from===b; close(); if(same) return;
+        const tpl = b.nextElementSibling; if(!tpl || !tpl.content) return;
+        pop = document.createElement('div'); pop.className = 'qe-pop ref-pop'; pop.setAttribute('role','dialog'); pop.setAttribute('aria-label', b.dataset.refTitle+' 참고사항');
+        pop.innerHTML = `<button type="button" class="x" aria-label="닫기">×</button><b class="t">ⓘ ${dEsc(b.dataset.refTitle)}</b>`;
+        pop.appendChild(tpl.content.cloneNode(true));
+        document.body.appendChild(pop);
+        // 단추 아래에 띄우고, 화면 아래가 모자라면 단추 위로 올려요
+        const r = b.getBoundingClientRect(), h = pop.offsetHeight;
+        pop.style.left = Math.max(8, Math.min(r.left + scrollX, scrollX + innerWidth - pop.offsetWidth - 8)) + 'px';
+        // 휴대폰 가로처럼 화면이 낮아 위·아래 어느 쪽에도 다 안 들어가면 화면 안에 들어오게 맞춰요(넘치면 창 안에서 밀어 봐요)
+        const below = r.bottom + 8, above = r.top - 8 - h;
+        const top = below + h <= innerHeight ? below : above >= 8 ? above : Math.max(8, innerHeight - h - 8);
+        pop.style.top = (top + scrollY) + 'px';
+        from = b; b.setAttribute('aria-expanded','true');
+        pop.querySelector('.x').addEventListener('click', close);
+        return;
+      }
+      if(pop && !pop.contains(e.target)) close();
+    }, true);
+    addEventListener('keydown', e=>{ if(e.key==='Escape') close(); });
+    addEventListener('resize', close);
+  })();
   // 상세 분석 그림을 팀 누적 분석에서도 써요: detailCtx가 있으면 팀 이름·범위 이름을 그것으로 바꿔요.
   let detailCtx = null;
   const dName = t => detailCtx ? detailCtx.names[t] : (t==='our' ? ourTeamName : oppTeamName);
@@ -13155,8 +13200,7 @@
       const items = rows.map(r=>({label:r.label, s:r[team].s, f:r[team].f, n:r[team].s+r[team].f})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
       const tot = items.reduce((a,x)=>a+x.n,0), sTot = items.reduce((a,x)=>a+x.s,0);
       const nm = dEsc(dName(team));
-      const head = `<div class="tm-head" style="color:${C};">${team==='our'?'🔵':'🔴'} ${nm}<small>공격 ${tot}회 · 득점 ${sTot} · 범실 ${tot-sTot}</small></div>`
-        + `<div class="tm-key"><span><i style="background:${C};"></i>득점 = ${nm} 공격이 점수가 됨</span><span><i style="background:repeating-linear-gradient(45deg, ${C} 0 3px, var(--panel) 3px 6px);"></i>범실 = ${nm}이(가) 공격하다 실수(아웃·네트 등) → 점수는 상대에게</span></div>`;
+      const head = `<div class="tm-head" style="color:${C};">${team==='our'?'🔵':'🔴'} ${nm}<small>공격 ${tot}회 · 득점 ${sTot} · 범실 ${tot-sTot}</small></div>`; // 득점·범실 무늬 설명은 제목 옆 ⓘ 참고 창으로
       if(!tot) return `<div class="tm-side">${head}<div class="tm-box tm-empty">기록 없음</div></div>`;
       const rs = treemapLayout(items.map(x=>x.n), W, H);
       const tiles = items.map((x, i)=>{
@@ -13170,8 +13214,8 @@
       }).join('');
       return `<div class="tm-side">${head}<div class="tm-box tm-scale">${tiles}</div></div>`;
     };
-    return `<div class="bf-chart"><div class="bf-title">${title}</div><div class="tm-grid">${side('our')}${side('opp')}</div>
-      <div class="bf-legend"><span class="muted">칸이 클수록 많이 쓴 방식이에요. 범실은 상대 범실이 아니라 그 팀이 직접 한 공격 범실이에요.</span></div>${note?`<div class="field-note" style="margin-top:4px;">${note}</div>`:''}</div>`;
+    const ref = refBtn(title.replace(/ · /g,'·') + ' 읽는 법', `<div class="ref-key"><span><i style="background:var(--own);"></i>진한 칸 = 그 팀 공격이 점수가 됨</span><span><i style="background:repeating-linear-gradient(45deg, var(--own) 0 3px, var(--panel) 3px 6px);"></i>빗금 칸 = 그 팀이 공격하다 실수(아웃·네트 등), 점수는 상대에게</span></div><ul><li>칸이 클수록 많이 쓴 방식이에요.</li><li>범실은 상대 범실이 아니라 <b>그 팀이 직접 한</b> 공격 범실이에요.</li>${note?`<li>${note}</li>`:''}</ul>`);
+    return `<div class="bf-chart"><div class="bf-title">${title}${ref}</div><div class="tm-grid">${side('our')}${side('opp')}</div></div>`;
   }
   function tallyRows(list, keyFn, order){
     const m = {};
@@ -13598,7 +13642,9 @@
             + (noSpot.length ? `<div class="field-note" style="margin-top:2px;">자리를 정할 수 없는 ${noSpot.map(r=>`${r.team==='our'?'🔵':'🔴'} ${dEsc(r.pos)} ${r.n}회`).join(' · ')}는 도넛에만 있어요.</div>` : '');
         }
         const bar = (wd, team) => `<i style="flex:${wd.n};${courtWayBar(wd.way, col(team))}" title="${dEsc(wd.label)} ${wd.n}"></i>`;
-        table = many ? `<div class="cw-title">${title}</div>${donutRows()}` + `<div class="field-note" style="margin-top:6px;">${oneTeam ? '위 팀 버튼으로 한 팀씩 도넛을 봐요. ' : ''}도넛을 누르면 떠 있는 창으로 앞에 크게 보여서 3D 지도와 함께 볼 수 있고(✕나 같은 도넛을 한 번 더 누르면 닫혀요. 창의 조각이나 목록에 커서를 올리면 그 칸이 튀어나와 골라진 모습이 돼요), 그 포지션 공 길이 지도에 남아요. 도넛 가운데는 포지션과 총 횟수, 칸마다 어떤 기록이었는지와 횟수를 적어요(넓은 칸은 칸 안에, 좁은 칸은 바깥에 선으로). 🎯는 그 포지션 공이 주로 떨어진 곳이에요. 왼쪽 3D 지도의 공 궤적은 도넛 칸과 같은 색이에요. 빈 곳 강타는 바닥에 꽂히고, 사람 쪽 강타는 못 막은 수비 옆을 지나고, 블로킹은 네트 위 벽, 서브는 서브라인 밖에서 날아와요. 궤적이나 도넛에 커서를 올리면(휴대폰은 누르면) 같은 기록이 양쪽에서 함께 진해지고 그 포지션의 나머지 공 길도 나와요. </div>`
+        // 도넛 읽는 법은 제목 옆 ⓘ 참고 창으로(TJ 12-23)
+        const cwRef = refBtn('도넛 읽는 법', `<ul><li>도넛 가운데 = 포지션과 총 횟수, 칸 = 어떤 기록이었는지와 횟수예요.</li><li>🎯 = 그 포지션 공이 주로 떨어진 곳</li><li>도넛을 누르면 떠 있는 창으로 크게 보여요(✕나 같은 도넛을 한 번 더 누르면 닫혀요).</li><li>도넛 칸 색 = 왼쪽 지도의 공 궤적 색이에요. 한쪽에 커서를 올리면(휴대폰은 눌러서) 양쪽이 함께 진해져요.</li>${oneTeam ? '<li>위 팀 버튼으로 한 팀씩 볼 수 있어요.</li>' : ''}</ul>`);
+        table = many ? `<div class="cw-title">${title}${cwRef}</div>${donutRows()}`
           + (formTable ? `<details class="cw-forms"><summary>선수 자리를 정한 대형 보기</summary>${formTable}</details>` : '') : `<div class="cw-title">${title}</div><table class="court-an-table cw-table"><thead><tr><th></th><th>포지션</th><th>횟수</th><th>어떤 기록이었나</th></tr></thead><tbody>${rowList.map(row=>{
           const ws = Object.values(row.ways).sort((a,b)=>b.n-a.n);
           return `<tr class="cw-row${focus.row===row.key?' active':''}" data-cf="${attr}" data-cf-row="${dEsc(row.key)}" title="누르면 이 포지션 화살표만 보여요"><td style="color:${col(row.team)};">${row.team==='our'?'🔵':'🔴'}</td><td><b>${dEsc(row.pos)}</b></td><td>${row.n}</td><td><div class="cw-bar">${ws.map(wd=>bar(wd, row.team)).join('')}</div><small>${ws.map(wd=>`${dEsc(wd.label)} ${wd.n}`).join(' · ')}</small>${zoneTop(row)}</td></tr>`;
@@ -13629,9 +13675,8 @@
       return `<div class="sp-tile"><div class="sp-team" style="color:${color};">${dEsc(name)} 강타·볼처리 득점 ${tot}</div>
       <div class="sp-bar">${tot?`<i class="sp-e" style="flex:${d.empty}" title="강타·빈 곳 ${d.empty}"></i><i class="sp-s" style="flex:${d.soft}" title="가볍게 볼처리 ${d.soft}"></i><i class="sp-p" style="flex:${d.person}" title="강타·사람 쪽 ${d.person}"></i>`:'<i class="sp-none"></i>'}</div>
       <div class="sp-legend"><span><i class="sp-e"></i>강타·빈 곳 ${d.empty}${pc(d.empty)}</span><span><i class="sp-s"></i>가볍게 볼처리 ${d.soft}${pc(d.soft)}</span><span><i class="sp-p"></i>강타·사람 쪽 ${d.person}${pc(d.person)}</span></div></div>`; };
-    const spHTML = (so.empty+so.person+so.soft+sq.empty+sq.person+sq.soft) ? `<div class="bf-chart"><div class="bf-title">강타·볼처리가 어디로 들어갔나 — 빈 곳 · 가볍게 · 사람 쪽</div>
-      <div class="sp-grid">${tile(dName('our'),'var(--own)',so)}${tile(dName('opp'),'var(--opp)',sq)}</div>
-      <div class="field-note" style="margin-top:4px;">상대의 <b>빈 곳 강타·가볍게 볼처리</b> 점수가 많으면 수비 빈자리를, <b>사람 쪽 강타</b> 점수가 많으면 수비 자세·위치를 먼저 점검해요. (사람 쪽 강타도 수비가 받아내는 경우가 많아서, 점수가 난 경우만 여기에 모여요.)</div></div>` : '';
+    const spHTML = (so.empty+so.person+so.soft+sq.empty+sq.person+sq.soft) ? `<div class="bf-chart"><div class="bf-title">강타·볼처리가 어디로 들어갔나 — 빈 곳 · 가볍게 · 사람 쪽${refBtn('강타·볼처리 읽는 법', '<ul><li>상대 점수에 <b>빈 곳 강타·가볍게 볼처리</b>가 많으면 수비 빈자리를 먼저 점검해요.</li><li><b>사람 쪽 강타</b>가 많으면 수비 자세·위치를 점검해요.</li><li>사람 쪽 강타는 받아내는 경우가 많아서 <b>점수가 난 것만</b> 모았어요.</li></ul>')}</div>
+      <div class="sp-grid">${tile(dName('our'),'var(--own)',so)}${tile(dName('opp'),'var(--opp)',sq)}</div></div>` : '';
     // 팀 누적 분석에는 공격 위치 막대가 이미 있어서 위치별 그림은 빼요(skipPos)
     return (detailCtx && detailCtx.skipPos ? '' : butterflyHTML('공격 위치별 득점 · 범실', pos))
       + spHTML
@@ -13700,8 +13745,9 @@
     });
     g += `<text x="${pl}" y="14" class="bn-team" fill="var(--opp)">🔴 ${dEsc(dName('opp'))} 블로킹</text><text x="${pl}" y="${H-6}" class="bn-team" fill="var(--own)">🔵 ${dEsc(dName('our'))} 블로킹</text>`;
     const noneTxt = none && (none.our.s+none.our.f+none.opp.s+none.opp.f) ? `<div class="ta-etc"><b>위치 미지정</b> 🔵 득점 ${none.our.s} · 범실 ${none.our.f} / 🔴 득점 ${none.opp.s} · 범실 ${none.opp.f}</div>` : '';
-    return `<div class="bf-chart"><div class="bf-title">블로킹 위치별 득점 · 범실${segOf ? ' — 누구 손에서·범실 유형' : ''}</div><svg class="bn-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="블로킹 위치별 득점 범실">${g}</svg>
-      <div class="bf-legend"><span><i class="bf-s"></i>블로킹 득점(막아서 점수)</span><span><i class="bf-f"></i>블로킹 범실(네트터치·터치아웃 등)</span><span class="muted">숫자 = 득점 / 범실 · 가운데 띠 = 네트, 양 끝 = 안테나 · A·백A = 속공수 자리</span></div>${noneTxt}</div>`;
+    // 범례는 제목 옆 ⓘ 참고 창으로. <!--bnref-->에는 blockDetailHTML이 '위치를 채운 방법' 안내를 넣어요
+    const ref = refBtn('블로킹 그림 읽는 법', `<div class="ref-key"><span><i></i>진한 칸 = 블로킹 득점(막아서 점수)</span><span><i class="bf-f"></i>빗금 칸 = 블로킹 범실(네트터치·터치아웃 등)</span></div><ul><li>가운데 띠가 네트, 양 끝이 안테나예요. 🔴 상대 블로킹은 위로, 🔵 우리 블로킹은 아래로 자라요.</li><li>숫자 = 득점 / 범실 · A·백A = 속공수 자리</li><li>칸이나 칩을 누르면(PC는 커서) 그 선수·유형 칸만 진하게 남아요.</li><!--bnref--></ul>`);
+    return `<div class="bf-chart"><div class="bf-title">블로킹 위치별 득점 · 범실${segOf ? ' — 누구 손에서·범실 유형' : ''}${ref}</div><svg class="bn-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="블로킹 위치별 득점 범실">${g}</svg>${noneTxt}</div>`;
   }
   function blockDetailHTML(entries){
     const blk = entries.filter(e=>e.main===BLOCK_LOCATION_OPTION_NAME);
@@ -13774,12 +13820,13 @@
     const extra = (net !== net0 && whoTable ? '' : `<div class="bn-lab">👤 누구 손에서 <small>득점 / 범실 · 칸 색이 진할수록 많이 관여한 선수</small></div>${pChips}`)
       + (anyWho ? '' : DETAIL_EMPTY('블로킹을 기록할 때 빠른 기록 코트에서 공이 손에 맞은 블로커를 누르면(🔵 우리 블로킹이면 우리 선수, 🔴 상대 블로킹이면 상대 선수) 막대가 선수별 칸으로 나뉘어요.'))
       + (tChips && !(net !== net0 && fTable) ? `<div class="bn-lab">🧱 블로킹 범실 유형 <small>빗금 칸 · 이유를 안 고르면 "유형 미지정"</small></div>${tChips}` : '')
-      + `<div class="bn-info" aria-live="polite">칸이나 칩에 커서를 올리면(휴대폰은 눌러서) 그 선수·유형 칸만 진하게 남아요.</div>`;
+      + `<div class="bn-info" aria-live="polite"></div>`;
     // 위치를 안 고른 블로킹은 네트 그림 막대에 못 들어가요. 그래프가 비어 보이는 까닭이 기록 쪽이면 그림 위에 바로 알려요
     const zHow = blk.map(blockZoneOf), byPos = zHow.filter(z=>z && z.how==='pos').length, byToss = zHow.filter(z=>z && z.how==='toss').length, noZone = zHow.filter(z=>!z).length;
-    const zNote = (byPos || byToss ? `<div class="bn-note">📍 블로킹 위치를 안 고른 기록 ${byPos+byToss}개는 ${byPos ? `블로커 포지션으로 ${byPos}개` : ''}${byPos && byToss ? ', ' : ''}${byToss ? `상대 마지막 공격 토스의 맞은편으로 ${byToss}개` : ''} 네트 자리를 채웠어요.</div>` : '')
+    const zFill = byPos || byToss ? `<li>📍 블로킹 위치를 안 고른 기록 ${byPos+byToss}개는 ${byPos ? `블로커 포지션으로 ${byPos}개` : ''}${byPos && byToss ? ', ' : ''}${byToss ? `상대 마지막 공격 토스의 맞은편으로 ${byToss}개` : ''} 네트 자리를 채웠어요.</li>` : '';
+    const zNote = ''
       + (noZone ? `<div class="bn-warn">⚠️ 블로킹 기록 ${blk.length}개 중 <b>${noZone}개</b>는 블로킹 위치도, 블로커 포지션(📋 경기 정보 명단)도, 상대 공격 토스도 없어서 네트 자리를 알 수 없어요(옆·아래 표에는 들어가요). 📋 점수 기록에서 ✏️ 고치기로 위치나 블로커를 고르면 그림에 바로 나타나요.</div>` : '');
-    return zNote + (net ? `<div class="bn-box">${net.replace(/<\/div>$/, extra + '</div>')}</div>` : butterflyHTML('블로킹 위치별 득점 · 범실', zone))
+    return zNote + (net ? `<div class="bn-box">${net.replace('<!--bnref-->', zFill).replace(/<\/div>$/, extra + '</div>')}</div>` : butterflyHTML('블로킹 위치별 득점 · 범실', zone))
       + (cnt.length && !(net !== net0 && cRows) ? butterflyHTML('블로킹 득점 인원', cnt.map(r=>({label:r.label, our:{s:r.our.s,f:0}, opp:{s:r.opp.s,f:0}})), {single:true}) : '');
   }
   // 블로킹 그림: 칸·칩에 커서를 올리거나 누르면 같은 선수(또는 범실 유형) 칸만 남겨요. 누르면 고정, 한 번 더 누르면 풀려요
@@ -14523,8 +14570,8 @@
     return `viewBox="${(st.cx - w/2).toFixed(1)} ${(st.cy - h/2).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}"${st.z > 1.01 ? ' data-zoomed=""' : ''}`;
   }
   // 지도 아래 조작 줄: 끌기 안내 + ＋/－ · ✥ 옮기기 · ↺ 처음으로
-  function lkCtlHTML(id, more){
-    return `<div class="lk-ctl"><span class="lk-hint"><span class="lk-h-pc">↔ 좌우로 끌면 360도 회전 · ↕ 위아래로 끌면 확대·축소 · Shift(또는 오른쪽 버튼)+끌기 = 옮기기${more||''}</span><span class="lk-h-tc">↔ 좌우로 밀면 회전 · 두 손가락으로 벌려 확대 · ✥ 옮기기를 켜면 한 손가락으로 옮겨요</span></span>`
+  function lkCtlHTML(id, more, ref){
+    return `<div class="lk-ctl">${ref||''}<span class="lk-hint"><span class="lk-h-pc">↔ 좌우로 끌면 360도 회전 · ↕ 위아래로 끌면 확대·축소 · Shift(또는 오른쪽 버튼)+끌기 = 옮기기${more||''}</span><span class="lk-h-tc">↔ 좌우로 밀면 회전 · 두 손가락으로 벌려 확대 · ✥ 옮기기를 켜면 한 손가락으로 옮겨요</span></span>`
       + `<span class="lk-btns"><button type="button" class="lk-zb" data-lk="${id}" data-z="1" aria-label="확대">＋</button><button type="button" class="lk-zb" data-lk="${id}" data-z="-1" aria-label="축소">－</button><button type="button" class="lk-pan" data-lk="${id}" aria-pressed="false">✥ 옮기기</button><button type="button" class="lk-reset" data-lk="${id}">↺ 처음으로</button></span></div>`;
   }
   function taLeak3D(rows, T, width){
@@ -14671,9 +14718,9 @@
     const sm = (window.innerWidth||800) < 600, W = sm ? 400 : 560, H = sm ? 500 : 660, id = 'lk' + (++taLeakSeq); // 휴대폰은 작게 그려 글자가 덜 작아지게 해요
     TA_LEAK[id] = {...st, W, H, ang:CP_ANG[st.keep]||0, draw:cpMapSVG};
     return `<div class="lk-wrap cp-wrap"><svg class="ta-leak cp-map" data-lk="${id}" ${lkVB(TA_LEAK[id])} role="img" aria-label="포지션별 기록 3D 지도 (끌어서 돌리고 확대·옮길 수 있어요)">${cpMapSVG(TA_LEAK[id])}</svg>`
-      + `<div class="cp-info" aria-live="polite">공 궤적이나 오른쪽 도넛에 커서를 올리면(휴대폰은 눌러서) 그 기록이 함께 부각되고 그 포지션의 나머지 공 길도 나와요.</div>`
-      + `<div class="ta-legend lk-key"><span>⤓ 빈 곳 강타 = 바닥에 꽂힘</span><span>🧍 사람 쪽 강타 = 못 막은 수비 옆으로</span><span>⌒ 긴 점선 = 볼처리 · 짧은 점선 = 페인트 등</span><span>▮ 네트 위 벽 = 블로킹</span><span>서브 = 서브라인 밖에서</span><span>✕ = 범실</span><span class="muted">굵을수록 많이 · 색 = 도넛 칸</span></div>`
-      + lkCtlHTML(id) + `</div>`;
+      + `<div class="cp-info" aria-live="polite"></div>`
+      // 지도 범례는 조작 줄 맨 앞 ⓘ 참고 창으로(TJ 12-23)
+      + lkCtlHTML(id, '', refBtn('공 궤적 지도 읽는 법', '<ul><li>⤓ 빈 곳 강타 = 바닥에 꽂힘</li><li>🧍 사람 쪽 강타 = 못 막은 수비 옆으로</li><li>⌒ 긴 점선 = 볼처리 · 짧은 점선 = 페인트 등</li><li>▮ 네트 위 벽 = 블로킹 · 서브 = 서브라인 밖에서 · ✕ = 범실</li><li>굵을수록 많이, 색 = 오른쪽 도넛 칸</li><li>궤적이나 도넛에 커서를 올리면(휴대폰은 눌러서) 그 포지션의 나머지 공 길도 나와요.</li></ul>')) + `</div>`;
   }
   function cpMapSVG(st){
     const {pills, flows, W, H, focus, names} = st, metric = st.metric || 'score';
@@ -15240,7 +15287,8 @@
     const base = taMetrics(allEs);
     let W = ms.filter(m=>m.result==='W'), L = ms.filter(m=>m.result==='L'); const D = ms.filter(m=>m.result==='D');
     const sw = ms.reduce((s,m)=>s+m.sw,0), sl = ms.reduce((s,m)=>s+m.sl,0);
-    const sec = (ic, title, sub, body, note) => body ? `<section class="ta-sec"><h4><span class="ta-ic">${ic}</span>${title}${sub?`<small>${sub}</small>`:''}</h4>${body}${note?`<p class="ta-note">${note}</p>`:''}</section>` : '';
+    // ref = 제목 옆 ⓘ 참고 단추를 누르면 뜨는 안내창 내용(긴 설명은 카드 밑에 늘어놓지 않고 여기로, TJ 12-23)
+    const sec = (ic, title, sub, body, note, ref) => body ? `<section class="ta-sec"><h4><span class="ta-ic">${ic}</span>${title}${ref ? refBtn(ref[0], ref[1]) : ''}${sub?`<small>${sub}</small>`:''}</h4>${body}${note?`<p class="ta-note">${note}</p>`:''}</section>` : '';
     const html = [], cum = []; // html = 🏐 우리팀 분석 탭(지금 이 팀의 모습), cum = 📈 누적 경기 분석 탭(경기가 쌓이며 달라진 것)
     // 1) 한눈에: 전적·세트·득점률(원 그래프)·점수
     const rate = base.rate||0, R = 26, C = 2*Math.PI*R;
@@ -15271,7 +15319,7 @@
       ms = msVs; allEs = ms.flatMap(m=>m.es); allRecs = ms.flatMap(m=>m.recs);
       W = ms.filter(m=>m.result==='W'); L = ms.filter(m=>m.result==='L');
     }
-    const sec2 = (ic, title, sub, body, note) => sec(ic, title + vsBadge, sub, body, note);
+    const sec2 = (ic, title, sub, body, note, ref) => sec(ic, title + vsBadge, sub, body, note, ref);
     // 3) 지금의 플레이 체제: 득점 루트 띠, 공격 위치 막대, 세터 배분 띠
     const routeObj = {}; allEs.filter(e=>e.bucket==='ourScore').forEach(e=>{ const k = e.main===FOUL_MAIN?'파울':e.main; routeObj[k]=(routeObj[k]||0)+1; });
     const pos = {};
@@ -15377,7 +15425,7 @@
     // 7) 상세 분석 누적: 그래프의 🔎 상세 분석을 모든 경기 기록으로. 위에 이미 있는 공격 위치·세터 배분(토스 방향)은 그대로 두고 빼요.
     taDetailData = {name:ms[0].me, es:allEs.filter(e=>e.team==='our'||e.team==='opp'), items:ms.flatMap(m=>m.items), recs:ms.flatMap(m=>m.side==='our' ? m.recs : m.recs.map(r=>({...r, entries:(r.entries||[]).map(e=>{ const n = normEntry(e); return n.team ? {...e, team:TA_SWAP[n.team], outcome:n.outcome} : e; })})))};
     html.push(sec2('🔎', '상세 분석 누적', `모든 경기를 합쳐 · 🔵 ${T} / 🔴 상대한 팀들`, `<div class="seg detail-filter" id="taDetailSeg" style="margin-top:2px;">${TA_DETAIL_TABS.map(([k,l])=>`<button type="button" data-tadetail="${k}" class="${k===taDetailTab?'active':''}">${l}</button>`).join('')}</div><div id="taDetailBody">${taDetailHTML()}</div>`,
-      '그래프의 🔎 상세 분석과 같은 그림을 이 팀이 나온 경기를 모두 합쳐 보여줘요. 공격 위치와 토스 방향은 위 "지금의 플레이 체제"의 공격 위치·세터 배분에서 보고, 토스는 📍 코트 위치의 토스에서 세터 자리부터 선으로 봐요. 코트 자리는 경기마다 그 경기 명단·대형으로 정하고, 이 팀이 상대팀 칸이었던 경기도 이 팀이 아래(🔵)에 오게 뒤집어 모아요. 공격 방식은 트리맵(칸이 클수록 많이 쓴 방식, 진한 부분 득점·빗금 범실)으로, 코트 위치의 득점·범실·실점은 3D 공 궤적 지도(포지션 자리에서 도넛의 방식마다 공이 날아가요: 빈 곳 강타는 바닥에, 사람 쪽 강타는 못 막은 수비 옆으로, 블로킹은 네트 위 벽, 서브는 서브라인 밖에서)로 그리고 오른쪽에 🔵·🔴 팀별 포지션 도넛을 놓아요. 지도 위 🔵 우리팀·🔴 상대팀 버튼을 누르면 그 팀만 지도와 도넛에 남고, 👀 두 팀 모두를 누르면 다시 함께 보여요. 궤적이나 도넛에 커서를 올리면 같은 기록이 함께 진해지고 그 포지션 나머지 공 길도 나와요. 블로킹·토스는 코트 그림에 팀마다 많은 3곳만 그려요. 블로킹은 위치별 막대를 누구 손에서·범실 유형 칸으로 나누고, 🔴 상대한 팀 선수 앞에는 그 팀 이름을 붙여 많은 12명만 칸으로 나눠요(나머지는 "그 밖").'));
+      '', ['상세 분석 누적', '<ul><li>그래프의 🔎 상세 분석과 같은 그림을 이 팀이 나온 <b>모든 경기</b>로 합쳐 보여줘요.</li><li>이 팀이 상대팀 칸이었던 경기도 늘 <b>아래(🔵)</b>에 오게 뒤집어 모아요. 코트 자리는 경기마다 그 경기 명단·대형으로 정해요.</li><li>공격 위치·세터 배분은 위 <b>지금의 플레이 체제</b>에서 봐요.</li><li>그림 읽는 법은 그림 제목 옆 <b>ⓘ 참고</b>에 있어요.</li></ul>']));
     // 한눈에(html[0])는 두 탭 위에 늘 보이고, 그 아래 탭 단추로 🏐 우리팀 분석 / 📈 누적 경기 분석을 나눠 봐요
     const hero = html.shift(), tab = taTab==='cum' ? 'cum' : 'our';
     const ourLb = scout ? `${T} 분석` : '우리팀 분석';
