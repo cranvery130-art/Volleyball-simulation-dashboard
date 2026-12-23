@@ -8708,6 +8708,7 @@
       }
     }catch(err){ console.error('applyRoomState failed', err); }
     try{ moveDefaultToStart(); }catch(err){ console.error('moveDefaultToStart failed', err); }
+    try{ fillDefaultScenarios(); }catch(err){ console.error('fillDefaultScenarios failed', err); }
   }
 
   function lockForViewOnly(){
@@ -9839,6 +9840,30 @@
         p.tactic = t;
       }
       p.startV = START_V;
+    });
+  }
+  // TJ 12-23: 기본 대형 폴더는 9인제의 서브·공격 상황마다 하나씩 기본값을 갖춰요.
+  // 빠진 상황(예: 상대 앞차·B속공, 우리 백A속공)은 기본 시작 대형으로 채우고, 도착 자리는 앱이 계산해요.
+  // 기본 대형 폴더가 아예 없는 방(지웠거나 다른 자료만 쓰는 방)과 직접 저장한 폴더는 건드리지 않아요.
+  function fillDefaultScenarios(){
+    if(!presets.some(p=>(p.folder||'')===DEFAULT_FOLDER)) return;
+    const keys = OPP_ATK_OPTIONS.map(o=>o[0]).concat(['SERVE'], Object.keys(ATTACKS), Object.keys(OUR_ATTACKS));
+    [...new Set(keys)].forEach(scen=>{
+      if(!(ATTACKS[scen] || OUR_ATTACKS[scen])) return;
+      if(presets.some(p=>(p.folder||'')===DEFAULT_FOLDER && resolveScenarioForPreset(p)===scen)) return;
+      const p = {name: SCEN_LABEL[scen] || scen, folder: DEFAULT_FOLDER, scenario: scen, comment: '', base: startOwnBase(), oppBase: startOppBase(scen), startV: START_V};
+      // 우리 공격 커버: 상대 블로킹·수비 도착 자리는 가장 비슷한 우리 공격(백A속공 → A속공) 기본 대형에서 빌려와요
+      const near = {OUR_BACKA:'OUR_C', OUR_BACKSLIDE:'OUR_C', OUR_TIMEDIFF:'OUR_C', OUR_R:'OUR_L', OUR_L:'OUR_R'}[scen];
+      const src = near && presets.find(q=>(q.folder||'')===DEFAULT_FOLDER && resolveScenarioForPreset(q)===near);
+      const srcTo = src && src.tactic && src.tactic.to && src.tactic.to[near];
+      if(srcTo){
+        const t = tacticSnap(scen), to = {};
+        Object.keys(srcTo).forEach(id=>{ if(Object.prototype.hasOwnProperty.call(ORIGINAL_OPP_BASE, id)) to[id] = srcTo[id].slice(); });
+        t.to = Object.assign({}, t.to, {[scen]: to});
+        if(src.tactic.atk && src.tactic.atk.softOppBlock){ t.atk = t.atk || {}; t.atk.softOppBlock = src.tactic.atk.softOppBlock.slice(); }
+        p.tactic = t;
+      }
+      presets.push(p);
     });
   }
   function arrivalFor(base, oppBase, scen, tactic){
