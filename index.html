@@ -982,6 +982,37 @@
     .mission-motto{ margin:2px 0 10px; font-size:16.5px; }
   }
   .modal-overlay{ position:fixed; inset:0; background:rgba(0,0,0,0.72); -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px); z-index:1100; display:flex; align-items:center; justify-content:center; padding:20px; }
+  /* 🔗 분석 조회 링크 창(계획서 3단계): 각진 결, 버튼 44px */
+  .look-card{ max-width:520px; border-radius:4px; max-height:88dvh; padding:22px 18px 18px; }
+  .look-card h2{ margin:0 0 6px; }
+  .look-team{ margin:10px 0 8px; font-size:15px; }
+  .look-scope{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .look-opt{ display:flex; gap:8px; align-items:flex-start; padding:10px; min-height:44px; border:1.5px solid var(--border-2); border-radius:4px; cursor:pointer; background:var(--panel-2); }
+  .look-opt:has(input:checked){ border-color:var(--accent); background:color-mix(in srgb, var(--accent) 14%, var(--panel)); }
+  .look-opt input, .look-names input{ width:18px; height:18px; margin:2px 0 0; flex:none; accent-color:var(--accent); }
+  .look-opt small, .look-names small{ display:block; color:var(--text-dim); font-size:12px; font-weight:400; margin-top:2px; }
+  .look-opps{ margin-top:8px; }
+  .look-opps .chip-btn{ border-radius:4px; min-height:44px; }
+  .look-names{ display:flex; gap:8px; align-items:flex-start; margin:10px 0 8px; font-size:14px; cursor:pointer; }
+  .look-warn{ margin:0 0 10px; font-size:13px; }
+  #btnLookCreate{ width:100%; min-height:46px; }
+  .look-result{ display:flex; gap:6px; margin-top:8px; }
+  .look-result input{ flex:1; min-width:0; font-size:16px; }
+  .look-h{ margin:16px 0 6px; font-size:15px; border-top:1px dashed var(--border-2); padding-top:12px; }
+  .look-h small{ color:var(--text-dim); font-weight:400; }
+  .look-list{ display:grid; gap:6px; }
+  .look-row{ border:1px solid var(--border-2); border-radius:4px; padding:8px 10px; background:var(--panel-2); }
+  .look-row-t b{ display:block; font-size:14px; }
+  .look-row-t small{ color:var(--text-dim); font-size:12px; }
+  .look-row-b{ display:flex; gap:6px; margin-top:6px; flex-wrap:wrap; }
+  .look-row-b .btn{ min-height:44px; flex:1 1 auto; }
+  .look-row-b .btn.danger{ color:var(--opp); border-color:var(--opp); }
+  .ta-look-row{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .ta-look-row .btn{ min-height:44px; }
+  .ta-look-row .field-note{ margin:0; }
+  .look-banner{ margin:0 0 10px; }
+  body.look-view #btnShareFolderLink{ display:none !important; }
+  @media (max-width:480px){ .look-scope{ grid-template-columns:1fr; } }
   .modal-card{ position:relative; max-width:560px; width:100%; max-height:85vh; overflow-y:auto; background:var(--panel); border:1px solid var(--border-2); border-radius:20px; padding:28px 24px 22px; box-shadow:var(--shadow); }
   .modal-card h2{ font-family:var(--display); font-weight:800; margin:0 0 14px; font-size:19px; letter-spacing:-0.01em; }
   .modal-close{ position:absolute; top:14px; right:14px; background:var(--panel-2); border:1px solid var(--border-2); color:var(--text-dim); width:28px; height:28px; border-radius:50%; cursor:pointer; font-size:13px; }
@@ -3316,6 +3347,8 @@
   //  vtShares/{번호}                조회 링크 자료 {value: JSON 글자({v, videoAnalysis}), updatedAt}
   //  vtShareOwners/{번호}           그 링크의 주인 방 {room} (아무도 못 읽음)
   //  kv/vt:room:{코드}              예전 방식 방(개설자가 로그인하면 새 방식으로 옮기고 지워요)
+  //  vtLookSlots/{uid}_{1~5}        분석 조회 링크 자리(이 기기 것만, 5개까지) {id, owner, at}
+  //  vtLooks/{번호}                 분석 조회 링크 자료 {owner, slot, value(압축 글자), createdAt, updatedAt, expiresAt(30일), v}
   // ───────────────────────────────────────────────────────────────
   function createVTStore(db, auth, FieldValue){
     const normCode = code => String(code||'').trim().toLowerCase().replace(/[\/\.\s#\[\]]/g,'-');
@@ -3589,6 +3622,49 @@
       try{ return JSON.parse(snap.data().value); }catch(e){ return null; }
     }
 
+    // ---------- 분석 조회 링크(2026-12-23, 계획서 3단계) ----------
+    // 방 없이 혼자 쓰는 기기도 '공유'를 누른 순간의 분석 묶음 하나만 올려요. 받은 사람은 로그인 없이 보기만 해요.
+    //  vtLookSlots/{uid}_{1~5}  이 기기의 링크 자리 {id, owner, at} — 한 기기에 링크는 5개까지(자리를 다시 쓰면 예전 링크는 안 열려요)
+    //  vtLooks/{번호}            조회 자료 {owner, slot, value(압축 글자), createdAt, updatedAt, expiresAt, v} — 기한(30일)이 지나면 규칙이 막아요
+    const LOOK_SLOTS = 5, LOOK_LIMIT = 900000;
+    const lookRef = id => db.collection('vtLooks').doc(id);
+    const lookSlotRef = (u, n) => db.collection('vtLookSlots').doc(u + '_' + n);
+    async function createLook(slot, value, days){
+      const u = await uid();
+      const id = randomId();
+      let oldId = null;
+      try{ const s = await lookSlotRef(u, slot).get(); if(s.exists) oldId = s.data().id || null; }catch(e){ if(!isDenied(e)) throw e; }
+      const expiresMs = Date.now() + Math.min(30, days || 30) * 864e5;
+      const batch = db.batch();
+      if(oldId) batch.delete(lookRef(oldId));
+      batch.set(lookSlotRef(u, slot), {id, owner: u, at: FieldValue.serverTimestamp()});
+      batch.set(lookRef(id), {owner: u, slot, value, v: 1, createdAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp(),
+        expiresAt: firebase.firestore.Timestamp.fromMillis(expiresMs)});
+      await batch.commit();
+      return {id, expiresAt: expiresMs};
+    }
+    async function updateLook(id, value){
+      await lookRef(id).update({value, updatedAt: FieldValue.serverTimestamp()});
+    }
+    async function revokeLook(id, slot){
+      const u = await uid();
+      const batch = db.batch();
+      batch.delete(lookRef(id));
+      let mine = false;
+      try{ const s = await lookSlotRef(u, slot).get(); mine = s.exists && s.data().id===id; }catch(e){}
+      if(mine) batch.delete(lookSlotRef(u, slot));
+      await batch.commit();
+    }
+    // 링크 번호로 읽어요. 꺼졌거나 기한이 지났으면 규칙이 막아서 null이에요.
+    async function readLook(id){
+      try{
+        const snap = await lookRef(id).get();
+        if(!snap.exists) return null;
+        const d = snap.data(), ms = t => t && t.toMillis ? t.toMillis() : null;
+        return {value: d.value, createdAt: ms(d.createdAt), updatedAt: ms(d.updatedAt), expiresAt: ms(d.expiresAt)};
+      }catch(e){ if(isDenied(e)) return null; throw e; }
+    }
+
     // 코드 삭제: 조회 링크 → 다른 구성원 → 자료·비밀번호 → 내 구성원 문서 순서로 지워요(개설자 전용).
     async function deleteRoom(c){
       const u = await uid();
@@ -3612,7 +3688,8 @@
     return { normCode, ensureSignedIn, uid, hashPassword, probe, readMyMember, readData, writeData, updateData, DATA_LIMIT,
              createRoom, enter, rejoin, listMembers, updateMember, removeMember, changePassword,
              issueRecoveryCode, recoverCreator, normRecovery,
-             getShareId, createShare, updateShare, revokeShare, readShare, deleteRoom };
+             getShareId, createShare, updateShare, revokeShare, readShare, deleteRoom,
+             LOOK_SLOTS, LOOK_LIMIT, createLook, updateLook, revokeLook, readLook };
   }
   // 화면 아래에 잠깐 떴다 사라지는 짧은 알림(확인 버튼이 필요 없는 안내에 써요)
   window.vtToast = function(msg, ms){
@@ -3831,6 +3908,31 @@
   </div>
 </div>
 
+<!-- 🔗 분석 조회 링크(계획서 3단계): 팀 누적 분석을 보기 전용 링크로 보내요 -->
+<div id="lookModal" class="modal-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="lookTitle">
+  <div class="modal-card look-card">
+    <button class="modal-close" id="btnCloseLook" type="button" aria-label="닫기">✕</button>
+    <h2 id="lookTitle">🔗 분석 조회 링크</h2>
+    <p class="field-note" style="margin-top:0;">받은 사람은 로그인 없이 <b>보기만</b> 해요. 고르는 경기의 기록만 올라가고, 전술 시뮬레이션·다른 경기는 보이지 않아요.</p>
+    <div class="look-team" id="lookTeamLine"></div>
+    <div class="look-scope" role="radiogroup" aria-label="보낼 범위">
+      <label class="look-opt"><input type="radio" name="lookScope" value="all" checked><span><b>팀 누적 분석 전체</b><small id="lookAllNote"></small></span></label>
+      <label class="look-opt"><input type="radio" name="lookScope" value="opp"><span><b>고른 상대팀 경기만</b><small>상대팀을 골라요(여러 팀도 돼요)</small></span></label>
+    </div>
+    <div class="chip-pick look-opps" id="lookOppChips"></div>
+    <label class="look-names"><input type="checkbox" id="lookNames"><span>선수 이름·메모·코치 의견도 넣기 <small>끄면 포지션·등번호만 보여요</small></span></label>
+    <div class="note-box look-warn">링크를 가진 사람은 누구나 볼 수 있어요. 상대팀 분석이 밖으로 퍼질 수 있으니 보낼 사람에게만 보내요. 링크는 <b>30일 뒤</b> 열리지 않고, 그 전에도 아래에서 끌 수 있어요.</div>
+    <button class="btn primary" id="btnLookCreate" type="button">🔗 링크 만들기</button>
+    <div class="look-result" id="lookResult" style="display:none;">
+      <input type="text" id="lookLinkInput" class="login-input" readonly aria-label="만든 조회 링크">
+      <button class="btn" id="btnLookCopy" type="button">복사</button>
+    </div>
+    <h3 class="look-h">내 공유 링크 <small id="lookCount"></small></h3>
+    <div class="look-list" id="lookList"></div>
+    <p class="field-note" style="margin-bottom:0;">기록을 고친 뒤에는 <b>🔄 다시 공유</b>를 눌러야 받은 화면이 바뀌어요(링크 주소는 그대로예요). 한 기기에 링크는 5개까지예요.</p>
+  </div>
+</div>
+
 <!-- ℹ️ 세부 상황 고르는 기준: 빠른 기록 코트 위 "ℹ️ 고르는 기준" 버튼으로 여는 대시보드형 안내창 -->
 <div id="qrCritModal" class="modal-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="qrCritTitle">
   <div class="modal-card qc-card">
@@ -4011,7 +4113,7 @@
         <li><b>경기 분석(수동)</b>경기를 보며 <b>결과 → 코트에서 선수 → 그 선수가 한 일 → 기록하기</b> 순서로 1점씩 남겨요. 네트싸움처럼 상대 선수가 얽힌 장면은 양 팀 선수를 함께 눌러 <b>관련 선수</b>로 남겨요(점수는 1점만). 토스 순서·공 방향은 필요할 때만 더해요(PC는 키보드 단축키로 토스 순서와 결과를 바로 넣어요). 세트별 점수, 득점·실점 원인, 블로킹, 세터 배분을 그래프로 보여 주고, <b>경기마다 폴더</b>로 저장해요.</li>
         <li><b>팀 누적 분석</b>저장한 경기 폴더에서 <b>한 팀의 경기</b>를 모아 지금의 모습(<b>우리팀 분석</b>)과 경기가 쌓이며 달라진 것(<b>누적 경기 분석</b>)을 보여 줘요. 우리팀을 정해 두면 다른 팀은 상대 전력 분석으로 바뀌어요.</li>
         <li><b>경기 분석(AI)</b>정확도를 높이는 중이라 잠시 쉬어요.</li>
-        <li><b>공유</b>대형은 <b>보기 전용 링크나 GIF</b>로, 경기 분석은 <b>조회 링크</b>로 보내요.</li>
+        <li><b>공유</b>대형은 <b>보기 전용 링크나 GIF</b>로, 팀 누적 분석은 <b>🔗 조회 링크</b>로 보내요. 조회 링크는 그 팀의 모든 경기나 고른 상대팀 경기만 담고, 받은 사람은 로그인 없이 보기만 해요(30일 뒤 닫혀요).</li>
         <li><b>이 기기에 저장</b>코드·비밀번호 없이 바로 시작해요. 대형·기록·분석은 <b>이 기기 브라우저</b>에 저장돼서 인터넷이 끊겨도 기록할 수 있어요. ⚙️ 설정의 <b>💾 백업 파일 받기</b>로 파일 하나에 모두 받아 두고, 다른 기기에서는 <b>📂 백업 파일 불러오기</b>로 열어요.</li>
         <li><b>구글 드라이브로 이어 쓰기</b>⚙️ 설정에서 켜면(고르는 기능) 기록이 <b>내 구글 드라이브의 이 앱 전용 숨은 폴더</b>에도 올라가서, 같은 구글 계정으로 켠 PC·휴대폰에서 같은 기록을 이어 써요. 기록은 늘 이 기기에 먼저 저장되고 인터넷이 되면 맞춰요. 양쌤 서버에는 올라가지 않아요.</li>
         <li><b>화면 모드</b>기본(양쌤)·눈 보호 중에서 골라요. 모든 탭(전술 시뮬레이션·경기 분석(수동)·팀 누적 분석)이 같은 대시보드 구조와 주황 코트(청록 바닥)로 보여서 탭을 바꿔도 화면 구조가 그대로예요. 기본은 흰 바탕에 남색 글자로 또렷하고, 눈 보호는 따뜻한 종이색 바탕과 갈색 글자로 파란빛·눈부심을 줄이고 움직임 효과를 줄이며 글 줄 간격을 넓혀요.</li>
@@ -4132,7 +4234,8 @@
           <li>방금 한 기록을 <b>↩️ 되돌리기</b>하면 그 기록의 결과·고른 선수와 한 일(관련 선수 포함)·토스 순서가 다시 골라진 채로 돌아와서, 고쳐서 바로 다시 기록할 수 있어요. 되돌리기는 지금 열린 화면에서만 기억해요. 새로고침하거나 다른 폴더를 불러오면 초기화돼요.</li>
           <li><b>🧭 바로가기</b>: PC·휴대폰 가로·태블릿 가로에서는 화면 오른쪽 가장자리에 늘 붙어 있는 아이콘 줄이에요. PC 창을 좁힌 화면(900px 미만)에서는 처음엔 숨어 있다가, 화면 아래 오른쪽의 <b>🧭 바로가기</b> 책갈피를 누르면 아래에서 한 줄로 나와요(옆으로 밀어 넘기고, <b>닫기</b>나 바깥을 누르면 들어가요). 바로가기는 지금 보고 있는 탭에 따라 달라져요. <b>📝 경기 분석(수동)</b>에서는 주황 머리말 아래 경기 폴더·기록·그래프(요약 항목·추세·상세 분석)·종합 분석(주제별)·코치 의견이, <b>📊 팀 누적 분석</b>에서는 파란 머리말 아래 팀 고르기·한눈에·전체 지표·플레이 체제·처음 vs 지금·실점 원인·경기별 흐름·상대팀별·승부 열쇠·상세 분석 누적과 성장·온도표·위기·실점 구성(상대를 한 팀만 고르면 대비 전략도)이 나와요(🏐 우리팀 분석 항목은 <b>우리팀</b>, 📈 누적 경기 분석 항목은 <b>누적</b> 묶음 이름 아래에 모이고, 다른 탭의 항목을 누르면 그 탭으로 바뀌어요). 맨 위 색 칸이 지금 보는 탭(주황 = 수동 분석, 파랑 = 팀 누적)이고, 맨 아래 따로 붙은 <b>탭 바꾸기</b> 단추(📊 팀 누적 / 📝 수동 분석)를 누르면 다른 탭으로 바뀌어요(목록이 길어도 늘 보여요). 아이콘을 누르면 그곳으로 바로 이동해요(휴대폰·태블릿에서는 영상 칸이 빠지고, 빠른 기록 모드 중에는 레일이 숨어요). 지금 보고 있는 곳은 옅은 색 바탕과 제 색 아이콘으로 표시되고(나머지 아이콘은 흐린 회색), 접힌 칸이나 다른 그래프 탭도 알아서 펼쳐요.</li>
           <li>쓰는 분이 많아 서버의 하루 사용량이 다 차면 <b>잠시 쉬어 가는 중이에요</b> 카드가 떠서 다시 열리는 시각(보통 한국 시간 오후 5시쯤)을 알려 줘요. 그동안 기록한 것은 이 기기 화면에만 남으니 창을 닫지 말고, 다시 열리면 한 번 더 저장내용 고치기해 주세요.</li>
-          <li>"종합 분석"은 AI 평가가 아니라 기록을 집계한 통계예요. <b>🔗 조회 링크</b>를 받은 사람은 코드·비밀번호 없이 링크만 열면 그 경기 폴더의 분석 화면이 바로 열리고(기록 칸은 접혀 있고 종합 분석·그래프가 먼저 크게 보여요. 기록은 맨 아래에 있어요), 조회 링크는 방마다 하나라서 이 방의 다른 경기 폴더와 포지션 명단도 볼 수 있어요. 조회 링크로 들어온 화면에서는 기록을 남기거나 고칠 수 없고, 전술 시뮬레이션·설정 화면은 보이지 않아요. 링크에는 코드·비밀번호 대신 무작위 번호만 담겨서, 받은 사람은 경기 폴더 분석만 보고 방에는 들어갈 수 없어요. 링크는 개설자나 수정 권한 구성원이 처음 한 번 만들어야 하고, 기록이 자동 저장될 때마다 링크 화면도 최신으로 바뀌어요. 링크가 퍼졌다면 <b>🔄 새 링크로 바꾸기</b>나 <b>🚫 링크 끄기</b>를 눌러요(개설자·수정 권한 구성원만 할 수 있고, 모든 폴더의 예전 링크가 함께 끊겨요). 예전 방식 링크(주소에 코드가 보이던 링크)는 더 이상 열리지 않으니 새로 만들어 보내주세요.</li>
+          <li><b>🔗 분석 조회 링크</b>(이 기기 저장): 📊 팀 누적 분석에서 팀을 고른 뒤 <b>🔗 조회 링크로 보내기</b>를 누르면, <b>팀 누적 분석 전체</b>(그 팀이 나온 모든 경기)나 <b>고른 상대팀 경기만</b> 담은 보기 전용 링크가 만들어져요. 저장된 폴더 불러오기의 🔗를 누르면 그 경기 상대팀이 미리 골라져요. 고른 경기의 기록만 서버에 한 번 올라가고, 선수 이름·직접 쓴 메모·코치 의견은 기본으로 빼요(포지션·등번호만, 켜면 넣어요). 받은 사람은 로그인 없이 팀 누적 분석과 담긴 경기의 한 경기 분석을 보기만 하고, 전술 시뮬레이션·다른 경기는 볼 수 없어요. 링크는 만든 날부터 <b>30일 뒤</b> 열리지 않고, 한 기기에 <b>5개까지</b>예요. 기록을 고친 뒤에는 내 공유 링크의 <b>🔄 다시 공유</b>를 눌러야 받은 화면이 바뀌고, <b>🚫 끄기</b>를 누르면 바로 닫혀요. 링크를 가진 사람은 누구나 볼 수 있으니 보낼 사람에게만 보내요. 대형 공유 링크(🔗 링크·GIF)는 서버를 쓰지 않아 그대로예요.</li>
+          <li>"종합 분석"은 AI 평가가 아니라 기록을 집계한 통계예요. 예전 팀 코드 방의 <b>🔗 조회 링크</b>를 받은 사람은 코드·비밀번호 없이 링크만 열면 그 경기 폴더의 분석 화면이 바로 열리고(기록 칸은 접혀 있고 종합 분석·그래프가 먼저 크게 보여요. 기록은 맨 아래에 있어요), 조회 링크는 방마다 하나라서 이 방의 다른 경기 폴더와 포지션 명단도 볼 수 있어요. 조회 링크로 들어온 화면에서는 기록을 남기거나 고칠 수 없고, 전술 시뮬레이션·설정 화면은 보이지 않아요. 링크에는 코드·비밀번호 대신 무작위 번호만 담겨서, 받은 사람은 경기 폴더 분석만 보고 방에는 들어갈 수 없어요. 링크는 개설자나 수정 권한 구성원이 처음 한 번 만들어야 하고, 기록이 자동 저장될 때마다 링크 화면도 최신으로 바뀌어요. 링크가 퍼졌다면 <b>🔄 새 링크로 바꾸기</b>나 <b>🚫 링크 끄기</b>를 눌러요(개설자·수정 권한 구성원만 할 수 있고, 모든 폴더의 예전 링크가 함께 끊겨요). 예전 방식 링크(주소에 코드가 보이던 링크)는 더 이상 열리지 않으니 새로 만들어 보내주세요.</li>
         </ul></div>
         </div>
       </div>
@@ -4610,6 +4713,7 @@
     <button type="button" class="va-nav-fab" id="vaNavFab" aria-expanded="false" title="바로가기"><span class="ic">🧭</span><span class="fl">이동</span></button>
     <div class="va-nav-backdrop" id="vaNavBackdrop"></div>
   </nav>
+  <div class="note-box look-banner" id="lookViewBanner" style="display:none;"></div>
   <div class="seg va-tabs" id="vaTabSeg" role="tablist" aria-label="경기 영상 분석 보기">
     <button type="button" role="tab" data-vatab="match" class="active" aria-selected="true"><b>🎬 한 경기 분석</b><small>경기 기록 · 그래프 · 종합 분석</small></button>
     <button type="button" role="tab" data-vatab="team" aria-selected="false"><b>📊 팀 누적 분석</b><small>저장 경기를 모아 한 팀 분석</small></button>
@@ -4623,8 +4727,9 @@
         <button class="btn primary" id="btnTeamAnalysis" type="button">📊 분석하기</button>
       </div>
       <div class="chip-pick ta-chips" id="teamAnalysisChips"></div>
+      <div class="ta-look-row" id="taLookRow" style="display:none;"><button class="btn" id="btnTaLook" type="button">🔗 조회 링크로 보내기</button><span class="field-note">이 팀 분석을 보기 전용 링크로 보내요</span></div>
       <div class="field-note" style="margin-top:6px;">고른 부에서 <b>이 팀 이름이 적힌 경기</b>만 모아 <b>성적·플레이 체제·실점 원인·경기별 흐름</b>을 그래프로 보여 줘요. 그래프를 누르거나 마우스를 올리면 정확한 수가 나와요. 팀을 고른 뒤 점선 칩을 누르면 상대팀을 여러 개 골라 그 경기만 봐요.</div>
-      <details class="note-more"><summary>자세히</summary><div class="field-note">우리팀·상대팀 어느 쪽에 적혔든 모아요. 보여 주는 것: 전체 성적, 지금의 플레이 체제(주 득점 루트·공격 위치·세터 배분), 실점 원인(구역별 코트와 범실·상대 득점 순위), 강했던·약했던 경기, 상대팀별 강했던 면·약했던 면, 이긴 경기와 진 경기를 가른 지표. 경기 폴더에서 <b>⭐ 우리팀</b>을 정했으면 이 화면을 열자마자 우리팀을 분석하고, 다른 팀은 <b>🔍 상대 전력 분석</b>(막을 것·유도할 범실·잘 통한 공격·맞대결 전적)으로 보여 줘요.</div></details>
+      <details class="note-more"><summary>자세히</summary><div class="field-note">우리팀·상대팀 어느 쪽에 적혔든 모아요. 보여 주는 것: 전체 성적, 지금의 플레이 체제(주 득점 루트·공격 위치·세터 배분), 실점 원인(구역별 코트와 범실·상대 득점 순위), 강했던·약했던 경기, 상대팀별 강했던 면·약했던 면, 이긴 경기와 진 경기를 가른 지표. 경기 폴더에서 <b>⭐ 우리팀</b>을 정했으면 이 화면을 열자마자 우리팀을 분석하고, 다른 팀은 <b>🔍 상대 전력 분석</b>(막을 것·유도할 범실·잘 통한 공격·맞대결 전적)으로 보여 줘요. 분석한 뒤 <b>🔗 조회 링크로 보내기</b>로 이 팀의 모든 경기나 고른 상대팀 경기만 보기 전용 링크로 보낼 수 있어요(이름은 기본으로 빼고, 30일 뒤 닫혀요).</div></details>
       <div id="teamAnalysisResult"></div>
   </div>
   <span id="matchSaveHome" hidden></span>
@@ -4687,7 +4792,7 @@
         <button class="btn primary" id="btnSwapSides" type="button">⇄ 🔵 우리 쪽으로 바꾸기</button>
       </div>
       <div class="field-note" style="margin-top:4px;">폴더를 고르면 <b>그 경기로 화면이 바뀌고</b>, 이후 기록은 그 폴더에 저장돼요. ✏️ 이름 바꾸기 · 📄 복제 · 🗑️ 삭제</div>
-      <details class="note-more"><summary>자세히</summary><div class="field-note">고를 때마다 서버의 최신 내용을 받아 와서, 휴대폰·PC를 함께 써도 다른 기기에서 저장한 기록이 그대로 불러와져요. 부를 안 정한 예전 폴더는 📋 경기 정보가 펼쳐져서 바로 고를 수 있어요. 🔗 조회 링크를 받은 사람은 비밀번호 없이 열어 경기 분석만 보고 방에는 들어올 수 없어요. 링크는 방마다 하나라서 이 방의 다른 경기 폴더와 포지션 명단도 보여요. 🔄 새 링크로 바꾸기·🚫 링크 끄기를 하면 모든 폴더의 예전 링크가 함께 끊겨요(개설자·수정 권한 구성원만).</div></details>
+      <details class="note-more"><summary>자세히</summary><div class="field-note">고를 때마다 서버의 최신 내용을 받아 와서, 휴대폰·PC를 함께 써도 다른 기기에서 저장한 기록이 그대로 불러와져요. 부를 안 정한 예전 폴더는 📋 경기 정보가 펼쳐져서 바로 고를 수 있어요. <span class="only-local">🔗를 누르면 이 경기 상대팀 경기만 고른 <b>분석 조회 링크</b> 창이 열려요(📊 팀 누적 분석의 🔗 조회 링크로 보내기와 같아요).</span><span class="only-room">🔗 조회 링크를 받은 사람은 비밀번호 없이 열어 경기 분석만 보고 방에는 들어올 수 없어요. 링크는 방마다 하나라서 이 방의 다른 경기 폴더와 포지션 명단도 보여요. 🔄 새 링크로 바꾸기·🚫 링크 끄기를 하면 모든 폴더의 예전 링크가 함께 끊겨요(개설자·수정 권한 구성원만).</span></div></details>
       <div id="shareFolderLinkBox" style="display:none; margin-top:8px;">
         <input type="text" id="shareFolderLinkInput" class="login-input" style="margin-top:0;" readonly>
         <button class="btn" id="btnCopyFolderLink" style="margin-top:6px;">링크 복사</button>
@@ -7100,6 +7205,7 @@
     return JSON.parse(new TextDecoder().decode(raw));
   }
   function shareBaseUrl(){ return location.href.split('#')[0].split('?')[0]; }
+  window.__encodeShare = encodeShare; window.__decodeShare = decodeShare; // 분석 조회 링크(경기 영상 분석 스크립트)도 같은 압축을 써요
 
   document.querySelectorAll('#shareTabSeg button').forEach(btn=>{
     btn.addEventListener('click', ()=>{
@@ -8876,7 +8982,7 @@
   (async function tryAutoRejoin(){
     if(!storageOk) return;
     const params = urlParams();
-    if(params.get('code') || params.get('share')) return; // an explicit shared link always wins over a remembered session
+    if(params.get('code') || params.get('share') || params.get('look')) return; // an explicit shared link always wins over a remembered session
     if(location.hash.startsWith('#vshare=')) return; // 대형 공유 링크는 로그인 없이 보기 전용으로 열어요
     let lastCode = null;
     try{ lastCode = localStorage.getItem(LAST_CODE_KEY); }catch(err){ return; }
@@ -9997,7 +10103,7 @@
     document.getElementById('createPane').style.display = 'none';
     document.getElementById('enterPane').style.display = 'block';
     const p = urlParams();
-    if(p.get('code') || p.get('share') || p.get('login') || location.hash.startsWith('#vshare=')) return;
+    if(p.get('code') || p.get('share') || p.get('look') || p.get('login') || location.hash.startsWith('#vshare=')) return;
     let last = null; try{ last = localStorage.getItem(LAST_CODE_KEY); }catch(err){}
     if(last && storageOk) return; // 위의 tryAutoRejoin이 방으로 다시 들어가고, 안 되면 이 기기 기록으로 열어요
     startLocalMode(last ? '예전 팀 코드 방에 연결하지 못해서 이 기기 기록으로 열었어요.' : '');
@@ -10288,11 +10394,18 @@
         text:'맨 위 <b>📊 팀 누적 분석</b> 탭을 눌러(한 경기 기록·그래프는 <b>📝 경기 분석(수동)</b>) 먼저 <b>남자부·여자부</b>를 고르고, 팀 이름을 적거나 아래 팀 이름 버튼을 누르면 그 부의 저장된 폴더 중 그 팀이 나온 경기(우리팀·상대팀 어느 쪽이든)를 모두 모아 분석해요. 같은 팀 이름이어도 다른 부 기록은 섞이지 않아요. 전체 성적과 지표, 지금의 플레이 체제(주 득점 루트·공격 위치·세터 배분), 실점 원인(구역별 코트와 범실·상대 득점 순위), 경기별로 가장 강했던·약했던 경기, 상대팀별 강했던 면·약했던 면, 이긴 경기와 진 경기를 가른 지표(승부 열쇠)와 어떤 상대에 강하고 약한지를 그래프로 보여줘요(득점률 원, 지표 막대, 득점·실점 구성 가로 막대, 구성 띠, 실점 코트·순위, 경기별 흐름 선, 상대팀별 좌우 막대, 성장 곡선·레이더·폭포·온도표 같은 성장 그래프). 한눈에 아래는 <b>🏐 우리팀 분석</b>(전체 지표·대비 전략·플레이 체제와 그 옆 처음 vs 지금 레이더·실점 원인·상세 분석 누적)과 <b>📈 누적 경기 분석</b>(성장 분석·경기별 흐름·온도표·위기 관리·실점 구성 변화·상대팀별·승부 열쇠) 두 탭으로 나뉘어요. <b>🌡️ 온도표</b>에서 칸 하나를 누르면(PC는 커서를 올리면) 그 칸을 어떤 기록 몇 개로 계산했는지 안내창으로 떠요. <b>📋 전체 지표</b> 위의 상대팀 버튼(예: vs 한빛)을 누르면 그 팀과 한 경기만으로 지표를 다시 계산하고, 막대의 점선으로 모든 경기 평균과 비교해요. 버튼을 여러 개 누르면(✓) 고른 팀들과 한 경기만 합쳐서 보고, 다시 누르면 빠져요. 맨 위 팀 이름 칩에서도 분석할 팀을 고른 뒤 점선 칩(그 팀과 한 상대)을 눌러 상대팀을 여러 개 고를 수 있어요(📊 분석 중 칩을 한 번 더 누르면 분석할 팀을 다시 골라요). 📈 누적 경기 분석의 <b>🆚 상대팀별</b>에서 팀 줄을 눌러도 똑같이 골라지고, 카드 맨 위에 고른 팀과 <b>모두 빼기</b>가 보여요. 그 아래 <b>🧠 대비 전략</b>은 서브·리시브·토스·공격·블로킹·범실마다 평소 → 상대전 값, 상대의 전력(그 팀이 다른 팀과 한 경기 기록까지), 대비책을 정리해요. 두 탭의 카드들도 고른 상대와 한 경기 기준으로 바뀌어요(대비 전략은 한 팀만 골랐을 때 나와요). <b>🔻 실점 원인</b> 카드는 플레이 체제·처음 vs 지금 아래에 따로 있어요. 왼쪽은 이 팀 코트, 오른쪽은 <b>⚠️ 이 팀 범실로 내준 점수</b>·<b>🔴 상대가 잘해서 낸 점수</b> 순위예요(좁은 화면은 코트가 위). <b>코트 그림</b>은 이 팀 코트만 가로로 눕혀(오른쪽이 네트, 위가 네트를 볼 때 왼쪽) 앞·가운데·뒤 9구역과 네트 칸을 보여줘요. <b>색이 진할수록 그 구역에서 많이 잃은 것</b>이고, 숫자는 잃은 점수예요. 공 방향·9칸·블로킹 위치를 기록한 실점만 칠하고(✨ 추천 공 방향은 코트 위치 분석에서 켰을 때만), 상대 코트 쪽에 떨어진 공과 자리 기록이 없는 실점은 그림 아래에 몇 점인지 따로 적어요. 순위는 이 팀 범실과 상대가 낸 점수를 따로 나눠 각각 많은 순서로 놓고, 묶음마다 80%를 만드는 원인을 진하게 보여줘요. 줄에 커서를 대면(휴대폰은 누르면) 코트에는 그 원인이 난 구역만 남고, 그 묶음 아래 칸에 자세한 내역이 나와요(누르면 고정, 한 번 더 누르면 전체): 상대 득점은 <b>팀끼리 먼저 묶고 그 안에서 어느 선수(포지션)</b>가 냈는지(명단에 이름이 없으면 등번호, 선수를 안 남겼으면 "선수 미기록"과 공격 자리), 범실은 어떤 종류였는지예요. 범실 묶음 아래에는 <b>파울 종류</b>(네트터치·오버넷 등)도 늘 한 줄로 보여요. 맨 아래 <b>🔎 상세 분석 누적</b>에서는 공격 · 블로킹 · 토스 · 코트 위치 득점/실점/범실을 모든 경기를 합쳐 볼 수 있어요. 팀 이름은 폴더의 📋 경기 정보에 적은 이름으로 찾아요. <b>⭐ 우리팀</b>을 정했으면 열자마자 우리팀을 보여주고, 다른 팀은 <b>🔍 상대 전력 분석</b>으로 우리팀이 그 팀을 만났을 때 막을 것·노릴 것을 먼저 정리해요.',
         scene:`<div class="mk-card"><div class="mk-h">📊 팀 누적 분석</div><div class="mk-row"><span class="mk-btn k-t1">위드나인 5경기</span><span class="mk-btn">한빛 2경기</span><span class="mk-btn">다온 1경기</span></div>
           <div class="mk-col k-res" style="display:none;"><div class="mk-lbl"><b>위드나인</b> · 5경기 4승 1패 · 득점률 53%</div><div class="mk-row"><span class="mk-btn">🏐 우리팀 분석</span><span class="mk-btn on">📈 누적 경기 분석</span></div><div class="mk-list"><div class="mk-item">승 · 9/12 vs 한빛전 · 75:45</div><div class="mk-item">패 · 9/19 vs 새솔전 · 57:75</div></div><div class="mk-lbl">🔑 승부 열쇠: 서브 효율(이긴 경기 56% · 진 경기 29%)</div></div></div>`,
-        script:[ {click:'.k-t1', then:(el,sc)=>{ el.classList.add('on'); sc.querySelector('.k-res').style.display='flex'; }}, {wait:2200} ] }
+        script:[ {click:'.k-t1', then:(el,sc)=>{ el.classList.add('on'); sc.querySelector('.k-res').style.display='flex'; }}, {wait:2200} ] },
+      { title:'팀 분석을 조회 링크로 보내요',
+        text:'팀을 분석한 뒤 <b>🔗 조회 링크로 보내기</b>를 눌러 <b>팀 누적 분석 전체</b>나 <b>고른 상대팀 경기만</b> 골라 링크를 만들어요. 받은 사람은 로그인 없이 <b>보기만</b> 해요. 선수 이름·메모는 기본으로 빼고(켜면 넣어요), 링크는 <b>30일 뒤</b> 닫혀요. 기록을 고친 뒤에는 <b>🔄 다시 공유</b>를, 그만 보이고 싶으면 <b>🚫 끄기</b>를 눌러요. 한 기기에 5개까지예요.',
+        scene:`<div class="mk-card"><div class="mk-h">🔗 분석 조회 링크</div><div class="mk-row"><span class="mk-btn">팀 누적 분석 전체</span><span class="mk-btn k-opp">고른 상대팀 경기만</span></div>
+          <div class="mk-row k-chips" style="display:none;"><span class="mk-btn on">✓ 한빛 2경기</span><span class="mk-btn">＋ 새솔 1경기</span></div>
+          <div class="mk-row"><span class="mk-btn big k-make">🔗 링크 만들기</span></div>
+          <div class="mk-lbl k-item" style="display:none;">위드나인 · vs 한빛 · 12월 23일 기준 · 이름 뺌 · 30일 남음</div></div><div class="mk-toast k-toast">조회 링크를 만들었어요. 복사해서 보내 주세요.</div>`,
+        script:[ {click:'.k-opp', then:(el,sc)=>{ el.classList.add('on'); sc.querySelector('.k-chips').style.display='flex'; }}, {wait:900}, {click:'.k-make', then:(el,sc)=>{ sc.querySelector('.k-item').style.display='block'; sc.querySelector('.k-toast').classList.add('show'); }}, {wait:1800} ] }
     ],
     settings: [
       { title:'기록은 이 기기에 저장돼요',
-        text:'코드·비밀번호 없이 바로 시작해요. 대형·경기 기록·분석은 <b>이 기기 브라우저</b>에 저장되고 서버에는 올라가지 않아요. 경기를 마치면 설정의 <b>💾 백업 파일 받기</b>로 파일 하나에 모두 받아 두세요. 마지막으로 받은 지 7일이 지나면 화면 아래에 알려 드려요(구글 드라이브와 7일 안에 맞췄으면 알리지 않아요).',
+        text:'코드·비밀번호 없이 바로 시작해요. 대형·경기 기록·분석은 <b>이 기기 브라우저</b>에 저장되고 서버에는 올라가지 않아요(🔗 분석 조회 링크를 만들 때만 고른 경기 기록이 올라가요). 경기를 마치면 설정의 <b>💾 백업 파일 받기</b>로 파일 하나에 모두 받아 두세요. 마지막으로 받은 지 7일이 지나면 화면 아래에 알려 드려요(구글 드라이브와 7일 안에 맞췄으면 알리지 않아요).',
         scene:`<div class="mk-card"><div class="mk-h">이 기기 저장 · 백업 파일</div><div class="mk-row"><span class="mk-btn big k-bk">💾 백업 파일 받기</span><span class="mk-btn">📂 백업 파일 불러오기</span></div></div><div class="mk-toast k-toast">배구기록_백업 파일을 받았어요</div>`,
         script:[ {click:'.k-bk', then:(el,sc)=>sc.querySelector('.k-toast').classList.add('show')}, {wait:1800} ] },
       { title:'다른 기기에서는 백업 파일을 불러와요',
@@ -10719,6 +10832,22 @@
     const urlCode = params.get('code');
     const shareId = params.get('share');
     const statusEl = document.getElementById('autoRejoinStatus');
+    const lookId = params.get('look');
+    if(lookId && storageOk){
+      // 분석 조회 링크(계획서 3단계): 공유를 누른 순간의 분석 묶음만 읽어서 보기 전용으로 열어요. 이 기기 기록은 건드리지 않아요.
+      if(statusEl){ statusEl.textContent = '공유받은 분석을 여는 중...'; statusEl.style.display='block'; }
+      const gone = '이 조회 링크는 더 이상 열리지 않아요(30일이 지났거나, 보낸 분이 링크를 껐어요). 링크를 보낸 분께 새 링크를 받아 주세요.';
+      Store.readLook(lookId).then(async row=>{
+        let pack = null;
+        if(row && row.value){ try{ pack = await decodeShare(row.value); }catch(err){} }
+        if(!pack || pack.kind!=='look' || !pack.va){ if(statusEl) statusEl.textContent = gone; return; }
+        window.__lookView = {team: pack.team, div: pack.div, opps: pack.opps || null, names: !!pack.names,
+          sharedAt: row.updatedAt || pack.at, expiresAt: row.expiresAt};
+        enterApp(null, 'view', {videoAnalysis: pack.va}, null, {guest:true, shareId:null});
+        if(statusEl) statusEl.style.display='none';
+      }).catch(()=>{ if(statusEl) statusEl.textContent = '공유받은 분석을 불러오지 못했어요. 인터넷을 확인하고 잠시 뒤 다시 열어 주세요.'; });
+      return;
+    }
     if(shareId && storageOk){
       // 경기 폴더 조회 링크: 코드·비밀번호 없이 공유 문서만 읽어서 조회 전용으로 열어요.
       if(statusEl){ statusEl.textContent = '공유된 경기 폴더를 여는 중...'; statusEl.style.display='block'; }
@@ -16033,6 +16162,7 @@
   function renderTeamAnalysis(){
     const out = document.getElementById('teamAnalysisResult'); if(!out) return;
     taOverallData = null; // 분석할 경기가 없으면 맨 위 칩도 상대 고르기를 보이지 않아요
+    { const lr = document.getElementById('taLookRow'); if(lr) lr.style.display = 'none'; }
     const raw = document.getElementById('teamAnalysisInput').value.trim();
     const key = taNorm(raw);
     if(!key){ out.innerHTML = ''; return; }
@@ -16047,6 +16177,7 @@
       return;
     }
     const T = escChip(ms[0].me);
+    { const lr = document.getElementById('taLookRow'); if(lr) lr.style.display = window.__guestShareView ? 'none' : ''; }
     let allEs = ms.flatMap(m=>m.es), allRecs = ms.flatMap(m=>m.recs);
     // ⭐ 우리팀을 정했으면, 다른 팀은 "상대 전력 분석"으로 보고 우리팀이 노릴 점을 맨 앞에 정리해요
     const hk = homeTeamKey(), isHome = !!hk && key===hk, scout = !!hk && !isHome;
@@ -16602,7 +16733,10 @@
     }
     const code = window.getRoomCode ? window.getRoomCode() : null;
     if(!code && !window.__guestShareView){
-      alert('코드로 입장한 방에서만 조회 링크를 만들 수 있어요.');
+      // 이 기기 저장(방 없음): 이 경기 상대팀 경기만 고른 분석 조회 링크 창을 열어요
+      const f = lastPickedMatchFolder, t = taTeams(f), hk = homeTeamKey();
+      const me = hk && taNorm(t.opp)===hk ? t.opp : t.our, other = me===t.our ? t.opp : t.our;
+      openLookModal({team: me, div: taDivOf(f), opps: [other==='상대팀' ? '#noname' : taNorm(other)]});
       return;
     }
     let id = null;
@@ -16638,6 +16772,197 @@
       navigator.clipboard.writeText(inp.value).catch(()=>{});
     }
   });
+  // ---------- 🔗 분석 조회 링크(2026-12-23, 계획서 3단계) ----------
+  // 혼자 쓰는 기기에서 팀 누적 분석(그 팀의 모든 경기 또는 고른 상대팀 경기만)을 보기 전용 링크로 보내요.
+  // 고른 경기 폴더만 이름·메모를 빼고(선택하면 넣고) 압축해서 vtLooks에 한 번 올려요. 30일 뒤 규칙이 막고, 한 기기에 5개까지예요.
+  // 이 기기가 만든 링크 목록은 localStorage 'vt:looks'에만 둬요([{id, slot, team, div, opps, names, n, createdAt, sharedAt, expiresAt}]).
+  const LOOK_LIST_KEY = 'vt:looks', LOOK_DAYS = 30;
+  const lookList = () => { try{ const a = JSON.parse(localStorage.getItem(LOOK_LIST_KEY) || '[]'); return Array.isArray(a) ? a : []; }catch(err){ return []; } };
+  const lookSave = a => { try{ localStorage.setItem(LOOK_LIST_KEY, JSON.stringify(a)); }catch(err){} };
+  function lookAlive(){
+    const now = Date.now(), all = lookList(), alive = all.filter(x=>x && x.id && x.expiresAt > now);
+    if(alive.length !== all.length){
+      lookSave(alive);
+      const S = window.VTStore; // 기한이 지난 자료는 규칙이 이미 막지만, 서버에서도 지워 둬요(안 돼도 괜찮아요)
+      if(S) all.filter(x=>x && x.id && !(x.expiresAt > now)).forEach(x=>S.revokeLook(x.id, x.slot).catch(()=>{}));
+    }
+    return alive;
+  }
+  const lookOppKeyOf = n => n==='상대팀' ? '#noname' : taNorm(n);
+  // 그 부에서 그 팀이 나온 폴더(고른 상대만 or 전체)
+  function lookFolders(team, div, opps){
+    const key = taNorm(team);
+    return matchFolders.filter(f=>{
+      if(taDivOf(f)!==div) return false;
+      const t = taTeams(f), side = taNorm(t.our)===key ? 'our' : taNorm(t.opp)===key ? 'opp' : null;
+      if(!side) return false;
+      return !opps || opps.includes(lookOppKeyOf(side==='our' ? t.opp : t.our));
+    });
+  }
+  function lookOppList(team, div){
+    const key = taNorm(team), m = new Map();
+    lookFolders(team, div, null).forEach(f=>{
+      const t = taTeams(f), other = taNorm(t.our)===key ? t.opp : t.our, k = lookOppKeyOf(other);
+      const d = m.get(k) || {k, name: other==='상대팀' ? '이름 없는 상대' : other, n:0}; d.n++; m.set(k, d);
+    });
+    return [...m.values()].sort((a,b)=>b.n-a.n || a.name.localeCompare(b.name,'ko'));
+  }
+  // 이름 빼기: 명단 이름·교체 선수 이름·직접 쓴 메모·코치 의견을 비우고, 기록에 붙은 선수 이름표는 번호·포지션·등번호로 다시 만들어요
+  function lookFolderCopy(f, withNames){
+    const c = JSON.parse(JSON.stringify(f));
+    c.videoName = '';
+    (c.records||[]).forEach(r=>{ r.videoName = ''; });
+    if(withNames) return c;
+    c.coachNotes = '';
+    [c.videoRoster, c.oppRoster].forEach(ro=>{
+      if(!ro) return;
+      for(let i=1;i<=9;i++) if(ro[i]) ro[i].name = '';
+      if(Array.isArray(ro.bench)) ro.bench.forEach(b=>{ if(b) b.name = ''; });
+    });
+    const plLabel = (id, ro) => (ro && ro[id]) ? rosterLabel(id, ro) : `${id}번`;
+    (c.records||[]).forEach(r=>{
+      if(r.customLabel){ r.label = (r.entries && r.entries.length) ? r.entries.map(entryRecordLabel).join(' + ') : ''; r.customLabel = false; }
+      if(r.player && r.player.id) r.player.label = plLabel(r.player.id, c.videoRoster);
+      if(r.oppPlayer && r.oppPlayer.id) r.oppPlayer.label = plLabel(r.oppPlayer.id, c.oppRoster);
+    });
+    return c;
+  }
+  async function buildLookValue(o){
+    const fs = lookFolders(o.team, o.div, o.opps);
+    if(!fs.length) return {n:0};
+    const va = {matchFolders: fs.map(f=>lookFolderCopy(f, o.names)), homeTeam: o.team, ourTeamName: '', oppTeamName: '',
+      videoRoster: {}, oppRoster: {}, activeFolderName: '', records: [], deletedFolders: []};
+    const pack = {v:1, kind:'look', at: Date.now(), team: o.team, div: o.div, opps: o.opps, names: !!o.names, va};
+    return {n: fs.length, value: await window.__encodeShare(pack)};
+  }
+  const lookUrl = id => location.origin + location.pathname + '?look=' + encodeURIComponent(id);
+  const lookDate = ms => { const d = new Date(ms); return `${d.getMonth()+1}월 ${d.getDate()}일`; };
+  function lookScopeText(x){
+    const t = `${x.team} · ${taDivName(x.div)}`;
+    if(!x.opps) return `${t} · 모든 경기`;
+    const names = x.opps.map(k=>k==='#noname' ? '이름 없는 상대' : ((lookOppList(x.team, x.div).find(o=>o.k===k) || {}).name || k));
+    return `${t} · vs ${taOppsLabel(names)}`;
+  }
+  let lookCtx = null; // 창을 연 팀·부·처음 고른 상대
+  function renderLookOpps(){
+    const box = document.getElementById('lookOppChips');
+    const opp = document.querySelector('input[name="lookScope"][value="opp"]').checked;
+    box.style.display = opp ? '' : 'none';
+    if(!opp) return;
+    const list = lookOppList(lookCtx.team, lookCtx.div);
+    box.innerHTML = list.map(o=>{ const on = lookCtx.sel.includes(o.k); return `<button type="button" class="chip-btn${on?' on':''}" data-lookopp="${escChip(o.k)}" aria-pressed="${on}">${on?'✓':'＋'} ${escChip(o.name)} <small>${o.n}경기</small></button>`; }).join('') || '<span class="field-note">상대팀 이름이 적힌 경기가 없어요.</span>';
+  }
+  function renderLookList(){
+    const list = lookAlive(), box = document.getElementById('lookList');
+    document.getElementById('lookCount').textContent = `${list.length} / ${window.VTStore ? window.VTStore.LOOK_SLOTS : 5}`;
+    if(!list.length){ box.innerHTML = '<p class="field-note" style="margin:0;">아직 만든 링크가 없어요.</p>'; return; }
+    const now = Date.now();
+    box.innerHTML = list.slice().sort((a,b)=>b.createdAt-a.createdAt).map(x=>{
+      const left = Math.max(1, Math.ceil((x.expiresAt - now)/864e5));
+      return `<div class="look-row" data-lookid="${escChip(x.id)}">
+        <div class="look-row-t"><b>${escChip(lookScopeText(x))}</b><small>${x.n}경기 · ${lookDate(x.sharedAt || x.createdAt)} 기준 · ${x.names ? '이름 포함' : '이름 뺌'} · ${lookDate(x.expiresAt)}까지(${left}일 남음)</small></div>
+        <div class="look-row-b"><button type="button" class="btn" data-lookact="copy">복사</button><button type="button" class="btn" data-lookact="resync">🔄 다시 공유</button><button type="button" class="btn danger" data-lookact="off">🚫 끄기</button></div>
+      </div>`;
+    }).join('');
+  }
+  function openLookModal(ctx){
+    if(!window.VTStore || !window.__encodeShare){ alert('인터넷에 연결되어 있어야 조회 링크를 만들 수 있어요.'); return; }
+    lookCtx = {team: ctx.team, div: ctx.div, sel: (ctx.opps || []).slice()};
+    const all = lookFolders(ctx.team, ctx.div, null).length;
+    document.getElementById('lookTeamLine').innerHTML = `보낼 팀 <b>${escChip(ctx.team)}</b> · ${taDivName(ctx.div)}`;
+    document.getElementById('lookAllNote').textContent = `이 팀이 나온 저장 경기 ${all}개`;
+    document.querySelector(`input[name="lookScope"][value="${lookCtx.sel.length ? 'opp' : 'all'}"]`).checked = true;
+    document.getElementById('lookNames').checked = false;
+    document.getElementById('lookResult').style.display = 'none';
+    renderLookOpps(); renderLookList();
+    document.getElementById('lookModal').style.display = 'flex';
+  }
+  window.openLookModal = openLookModal;
+  function closeLookModal(){ document.getElementById('lookModal').style.display = 'none'; }
+  document.getElementById('btnCloseLook').addEventListener('click', closeLookModal);
+  document.getElementById('lookModal').addEventListener('click', e=>{ if(e.target.id==='lookModal') closeLookModal(); });
+  document.querySelectorAll('input[name="lookScope"]').forEach(r=>r.addEventListener('change', renderLookOpps));
+  document.getElementById('lookOppChips').addEventListener('click', e=>{
+    const b = e.target.closest('[data-lookopp]'); if(!b) return;
+    const k = b.dataset.lookopp; lookCtx.sel = lookCtx.sel.includes(k) ? lookCtx.sel.filter(x=>x!==k) : [...lookCtx.sel, k];
+    renderLookOpps();
+  });
+  document.getElementById('btnTaLook').addEventListener('click', ()=>{
+    const team = document.getElementById('teamAnalysisInput').value.trim(); if(!team) return;
+    const key = taNorm(team), dv = taDiv();
+    const known = lookOppList(team, dv).map(o=>o.k);
+    // 화면에서 상대팀을 골라 보고 있었으면 그 상대들을 미리 골라 둬요
+    openLookModal({team: (taTeamList().find(t=>taNorm(t.name)===key) || {name:team}).name, div: dv, opps: taOverallFor===key ? taOverallOpps.filter(k=>known.includes(k)) : []});
+  });
+  const lookBusy = (btn, on, txt) => { btn.disabled = on; if(txt) btn.textContent = txt; };
+  document.getElementById('btnLookCreate').addEventListener('click', async e=>{
+    const btn = e.currentTarget, S = window.VTStore;
+    const opp = document.querySelector('input[name="lookScope"][value="opp"]').checked;
+    if(opp && !lookCtx.sel.length){ alert('보낼 상대팀을 하나 이상 골라 주세요.'); return; }
+    const o = {team: lookCtx.team, div: lookCtx.div, opps: opp ? lookCtx.sel.slice() : null, names: document.getElementById('lookNames').checked};
+    const list = lookAlive();
+    if(list.length >= S.LOOK_SLOTS){ alert(`링크는 한 기기에 ${S.LOOK_SLOTS}개까지예요. 아래 목록에서 안 쓰는 링크를 먼저 꺼 주세요.`); return; }
+    lookBusy(btn, true, '만드는 중...');
+    try{
+      const b = await buildLookValue(o);
+      if(!b.n){ alert('보낼 경기가 없어요.'); return; }
+      if(b.value.length > S.LOOK_LIMIT){ alert('보낼 기록이 너무 커요. 상대팀을 줄여서 다시 만들어 주세요.'); return; }
+      const used = new Set(list.map(x=>x.slot));
+      let slot = 1; while(used.has(slot)) slot++;
+      const r = await S.createLook(slot, b.value, LOOK_DAYS);
+      const now = Date.now();
+      lookSave(list.concat([{id: r.id, slot, team: o.team, div: o.div, opps: o.opps, names: o.names, n: b.n, createdAt: now, sharedAt: now, expiresAt: r.expiresAt}]));
+      document.getElementById('lookLinkInput').value = lookUrl(r.id);
+      document.getElementById('lookResult').style.display = '';
+      renderLookList();
+      vtToast('조회 링크를 만들었어요. 복사해서 보내 주세요.');
+    }catch(err){
+      console.warn('조회 링크 만들기 실패', err);
+      alert('링크를 만들지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.' + (err && /resource-exhausted/.test(err.code||err.message||'') ? '\n(오늘 서버 무료 사용량을 다 써서 내일 다시 돼요.)' : ''));
+    }finally{ lookBusy(btn, false, '🔗 링크 만들기'); }
+  });
+  const lookCopy = text => {
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(()=>vtToast('링크를 복사했어요.'), ()=>prompt('이 주소를 복사해 주세요', text));
+    else prompt('이 주소를 복사해 주세요', text);
+  };
+  document.getElementById('btnLookCopy').addEventListener('click', ()=>lookCopy(document.getElementById('lookLinkInput').value));
+  document.getElementById('lookList').addEventListener('click', async e=>{
+    const b = e.target.closest('[data-lookact]'); if(!b) return;
+    const id = b.closest('[data-lookid]').dataset.lookid, list = lookAlive(), x = list.find(y=>y.id===id); if(!x) return;
+    const S = window.VTStore;
+    if(b.dataset.lookact==='copy'){ lookCopy(lookUrl(id)); return; }
+    if(b.dataset.lookact==='off'){
+      if(!confirm('이 링크를 끌까요?\n이미 보낸 링크가 더 이상 열리지 않아요.')) return;
+      lookBusy(b, true);
+      try{ await S.revokeLook(id, x.slot); lookSave(lookList().filter(y=>y.id!==id)); renderLookList(); vtToast('링크를 껐어요.'); }
+      catch(err){ alert('링크를 끄지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.'); lookBusy(b, false); }
+      return;
+    }
+    // 🔄 다시 공유: 같은 범위로 지금 기록을 다시 올려요(링크 주소·기한은 그대로)
+    lookBusy(b, true);
+    try{
+      const v = await buildLookValue(x);
+      if(!v.n){ alert('이 범위의 경기가 이제 없어요. 링크를 끄고 새로 만들어 주세요.'); return; }
+      if(v.value.length > S.LOOK_LIMIT){ alert('보낼 기록이 너무 커요. 링크를 끄고 상대팀을 줄여 새로 만들어 주세요.'); return; }
+      await S.updateLook(id, v.value);
+      lookSave(lookList().map(y=>y.id===id ? Object.assign({}, y, {n: v.n, sharedAt: Date.now()}) : y));
+      renderLookList(); vtToast('지금 기록으로 다시 공유했어요. 받은 사람이 새로 열면 바뀌어요.');
+    }catch(err){ alert('다시 공유하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.'); }
+    finally{ lookBusy(b, false); }
+  });
+  // 받은 사람 화면: 팀 누적 분석 탭으로 바로 열고 맨 위에 '몇 월 며칠 기준'을 띄워요
+  function openLookViewScreen(){
+    const L = window.__lookView;
+    const vb = document.querySelector('#appModeSeg button[data-appmode="team"]'); if(vb) vb.click();
+    if(window.setVaTab) window.setVaTab('team');
+    taDivision = L.div || '';
+    document.getElementById('teamAnalysisInput').value = L.team || '';
+    renderTaDivSeg(); renderTeamAnalysis(); renderTeamAnalysisChips();
+    document.body.classList.add('look-view');
+    const ban = document.getElementById('lookViewBanner');
+    ban.innerHTML = `🔗 <b>조회 링크</b>로 보고 있어요 · <b>${lookDate(L.sharedAt || Date.now())} 기준</b> · ${L.expiresAt ? lookDate(L.expiresAt)+'까지 열려요' : ''}<br><small>보기만 되고 고칠 수 없어요. 🎬 한 경기 분석 탭에서 담긴 경기를 하나씩 볼 수도 있어요.${L.names ? '' : ' 선수 이름은 빼고 보냈어요(포지션·등번호만).'}</small>`;
+    ban.style.display = '';
+  }
   // a shared folder link (?folder=...) opens directly into that folder, read-only, once room data has loaded
   let sharedFolderOpened = false; // guards against re-locking into read-only on every subsequent room sync
   function tryOpenSharedFolder(){
@@ -16648,6 +16973,7 @@
     const f = folderName ? matchFolders.find(mf=>mf.name===folderName) : null;
     if(!f && !window.__guestShareView) return;
     sharedFolderOpened = true;
+    if(window.__lookView){ setReadOnlyFolderView(true); renderMatchFolderSelect(); ['videoCard','recordsCard'].forEach(makeFoldCard); openLookViewScreen(); return; }
     const videoTabBtn = document.querySelector('#appModeSeg button[data-appmode="video"]');
     if(videoTabBtn) videoTabBtn.click();
     if(f) loadMatchFolder(f, matchFolders.indexOf(f));

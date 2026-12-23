@@ -15,6 +15,9 @@ service cloud.firestore {
     //    개설자·수정 권한·조회 권한 구분도 이 구성원 문서로 서버가 직접 지켜요.
     //  - 경기 폴더 조회 링크는 방과 따로 떨어진 vtShares/{무작위 번호} 문서만 읽어요.
     //    링크에는 코드가 없고, 그 문서에는 경기 분석 자료만 들어 있어서 방에는 들어갈 수 없어요.
+    //  - 분석 조회 링크(2026-12, 방 없이 쓰는 기기용): 공유를 누른 순간의 분석 묶음 하나를 vtLooks/{무작위 번호}에 올려요.
+    //    한 기기(uid)는 vtLookSlots/{uid}_{1~5} 자리 다섯 개까지만 쓰고, 자리가 가리키는 번호만 열려요(자리를 다시 쓰거나 끄면 예전 링크는 안 열림).
+    //    만든 지 30일(expiresAt)이 지나면 누구도 읽을 수 없어요. 묶음 크기는 90만 자까지예요.
     //  - 복구 코드(2026-11): 개설자 비밀번호를 잊었을 때 쓰는 12자리 코드예요. 이것도 해시만
     //    meta/secret의 recovery에 둬요. 복구 코드 해시를 claims/{uid}의 r에 내면, 같은 묶음으로 새 개설자
     //    비밀번호와 "새" 복구 코드를 정하고 개설자가 될 수 있어요(한 번 쓴 복구 코드는 바로 바뀌어요).
@@ -43,6 +46,9 @@ service cloud.firestore {
     }
     function legacyPath(code) {
       return /databases/$(database)/documents/kv/$('vt:room:' + code);
+    }
+    function lookSlotPath(u, n) {
+      return /databases/$(database)/documents/vtLookSlots/$(u + '_' + string(n));
     }
     function shareOwnerPath(sid) {
       return /databases/$(database)/documents/vtShareOwners/$(sid);
@@ -239,6 +245,48 @@ service cloud.firestore {
         && blobShapeOk(request.resource.data);
       allow delete: if signedIn() && exists(shareOwnerPath(sid))
         && canEdit(get(shareOwnerPath(sid)).data.room);
+    }
+
+    // 분석 조회 링크의 자리(이 기기 것만 읽고 쓰기, 한 기기에 1~5번 다섯 자리)
+    match /vtLookSlots/{slotId} {
+      allow get: if signedIn() && slotId.matches(request.auth.uid + '_[1-5]');
+      allow list: if false;
+      allow create, update: if signedIn() && slotId.matches(request.auth.uid + '_[1-5]')
+        && request.resource.data.keys().hasOnly(['id', 'owner', 'at'])
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.id is string && request.resource.data.id.size() == 32
+        && request.resource.data.at == request.time;
+      allow delete: if signedIn() && slotId.matches(request.auth.uid + '_[1-5]');
+    }
+
+    // 분석 조회 링크 자료(보기 전용). 링크 번호를 알고, 자리가 그 번호를 가리키고, 기한 안일 때만 열려요.
+    function lookShapeOk(d) {
+      return d.keys().hasOnly(['owner', 'slot', 'value', 'v', 'createdAt', 'updatedAt', 'expiresAt'])
+        && d.owner is string
+        && d.slot is int && d.slot >= 1 && d.slot <= 5
+        && d.value is string && d.value.size() <= 900000
+        && d.v is int
+        && d.createdAt is timestamp && d.updatedAt is timestamp && d.expiresAt is timestamp;
+    }
+    match /vtLooks/{lid} {
+      allow get: if resource.data.expiresAt > request.time
+        && exists(lookSlotPath(resource.data.owner, resource.data.slot))
+        && get(lookSlotPath(resource.data.owner, resource.data.slot)).data.id == lid;
+      allow list: if false;
+      allow create: if signedIn() && lid.size() == 32 && lookShapeOk(request.resource.data)
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.expiresAt > request.time
+        && request.resource.data.expiresAt <= request.time + duration.value(31, 'd')
+        && getAfter(lookSlotPath(request.auth.uid, request.resource.data.slot)).data.id == lid;
+      // 다시 공유: 내용만 바꿔요(주인·자리·만든 때·기한은 그대로, 기한이 지난 뒤에는 안 돼요)
+      allow update: if signedIn() && resource.data.owner == request.auth.uid
+        && lookShapeOk(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['value', 'updatedAt'])
+        && request.resource.data.updatedAt == request.time
+        && resource.data.expiresAt > request.time;
+      allow delete: if signedIn() && (resource == null || resource.data.owner == request.auth.uid);
     }
 
     // 예전 방식 방(kv/vt:room:코드): 새로 만들거나 고칠 수 없어요.
