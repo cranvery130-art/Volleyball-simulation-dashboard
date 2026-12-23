@@ -2049,12 +2049,8 @@
   .tm-pop b{ font-size:13px; font-weight:800; } .tm-pop span{ opacity:.85; font-weight:600; }
   .fp-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:10px 22px; } .fp-card{ min-width:0; } .fp-title{ font-size:13px; font-weight:800; margin:0 0 4px; }
   .ta-pareto{ width:100%; max-width:760px; height:auto; display:block; margin-top:2px; }
-  .ta-pareto.sm .ta-pl, .ta-pareto.sm .ta-pv{ font-size:11.5px; } .ta-pareto .ta-prk{ font-size:10px; font-weight:800; fill:var(--panel); font-family:var(--body); }
   .ta-leak{ width:100%; max-width:760px; height:auto; display:block; margin-top:4px; overflow:visible; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none; } .ta-leak.dragging{ cursor:grabbing; }
-  .ta-leak .lk-shadow{ fill:none; stroke:rgba(0,0,0,.09); stroke-linecap:round; } .ta-pareto .ta-prow{ fill:transparent; } .ta-pareto .ta-pic{ fill:var(--muted); font-size:10px; }
-  .lk-item{ transition:opacity .15s ease-out; } .lk-hl .ta-leak .lk-item:not(.on){ opacity:.12; } .lk-hl .ta-pareto .lk-item:not(.on){ opacity:.3; } .ta-pareto .lk-item.on .ta-prow{ fill:var(--accent-soft); } .ta-leak .lk-item.on path{ filter:drop-shadow(0 0 3px var(--text)); }
-  .lk-key{ font-size:11px; margin-top:2px; } .ta-leak .lk-lead{ stroke:var(--muted); stroke-width:1; }
-  .ta-leak-pair{ display:flex; flex-direction:column; gap:10px; } .ta-leak-pair.wide{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr); gap:14px; align-items:start; } .ta-leak-pair.wide > .ta-leak-map{ position:sticky; top:12px; } .ta-leak-col{ min-width:0; }
+  .ta-leak .lk-shadow{ fill:none; stroke:rgba(0,0,0,.09); stroke-linecap:round; }
   .lk-ctl{ display:flex; align-items:center; flex-wrap:wrap; gap:6px 8px; font-size:11.5px; color:var(--muted); margin-top:2px; } .lk-ctl .lk-hint{ flex:1 1 220px; min-width:0; }
   .lk-ctl .lk-btns{ display:flex; gap:4px; margin-left:auto; } .lk-ctl button{ font-size:11.5px; padding:3px 10px; min-height:28px; border-radius:999px; border:1px solid var(--border-2); background:var(--panel); color:var(--text-dim); cursor:pointer; } .lk-ctl .lk-zb{ width:30px; padding:3px 0; font-weight:800; }
   .lk-ctl .lk-pan[aria-pressed="true"]{ background:var(--accent-soft); border-color:var(--accent); color:var(--text); font-weight:700; }
@@ -2062,9 +2058,7 @@
   .ta-leak[data-zoomed]{ overflow:hidden; } .ta-leak.lk-panon{ touch-action:none; cursor:move; }
   .ta-leak .lk-l{ stroke:var(--text-dim); stroke-width:1.4; } .ta-leak .lk-a{ stroke:var(--border-2); stroke-width:1; stroke-dasharray:5 4; }
   .ta-leak .lk-net{ fill:color-mix(in srgb, var(--text) 10%, transparent); stroke:var(--text-dim); stroke-width:.8; } .ta-leak .lk-netb{ stroke:var(--text); stroke-width:2.4; } .ta-leak .lk-post{ stroke:var(--text-dim); stroke-width:2; }
-  .ta-leak .lk-tag circle{ fill:var(--text); stroke:var(--panel); stroke-width:1.5; } .ta-leak .lk-tag rect{ fill:var(--opp); stroke:var(--panel); stroke-width:1.5; } .ta-leak .lk-tag.err circle{ fill:var(--warn); } .ta-leak .lk-tag.dim rect, .ta-leak .lk-tag.dim.err circle{ fill:var(--muted); }
-  .ta-rank-grp{ margin:4px 0 10px; } .ta-rank-h{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; padding:4px 8px; border-left:4px solid var(--c); background:color-mix(in srgb, var(--c) 9%, transparent); border-radius:0 6px 6px 0; font-size:12.5px; } .ta-rank-h span{ font-size:11.5px; color:var(--text-dim); } .ta-leak .lk-tag text{ font-size:10.5px; font-weight:800; fill:var(--panel); font-family:var(--body); }
-  .ta-leak .lk-tag .lk-n{ fill:var(--text); font-size:11px; paint-order:stroke; stroke:var(--panel); stroke-width:3px; } .ta-leak .lk-tag.dim circle{ fill:var(--muted); }
+  .ta-rank-grp{ margin:4px 0 10px; } .ta-rank-h{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; padding:4px 8px; border-left:4px solid var(--c); background:color-mix(in srgb, var(--c) 9%, transparent); border-radius:0 6px 6px 0; font-size:12.5px; } .ta-rank-h span{ font-size:11.5px; color:var(--text-dim); }
   .cp-map .cp-tag text{ font-size:11px; font-weight:800; fill:#fff; font-family:var(--body); }
   .cp-map .cp-fn{ font-size:11px; font-weight:900; font-family:var(--body); paint-order:stroke; stroke:var(--panel); stroke-width:3px; }
   .cp-map .cp-minor{ display:none; } .cp-map .cp-minor.pin, .court-an.cp-hl .cp-map .cp-minor.on{ display:inline; }
@@ -2075,63 +2069,41 @@
   .court-an.cp-hl .pd-slice:not(.on){ opacity:.2; } .court-an.cp-hl .pd-card:not(.on){ opacity:.55; }
   .court-an.cp-hl .pd-card.on{ border-color:var(--text); }
   .cp-map .cp-seg{ cursor:pointer; }
-  .ts-map .ts-n{ font-size:11px; font-weight:900; fill:var(--text); font-family:var(--body); }
-  .ts-map .ts-l{ font-size:11px; font-weight:800; font-family:var(--body); paint-order:stroke; stroke:var(--panel); stroke-width:3px; stroke-linejoin:round; }
-  .ts-map .ts-s text{ font-size:11px; font-weight:900; fill:#fff; font-family:var(--body); }
-  .ts-arc, .ts-chip{ transition:opacity .15s ease-out; } .ts-arc{ cursor:pointer; }
-  .hk-box.hk-hl .ts-arc:not(.on), .hk-box.hk-hl .ts-chip:not(.on){ opacity:.15; } .hk-box.hk-hl .ts-chip.on{ border-color:var(--c); box-shadow:inset 0 0 0 1px var(--c); }
-  .ts-chip i{ width:14px; height:4px; border-radius:2px; background:var(--c); } .ts-chip.k-2nd i{ background:repeating-linear-gradient(90deg, var(--c) 0 4px, transparent 4px 6px); } .ts-chip.k-3rd i{ background:repeating-linear-gradient(90deg, var(--c) 0 2px, transparent 2px 4px); }
-  .ts-legend{ display:flex; flex-wrap:wrap; gap:3px 12px; margin:4px 0 6px; font-size:11.5px; color:var(--text-dim); } .ts-legend span{ display:inline-flex; align-items:center; gap:5px; } .ts-legend .muted{ color:var(--muted); }
-  .ts-legend i{ width:18px; height:4px; border-radius:2px; background:var(--text-dim); } .ts-legend i.k-2nd{ background:repeating-linear-gradient(90deg, var(--text-dim) 0 5px, transparent 5px 8px); } .ts-legend i.k-3rd{ background:repeating-linear-gradient(90deg, var(--text-dim) 0 2px, transparent 2px 5px); }
+  /* 세터 배분: 네트를 따라 선 막대 + 토스 기록 표(표는 작은 떠 있는 창으로 되돌리지 않아요, TJ 11-18) */
+  .hk-box [data-hk]{ cursor:pointer; transition:opacity .15s ease-out; } .hk-box.hk-hl .tn-col:not(.on), .hk-box.hk-hl .tn-to:not(.on), .hk-box.hk-hl .ts-row:not(.on){ opacity:.3; }
+  .ts-wrap{ container-type:inline-size; } .ts-wrap[data-tt="our"] .tn-team[data-tt="opp"], .ts-wrap[data-tt="opp"] .tn-team[data-tt="our"]{ display:none; }
+  .tn-head{ display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin:6px 0 8px; font-size:14px; } .ts-tabs{ max-width:100%; } .ts-tabs button{ white-space:nowrap; font-size:13.5px; padding:8px 14px; min-height:40px; } .ts-tabs small{ font-weight:600; opacity:.8; }
+  .tn-say, .lc-say{ margin:0 0 10px; font-size:14.5px; line-height:1.5; color:var(--text); word-break:keep-all; }
+  .tn-grid{ display:grid; gap:16px; } .tn-fig{ min-width:0; }
+  .tn-net{ position:relative; height:13px; background:repeating-linear-gradient(90deg, var(--text-dim) 0 1px, transparent 1px 8px), var(--panel-2); border-bottom:3px solid var(--text); } .tn-net span{ position:absolute; right:0; top:0; padding:0 7px; font-size:11px; font-weight:700; line-height:13px; background:var(--text); color:var(--panel); }
+  .tn-cols{ display:grid; grid-template-columns:repeat(8, minmax(0,1fr)); gap:8px; min-height:278px; padding:0 8px 10px; border:1px solid var(--border); border-top:0; }
+  .tn-col{ display:flex; flex-direction:column; align-items:center; min-width:0; } .tn-col > b{ font-size:13.5px; line-height:1.2; padding:7px 0 5px; white-space:nowrap; }
+  .tn-bar{ width:100%; height:2px; background:var(--c); } .tn-col.none .tn-bar{ background:var(--border-2); } .tn-col.none, .tn-col.setter > b{ color:var(--muted); }
+  .tn-col strong{ font-size:19px; font-weight:800; line-height:1.2; margin-top:6px; font-variant-numeric:tabular-nums; } .tn-col > small{ font-size:12px; color:var(--text-dim); margin-top:2px; }
+  .tn-s{ display:grid; place-items:center; width:32px; height:32px; border:2px solid var(--c); color:var(--c); font-weight:800; }
+  .tn-win{ display:inline-block; margin-top:5px; padding:1px 6px; border:1px solid var(--border-2); border-radius:2px; font-size:12.5px; font-weight:700; line-height:1.5; color:var(--text-dim); white-space:nowrap; } .tn-win small{ font-size:inherit; } .tn-win.g{ color:var(--good); border-color:var(--good); background:var(--good-soft); } .tn-win.b{ color:var(--warn); border-color:var(--warn); background:var(--warn-soft); } .tn-win.none{ border:0; font-weight:500; color:var(--muted); }
+  .tn-exs{ display:flex; flex-wrap:wrap; gap:4px 20px; margin-top:8px; } .tn-ex{ font-size:13px; color:var(--text-dim); } .tn-ex b{ color:var(--text); } .tn-ex .tn-win{ margin:0 0 0 4px; } .tn-to{ display:inline-block; padding:6px 4px; color:var(--text); text-decoration:underline; text-decoration-color:var(--border-2); text-underline-offset:3px; } .tn-to.on{ background:var(--accent-soft); }
+  .ts-table{ table-layout:fixed; font-size:14px; } .ts-table th, .ts-table td{ padding:7px 7px; } .ts-table th:nth-child(2){ width:15%; } .ts-table th:nth-child(3){ width:27%; } .ts-table th:nth-child(4){ width:27%; } .ts-table td:first-child{ word-break:keep-all; overflow-wrap:anywhere; } .ts-table thead th{ font-size:12px; }
+  .ts-table .ts-row:hover, .ts-table .ts-row.on{ background:var(--accent-soft); } .ts-table .ts-row.on td:first-child{ font-weight:800; box-shadow:inset 3px 0 0 var(--c); } .ts-win small{ font-size:11.5px; color:var(--muted); }
+  .ts-pc{ white-space:nowrap; } .ts-bar{ display:inline-block; width:calc(100% - 40px); max-width:48px; height:6px; background:var(--panel-2); margin-right:4px; vertical-align:middle; overflow:hidden; } .ts-bar b{ display:block; height:100%; background:var(--c); }
+  @container (min-width:880px){ .tn-grid{ grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); align-items:start; } }
+  .bw-scroll.ts-scroll{ max-height:none; border-radius:2px; }
+  @container (max-width:640px){ .tn-cols{ gap:4px; padding:0 4px 8px; } .tn-col > b{ font-size:12px; } .tn-col strong{ font-size:16px; } .tn-col .tn-win{ padding:1px 3px; } .tn-col .tn-win small{ display:none; } }
   .hk-info{ font-size:11.5px; font-weight:700; color:var(--text-dim); margin-top:6px; min-height:1.4em; }
-  .ts-map{ max-width:760px; }
-  /* 세터 배분: 3D 지도 + 지도 위 토스 기록 창 */
-  .ts-right{ flex:0 1 380px; min-width:220px; display:flex; flex-direction:column; gap:6px; } .ts-scroll{ max-height:640px; }
-  .ts-table .ts-row{ cursor:pointer; } .ts-table .ts-row:hover, .hk-box .ts-table .ts-row.on{ background:var(--accent-soft); } .hk-box .ts-table .ts-row.on td:first-child{ font-weight:800; box-shadow:inset 3px 0 0 var(--c); } .hk-box.hk-hl .ts-row.on{ box-shadow:none; }
-  .ts-table td i{ width:16px !important; height:4px !important; border-radius:2px; background:var(--c); } .ts-table .k-2nd td i{ background:repeating-linear-gradient(90deg, var(--c) 0 4px, transparent 4px 6px); } .ts-table .k-3rd td i{ background:repeating-linear-gradient(90deg, var(--c) 0 2px, transparent 2px 4px); }
-  /* 토스 기록 표는 칸 너비에 맞춰 줄어들어요(가로 스크롤 없음) */
-  .ts-scroll[data-tt="our"] tbody[data-tt="opp"], .ts-scroll[data-tt="opp"] tbody[data-tt="our"]{ display:none; }
-  .ts-tabs{ display:flex; gap:4px; } .ts-tabs button{ flex:1 1 0; min-width:0; font-size:12.5px; } .ts-tabs button.active{ box-shadow:inset 0 -3px 0 var(--c); } .ts-tabs small{ font-weight:600; opacity:.75; }
-  .ts-scroll{ overflow-x:hidden; } .ts-table{ table-layout:fixed; font-size:12px; } .ts-table th, .ts-table td{ padding:5px 6px; }
-  .ts-table th:nth-child(2), .ts-table td:nth-child(2){ width:15%; } .ts-table th:nth-child(3), .ts-table td:nth-child(3){ width:30%; } .ts-table th:nth-child(4), .ts-table td:nth-child(4){ width:17%; }
-  .ts-table td:first-child{ word-break:keep-all; overflow-wrap:anywhere; line-height:1.3; } .ts-table .bw-team th{ white-space:normal; } .ts-table .bw-team th small{ display:inline-block; }
-  .ts-pc{ white-space:nowrap; font-size:11.5px; } .ts-bar{ display:inline-block; width:calc(100% - 36px); max-width:48px; height:6px; border-radius:3px; background:var(--panel-2); margin-right:4px; vertical-align:middle; overflow:hidden; } .ts-bar b{ display:block; height:100%; background:var(--c); }
-  .ts-win small{ display:block; font-size:10.5px; color:var(--muted); } @media (max-width:600px){ .ts-scroll, .bw-scroll{ max-height:none; } }
-  /* 토스 기록 창: 3D 지도 오른쪽 위에 반투명하게 떠 있어요. 창 안에서만 위아래로 넘겨요 */
-  .ts-stage{ position:relative; } .ts-stage .ts-map{ display:block; width:100%; }
-  .ts-over{ position:absolute; top:4px; right:4px; width:min(44%, 236px); max-height:min(calc(100% - 8px), 380px); display:flex; flex-direction:column; gap:3px; padding:5px; border:1px solid var(--border); border-radius:10px; background:color-mix(in srgb, var(--panel) 86%, transparent); -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px); box-shadow:0 4px 14px rgba(0,0,0,.12); z-index:2; }
-  .ts-over .ts-scroll{ flex:1 1 auto; min-height:0; max-height:none; overflow-y:auto; border:0; } .ts-over .ts-table{ font-size:11px; background:transparent; } .ts-over .ts-table th, .ts-over .ts-table td{ padding:2px 3px; line-height:1.25; }
-  .ts-over .ts-table th:nth-child(2), .ts-over .ts-table td:nth-child(2){ width:15%; } .ts-over .ts-table th:nth-child(3), .ts-over .ts-table td:nth-child(3){ width:17%; } .ts-over .ts-table th:nth-child(4), .ts-over .ts-table td:nth-child(4){ width:29%; }
-  .ts-over .ts-pc .ts-bar{ display:none; } .ts-over .ts-pc{ font-size:11px; } .ts-over .ts-win{ white-space:nowrap; } .ts-over .ts-win small{ display:inline; margin-left:2px; font-size:9.5px; } .ts-over .ts-table td i{ width:10px !important; }
-  .ts-over .ts-tabs ~ .ts-scroll .bw-team{ display:none; } .ts-over{ min-width:0; flex:none; } .ts-over .ts-tabs button{ font-size:11px; padding:3px 5px; }
-  .ts-fold{ display:flex; justify-content:space-between; align-items:center; gap:6px; width:100%; border:0; background:transparent; font:inherit; font-size:12px; font-weight:800; color:var(--text); padding:1px 2px; cursor:pointer; } .ts-fold span{ font-size:11px; font-weight:700; color:var(--muted); }
-  .ts-key{ font-size:10px; color:var(--muted); line-height:1.3; }
-  .ts-over.closed{ width:auto; } .ts-over.closed > :not(.ts-fold){ display:none; }
-  /* 휴대폰: 지도가 좁아 표가 궤적을 가리니, 지도 바로 위에 붙여 한 화면에 함께 보여요 */
-  @media (max-width:600px){ .ts-stage{ display:flex; flex-direction:column-reverse; gap:4px; } .ts-over{ position:relative; top:auto; right:auto; width:auto; max-height:236px; box-shadow:none; } .ts-over.closed{ width:auto; } .ts-over .ts-key{ display:none; } }
-  /* 토스 기록 표 크기(2026-11-18 TJ: 3D 지도에 비해 표가 너무 작아요) — 칸 너비에 맞춰 키워요
-     넓은 칸(PC): 지도 옆에 표를 나란히 두고 지도 높이만큼 길게 · 좁은 칸(태블릿·휴대폰): 표가 궤적을 가리지 않게 지도 바로 위에 넓게 붙여요 */
-  .ts-wrap{ container-type:inline-size; }
-  @container (max-width:879.98px){
-    .ts-stage{ display:flex; flex-direction:column-reverse; gap:6px; }
-    .ts-over{ position:relative; top:auto; right:auto; width:auto; max-height:360px; padding:7px; gap:5px; box-shadow:none; } .ts-over.closed{ width:auto; }
-    .ts-over .ts-table{ font-size:13px; } .ts-over .ts-table th, .ts-over .ts-table td{ padding:5px 6px; }
-    .ts-over .ts-pc{ font-size:12.5px; } .ts-over .ts-win small{ font-size:11px; } .ts-over .ts-table td i{ width:14px !important; }
-    .ts-fold{ font-size:14px; } .ts-fold span{ font-size:12px; } .ts-over .ts-tabs button{ font-size:13px; padding:6px; } .ts-key{ font-size:11px; }
-  }
-  @container (min-width:880px){
-    .ts-stage{ display:flex; align-items:stretch; gap:14px; }
-    .ts-stage .ts-map{ flex:1 1 0; min-width:0; max-width:700px; width:auto; }
-    .ts-over{ position:relative; top:auto; right:auto; flex:0 0 clamp(300px, 38%, 400px); width:auto; max-height:none; align-self:stretch; contain:size; /* 표가 길어도 지도 높이에 맞추고 안에서 넘겨요 */ padding:10px; gap:6px; box-shadow:none; background:var(--panel); -webkit-backdrop-filter:none; backdrop-filter:none; }
-    .ts-over.closed{ flex:0 0 auto; align-self:flex-start; contain:none; }
-    .ts-over .ts-table{ font-size:14px; } .ts-over .ts-table th, .ts-over .ts-table td{ padding:6px 7px; line-height:1.3; }
-    .ts-over .ts-table th:nth-child(3), .ts-over .ts-table td:nth-child(3){ width:24%; } .ts-over .ts-table th:nth-child(4), .ts-over .ts-table td:nth-child(4){ width:26%; }
-    .ts-over .ts-pc{ font-size:13px; } .ts-over .ts-pc .ts-bar{ display:inline-block; width:calc(100% - 40px); max-width:44px; } .ts-over .ts-win small{ font-size:11px; } .ts-over .ts-table td i{ width:16px !important; }
-    .ts-fold{ font-size:15px; } .ts-fold span{ font-size:12.5px; } .ts-over .ts-tabs button{ font-size:13.5px; padding:6px 8px; } .ts-key{ font-size:12px; }
-  }
-  @media (max-width:600px){
-    .ts-over{ max-height:340px; } .ts-over .ts-table th, .ts-over .ts-table td{ padding:5px 5px; } .ts-over .ts-tabs button{ padding:7px 6px; min-height:40px; }
-  }
+  /* 실점 코트: 단풍나무 마루(TJ 12-23). 코트 색은 두 모드가 같고 바깥 띠만 눈 보호 모드에서 갈색이에요 */
+  .lc-wrap{ container-type:inline-size; } .lc-pair, .lc-lists{ display:grid; gap:16px 22px; align-items:start; } .lc-col, .lc-lists > div{ min-width:0; } .lc-col{ width:100%; max-width:520px; }
+  .lc-svg{ display:block; width:100%; height:auto; } .lc-out{ fill:#1D2747; } body.eye-mode .lc-out{ fill:#5E4A32; }
+  .lc-svg text{ font-family:var(--body); text-anchor:middle; } .lc-n{ font-size:36px; font-weight:800; } .lc-nn{ font-size:19px; font-weight:800; } .lc-s{ font-size:13.5px; font-weight:600; } .lc-t{ font-size:13.5px; font-weight:600; fill:#E3E7F0; }
+  .lc-l{ stroke:#fff; stroke-opacity:.4; fill:none; } .lc-b{ stroke:#fff; stroke-width:3; fill:none; } .lc-net{ stroke:#fff; stroke-width:4; fill:none; }
+  .lc-scale{ display:flex; align-items:center; gap:8px; margin-top:8px; font-size:12.5px; color:var(--text-dim); } .lc-scale i{ width:130px; height:8px; background:linear-gradient(90deg,#F3E3CB,#E3A873,#C4602F,#8A3318); }
+  .lc-outs{ display:flex; flex-wrap:wrap; gap:2px 14px; margin-top:8px; font-size:13px; color:var(--text-dim); } .lc-outs b{ color:var(--text); }
+  .lr-row{ display:grid; grid-template-columns:18px minmax(0,1fr) minmax(36px,72px) 44px 38px; gap:8px; align-items:center; width:100%; min-height:36px; padding:4px 6px; border:0; border-bottom:1px solid var(--border); border-radius:0; background:transparent; color:var(--text); font:500 13.5px/1.3 var(--body); text-align:left; }
+  .lr-row .l{ word-break:keep-all; overflow-wrap:anywhere; } .lr-row .k, .lr-row small{ color:var(--muted); font-size:12.5px; font-variant-numeric:tabular-nums; } .lr-row b, .lr-row small{ text-align:right; white-space:nowrap; } .lc-lists .ta-rank-h{ border-radius:0; } .lc-lists .ta-rank-grp{ margin-top:0; } .lr-row b{ font-weight:800; font-variant-numeric:tabular-nums; } .lr-row.hot .l{ font-weight:700; }
+  .lr-row .u{ height:8px; background:var(--border); } .lr-row .u i{ display:block; height:100%; background:var(--opp); } .err .lr-row .u i{ background:var(--warn); } .lr-row.dim .u i{ opacity:.5; }
+  .lr-row.lk-item{ cursor:pointer; transition:opacity .15s ease-out; } .lk-hl .lr-row:not(.on){ opacity:.5; } .lr-row.on{ background:var(--accent-soft); box-shadow:inset 0 0 0 2px var(--text); } .lr-row:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
+  @media (pointer:coarse){ .lr-row{ min-height:44px; } .ts-tabs button{ min-height:44px; } }
+  @container (min-width:620px){ .lc-lists{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
+  @container (min-width:960px){ .lc-pair{ grid-template-columns:minmax(0,42fr) minmax(0,58fr); } }
   .cp-info{ min-height:2.6em; font-size:12px; font-weight:700; color:var(--text-dim); text-align:center; margin-top:2px; line-height:1.35; }
   .ta-leak .lk-cap{ font-size:11.5px; font-weight:800; font-family:var(--body); } .ta-leak .lk-cap.opp{ fill:var(--opp); } .ta-leak .lk-cap.own{ fill:var(--own); }
   .ta-pareto .ta-g{ stroke:var(--border-2); stroke-width:1; } .ta-pareto .ta-g80{ stroke:var(--text-dim); stroke-width:1; stroke-dasharray:4 4; }
@@ -4061,10 +4033,10 @@
           <li><b>📥 기록 불러오기</b>: <b>📊 기록 내보내기</b>로 받은 CSV 파일을 다시 읽어 기록(세트·팀·결과·상황·방식·위치·선수·메모·토스 순서·관련 선수)을 되살려요. 파일의 팀 이름이 다르면 어느 쪽이 우리팀인지 물어보고, 지금 기록을 바꿀지 뒤에 덧붙일지 고를 수 있어요. 엑셀에서 고쳤다면 "CSV" 형식으로 저장해 불러와요.</li>
           <li>점수 계산: 우리 점수 = 우리팀 득점 + 상대팀 범실, 상대 점수 = 상대팀 득점 + 우리팀 범실이에요. 팀·결과 없이 남긴 "🔴 자유 기록"은 점수에 들어가지 않아요. 기록 입력 아래 메모 칸에 적고(예: 상대 작전타임, 교체) Enter나 🔴 자유 기록을 누르면 그 메모가 바로 기록 목록에 남아요.</li>
           <li><b>🎯 빠른 기록 모드</b>는 기록 입력 칸을 촘촘하게 줄여 스크롤 없이 한 화면에서 세트 → 토스 → 결과 → 코트에서 선수·한 일 → 기록하기까지 끝내요. 휴대폰은 <b>가로</b> 화면에서 PC와 같은 배치로 보이고, 태블릿을 가로로 돌려도 한 화면에 맞춰져요. PC·태블릿 가로·휴대폰 가로는 오른쪽에 점수 기록 칸이 붙고, 기록 칸이 넓으면 코트 그림 옆에, 좁으면 아래에 한 일 칸이 나와요. 기본 화면은 접힌 경기 영상 → 종합 분석·그래프(넓은 화면은 왼쪽 종합 분석·오른쪽 그래프로 반반, 좁은 화면은 위아래) → 접힌 기록 순서로 놓이고, 접힌 칸은 제목을 누르면 펼쳐져요.</li>
-          <li><b>📊 팀 누적 분석</b>: 맨 위 <b>📊 팀 누적 분석</b> 탭을 누르면 팀 누적 분석만 크게 보여요(한 경기 기록·그래프·종합 분석은 <b>📝 경기 분석(수동)</b> 탭에 있어요). 먼저 <b>남자부·여자부</b>를 고르고 팀 이름을 적거나 팀 이름 버튼을 누르면, 그 부에서 그 팀이 나온 저장 폴더만 모아(같은 이름의 팀이어도 다른 부 기록은 섞이지 않아요. 부를 아직 안 정한 예전 폴더는 "부 미지정"으로 따로 모여요) 전체 성적·지금의 플레이 체제·경기별·상대팀별 분석과 승부 열쇠를 그래프로 보여줘요. 맨 위 한눈에(전적·세트·득점률) 아래는 두 탭으로 나뉘어요. <b>🏐 우리팀 분석</b>(지금 이 팀의 모습)에는 전체 지표·대비 전략·지금의 플레이 체제와 그 옆 처음 vs 지금 레이더·그 아래 실점 원인·상세 분석 누적이, <b>📈 누적 경기 분석</b>(경기가 쌓이며 달라진 것)에는 성장 분석·경기별 흐름(최근 2경기 비교 포함)·경기별 지표 온도표·위기 관리·실점 구성 변화·상대팀별·승부 열쇠가 있어요. <b>📈 성장 분석</b>은 경기 날짜 순서로 ① 지표 6개의 성장 곡선(점 = 그 경기, 굵은 선 = 최근 3경기 평균, 점선 = 모든 경기 평균), ② 처음 → 최근 득점률 사이를 공격·서브·블로킹·그 밖 자력 득점·상대 범실이 몇 %p씩 바꿨는지 쌓은 폭포 그래프예요(경기가 6개보다 적으면 반씩 나눠 비교해요). 🏐 우리팀 분석 탭에서 지금의 플레이 체제 오른쪽(좁은 화면은 아래)에 있는 <b>🕸️ 처음 vs 지금</b>은 처음 3경기와 최근 3경기의 지표 모양을 겹친 레이더예요(범실·리시브 실점 비중은 100에서 뺀 "억제율"이라 바깥이 좋아요). <b>🌡️ 온도표</b>는 경기마다 지표 칸을 그 팀 평균보다 좋으면 파랑·나쁘면 빨강으로 칠해요. 칸 하나를 누르면(PC는 커서를 올리면) 그 칸만 <b>어떤 기록 몇 개로 계산됐는지</b>(예: 공격 득점 12 ÷ 공격 30번, 득점 자리·범실 종류, 평균보다 몇 %p 좋은지) 안내창으로 떠요. <b>🧯 위기 관리</b>는 세트당 3점 이상 연속 실점 횟수(막대)와 어느 팀이든 20점에 닿은 뒤 득점률(선)을, <b>🧩 실점 구성 변화</b>는 경기마다 실점 100%를 서브 범실·공격 범실·리시브 실점·파울·그 밖 범실·상대가 낸 점수로 나눠 보여줘요. 이 그래프들은 ECharts를 인터넷으로 받아 그려서, 인터넷이 없으면 안내 글만 나와요. 경기가 1개뿐이면 성장 분석은 "2개 이상 쌓이면 보여요"로 안내해요. 다른 팀을 볼 때는 첫 탭 이름이 그 팀 이름으로 바뀌어요. 팀 이름 칩으로 분석할 팀(우리팀)을 고르면 그 칩에 <b>📊 분석 중</b>이 붙고, 그 팀과 한 경기가 있는 칩은 점선으로 바뀌어요. 점선 칩을 차례로 누르면 <b>상대팀을 여러 개</b> 고르고(✓, 다시 누르면 빠져요), 분석할 팀을 바꾸려면 📊 분석 중 칩을 한 번 더 누른 뒤 새 팀을 눌러요. <b>📋 전체 지표</b>에서 상대팀 버튼을 누르면 그 팀과 한 경기만으로 지표를 다시 계산하고(점선 = 모든 경기 평균), 바로 아래에 <b>🧠 vs 그 팀 대비 전략</b>이 나와요. 상대팀 버튼을 여러 개 누르면(✓ 표시) 고른 팀들과 한 경기만 모두 합쳐 계산하고, 다시 누르면 빠지고 <b>전체</b>를 누르면 모든 경기로 돌아가요(대비 전략은 한 팀만 골랐을 때 나와요). 서브·리시브·토스(세터)·공격·블로킹·수비·범실 영역마다 이 팀 평소(모든 경기) → 그 상대전 값, 그 상대의 전력(그 팀이 나온 모든 경기: 우리와 한 경기 + 다른 팀과 한 경기), 대비책 한 줄을 정리하고 노릴 점·대비할 점을 맨 위에 모아요(상대 기록이 적으면 있는 만큼으로 계산하고 참고용이라고 알려요). 이때 아래 지금의 플레이 체제·실점 원인·경기별 흐름·승부 열쇠·상세 분석 누적도 모두 고른 상대와 한 경기만으로 바뀌고 제목 옆에 "vs ○○ 기준"(여러 팀이면 "vs 한빛·청솔 기준", 3팀부터 "vs 한빛 외 2팀 기준")이 붙어요(상대팀별 카드는 그대로 모든 상대를 비교해요). 📈 누적 경기 분석의 <b>🆚 상대팀별</b>에서 <b>팀 줄</b>(이름·막대 어디든)을 눌러도 상대팀 버튼과 똑같이 고르고 빼요(고른 팀은 ✓ 표시, 카드 맨 위에 고른 팀 목록과 <b>모두 빼기</b>). 여러 팀을 차례로 눌러도 누른 줄이 손가락 아래 그대로 있어요. 플레이 체제와 처음 vs 지금 아래의 <b>🔻 실점 원인</b> 카드는 가운데 <b>실점 원인 지도</b>, 왼쪽 <b>⚠️ 이 팀 범실로 내준 점수</b>, 오른쪽 <b>🔴 상대가 잘해서 낸 점수</b>로 나뉘어요(좁은 화면은 범실 → 지도 → 상대 득점 순서로 위아래). 두 순위는 각각 1위부터 매기고, 묶음마다 80%를 만드는 원인을 진하게 보여줘요. 줄에 커서를 대면(휴대폰은 누르면) 그 묶음 아래 칸에 자세한 내역이 나와요: 상대 득점은 <b>팀끼리 먼저 묶고 그 안에서 어느 선수(포지션)</b>가 냈는지(명단에 이름이 없으면 등번호, 선수를 안 남겼으면 "선수 미기록"과 공격 자리), 범실은 어떤 종류였는지예요. 범실 묶음 아래에는 <b>파울 종류</b>(네트터치·오버넷 등)도 늘 한 줄로 보여요. 가운데 <b>실점 원인 지도</b>는 원인마다 공이 지나간 길을 입체로 그려요(서브·토스·공격은 공중 궤적, 리시브·디그는 바닥 가까운 낮은 궤적, 블로킹은 네트 위 벽, 파울은 ✕ · 선 굵기 = 실점 수 · 번호표 = 양옆 순위(노랑 동그라미 = 이 팀 범실, 빨강 네모 = 상대 득점)). 지도를 좌우로 끌면 360도 돌고, 위아래로 끌거나 Ctrl+휠·<b>＋/－</b>(휴대폰은 두 손가락으로 벌려)로 확대·축소하고, Shift+끌기나 <b>✥ 옮기기</b>를 켜고 끌어 옮겨 봐요. <b>↺ 처음으로</b>는 방향·확대·위치를 한 번에 되돌려요. 궤적이나 순위 줄에 커서를 대면(휴대폰은 누르면) 지도와 순위에서 같은 원인만 또렷하게 보여요. 묶음마다 원인이 많아도 8개까지는 순위 막대로 보여주고 나머지는 "그 밖"으로 묶어요. 맨 아래 <b>🔎 상세 분석 누적</b>에서는 ⚔️ 공격 · 🧱 블로킹 · 🏐 토스 · 📍 코트 위치 득·범·실 네 탭으로 그 팀이 나온 모든 경기를 합쳐 봐요(🔵 그 팀 / 🔴 상대한 팀들). 🏐 토스는 세터 배분과 같은 3D 지도에 토스 기록만 모아 그리고, 📍 코트 위치는 득점·범실·실점만 골라 봐요. 3D 지도 위 <b>👀 두 팀 모두 · 🔵 우리팀 · 🔴 상대팀</b> 버튼을 누르면 그 팀 포지션의 공 궤적과 도넛만 남아서 두 팀을 나눠 볼 수 있어요(버튼 아래 작은 글씨는 팀 이름과 횟수예요). 코트 자리는 경기마다 그 경기 명단·대형으로 정해 그 팀이 늘 아래쪽에 오게 모아요. 경기별 흐름의 점은 그 경기 득점률(파랑 승·빨강 패, 점선 50%)이고, 상대팀별 막대가 오른쪽(파랑)이면 우세·왼쪽(빨강)이면 열세예요. 강했던 면(▲)·약했던 면(▼)은 그 팀의 전체 평균과 5%p 이상 차이 난 지표(공격 결정률·자력 득점 비중·서브 효율·블로킹 효율·범실 실점 비중·리시브 실점 비중)이고, 3회보다 적게 나온 지표는 빼요. 경기 이름은 폴더 제목 대신 <b>그 팀 vs 상대팀</b>(예: 위드나인 vs 한빛)으로 보여주고, 폴더 제목은 작은 글씨로 따로 적어요. 승패는 기록된 세트 점수로 판단하고, 기본 이름 "상대팀"으로 남은 경기는 "이름 없는 상대"로 모아요. 🔎 상세 분석 누적의 그림 범례·읽는 법은 그림 아래에 늘어놓지 않고 카드·그림 제목 옆 <b>ⓘ 참고</b> 단추를 누르면 안내창으로 떠요(바깥이나 ×를 누르면 닫혀요).</li>
+          <li><b>📊 팀 누적 분석</b>: 맨 위 <b>📊 팀 누적 분석</b> 탭을 누르면 팀 누적 분석만 크게 보여요(한 경기 기록·그래프·종합 분석은 <b>📝 경기 분석(수동)</b> 탭에 있어요). 먼저 <b>남자부·여자부</b>를 고르고 팀 이름을 적거나 팀 이름 버튼을 누르면, 그 부에서 그 팀이 나온 저장 폴더만 모아(같은 이름의 팀이어도 다른 부 기록은 섞이지 않아요. 부를 아직 안 정한 예전 폴더는 "부 미지정"으로 따로 모여요) 전체 성적·지금의 플레이 체제·경기별·상대팀별 분석과 승부 열쇠를 그래프로 보여줘요. 맨 위 한눈에(전적·세트·득점률) 아래는 두 탭으로 나뉘어요. <b>🏐 우리팀 분석</b>(지금 이 팀의 모습)에는 전체 지표·대비 전략·지금의 플레이 체제와 그 옆 처음 vs 지금 레이더·그 아래 실점 원인·상세 분석 누적이, <b>📈 누적 경기 분석</b>(경기가 쌓이며 달라진 것)에는 성장 분석·경기별 흐름(최근 2경기 비교 포함)·경기별 지표 온도표·위기 관리·실점 구성 변화·상대팀별·승부 열쇠가 있어요. <b>📈 성장 분석</b>은 경기 날짜 순서로 ① 지표 6개의 성장 곡선(점 = 그 경기, 굵은 선 = 최근 3경기 평균, 점선 = 모든 경기 평균), ② 처음 → 최근 득점률 사이를 공격·서브·블로킹·그 밖 자력 득점·상대 범실이 몇 %p씩 바꿨는지 쌓은 폭포 그래프예요(경기가 6개보다 적으면 반씩 나눠 비교해요). 🏐 우리팀 분석 탭에서 지금의 플레이 체제 오른쪽(좁은 화면은 아래)에 있는 <b>🕸️ 처음 vs 지금</b>은 처음 3경기와 최근 3경기의 지표 모양을 겹친 레이더예요(범실·리시브 실점 비중은 100에서 뺀 "억제율"이라 바깥이 좋아요). <b>🌡️ 온도표</b>는 경기마다 지표 칸을 그 팀 평균보다 좋으면 파랑·나쁘면 빨강으로 칠해요. 칸 하나를 누르면(PC는 커서를 올리면) 그 칸만 <b>어떤 기록 몇 개로 계산됐는지</b>(예: 공격 득점 12 ÷ 공격 30번, 득점 자리·범실 종류, 평균보다 몇 %p 좋은지) 안내창으로 떠요. <b>🧯 위기 관리</b>는 세트당 3점 이상 연속 실점 횟수(막대)와 어느 팀이든 20점에 닿은 뒤 득점률(선)을, <b>🧩 실점 구성 변화</b>는 경기마다 실점 100%를 서브 범실·공격 범실·리시브 실점·파울·그 밖 범실·상대가 낸 점수로 나눠 보여줘요. 이 그래프들은 ECharts를 인터넷으로 받아 그려서, 인터넷이 없으면 안내 글만 나와요. 경기가 1개뿐이면 성장 분석은 "2개 이상 쌓이면 보여요"로 안내해요. 다른 팀을 볼 때는 첫 탭 이름이 그 팀 이름으로 바뀌어요. 팀 이름 칩으로 분석할 팀(우리팀)을 고르면 그 칩에 <b>📊 분석 중</b>이 붙고, 그 팀과 한 경기가 있는 칩은 점선으로 바뀌어요. 점선 칩을 차례로 누르면 <b>상대팀을 여러 개</b> 고르고(✓, 다시 누르면 빠져요), 분석할 팀을 바꾸려면 📊 분석 중 칩을 한 번 더 누른 뒤 새 팀을 눌러요. <b>📋 전체 지표</b>에서 상대팀 버튼을 누르면 그 팀과 한 경기만으로 지표를 다시 계산하고(점선 = 모든 경기 평균), 바로 아래에 <b>🧠 vs 그 팀 대비 전략</b>이 나와요. 상대팀 버튼을 여러 개 누르면(✓ 표시) 고른 팀들과 한 경기만 모두 합쳐 계산하고, 다시 누르면 빠지고 <b>전체</b>를 누르면 모든 경기로 돌아가요(대비 전략은 한 팀만 골랐을 때 나와요). 서브·리시브·토스(세터)·공격·블로킹·수비·범실 영역마다 이 팀 평소(모든 경기) → 그 상대전 값, 그 상대의 전력(그 팀이 나온 모든 경기: 우리와 한 경기 + 다른 팀과 한 경기), 대비책 한 줄을 정리하고 노릴 점·대비할 점을 맨 위에 모아요(상대 기록이 적으면 있는 만큼으로 계산하고 참고용이라고 알려요). 이때 아래 지금의 플레이 체제·실점 원인·경기별 흐름·승부 열쇠·상세 분석 누적도 모두 고른 상대와 한 경기만으로 바뀌고 제목 옆에 "vs ○○ 기준"(여러 팀이면 "vs 한빛·청솔 기준", 3팀부터 "vs 한빛 외 2팀 기준")이 붙어요(상대팀별 카드는 그대로 모든 상대를 비교해요). 📈 누적 경기 분석의 <b>🆚 상대팀별</b>에서 <b>팀 줄</b>(이름·막대 어디든)을 눌러도 상대팀 버튼과 똑같이 고르고 빼요(고른 팀은 ✓ 표시, 카드 맨 위에 고른 팀 목록과 <b>모두 빼기</b>). 여러 팀을 차례로 눌러도 누른 줄이 손가락 아래 그대로 있어요. 플레이 체제와 처음 vs 지금 아래의 <b>🔻 실점 원인</b> 카드는 왼쪽 <b>이 팀 코트</b>와 오른쪽 두 순위(<b>⚠️ 이 팀 범실로 내준 점수</b>·<b>🔴 상대가 잘해서 낸 점수</b>)로 나뉘어요(좁은 화면은 코트가 위). 두 순위는 각각 1위부터 매기고, 묶음마다 80%를 만드는 원인을 진하게 보여줘요. 줄에 커서를 대면(휴대폰은 누르면) 코트에는 그 원인이 난 구역만 남고, 그 묶음 아래 칸에 자세한 내역이 나와요(누르면 고정, 한 번 더 누르면 전체): 상대 득점은 <b>팀끼리 먼저 묶고 그 안에서 어느 선수(포지션)</b>가 냈는지(명단에 이름이 없으면 등번호, 선수를 안 남겼으면 "선수 미기록"과 공격 자리), 범실은 어떤 종류였는지예요. 범실 묶음 아래에는 <b>파울 종류</b>(네트터치·오버넷 등)도 늘 한 줄로 보여요. <b>코트 그림</b>은 이 팀 코트만 가로로 눕혀(오른쪽이 네트, 위가 네트를 볼 때 왼쪽) 앞·가운데·뒤 9구역과 네트 칸을 보여줘요. <b>색이 진할수록 그 구역에서 많이 잃은 것</b>이고, 숫자는 잃은 점수예요. 공 방향·9칸·블로킹 위치를 기록한 실점만 칠하고(✨ 추천 공 방향은 코트 위치 분석에서 켰을 때만), 상대 코트 쪽에 떨어진 공과 자리 기록이 없는 실점은 그림 아래에 몇 점인지 따로 적어요. 묶음마다 원인이 많아도 8개까지는 순위 막대로 보여주고 나머지는 "그 밖"으로 묶어요. 맨 아래 <b>🔎 상세 분석 누적</b>에서는 ⚔️ 공격 · 🧱 블로킹 · 🏐 토스 · 📍 코트 위치 득·범·실 네 탭으로 그 팀이 나온 모든 경기를 합쳐 봐요(🔵 그 팀 / 🔴 상대한 팀들). 🏐 토스는 세터 배분과 같은 네트 막대 그림과 표로 보여주고, 📍 코트 위치는 득점·범실·실점만 골라 봐요. 코트 위치 3D 지도 위 <b>👀 두 팀 모두 · 🔵 우리팀 · 🔴 상대팀</b> 버튼을 누르면 그 팀 포지션의 공 궤적과 도넛만 남아서 두 팀을 나눠 볼 수 있어요(버튼 아래 작은 글씨는 팀 이름과 횟수예요). 코트 자리는 경기마다 그 경기 명단·대형으로 정해 그 팀이 늘 아래쪽에 오게 모아요. 경기별 흐름의 점은 그 경기 득점률(파랑 승·빨강 패, 점선 50%)이고, 상대팀별 막대가 오른쪽(파랑)이면 우세·왼쪽(빨강)이면 열세예요. 강했던 면(▲)·약했던 면(▼)은 그 팀의 전체 평균과 5%p 이상 차이 난 지표(공격 결정률·자력 득점 비중·서브 효율·블로킹 효율·범실 실점 비중·리시브 실점 비중)이고, 3회보다 적게 나온 지표는 빼요. 경기 이름은 폴더 제목 대신 <b>그 팀 vs 상대팀</b>(예: 위드나인 vs 한빛)으로 보여주고, 폴더 제목은 작은 글씨로 따로 적어요. 승패는 기록된 세트 점수로 판단하고, 기본 이름 "상대팀"으로 남은 경기는 "이름 없는 상대"로 모아요. 🔎 상세 분석 누적의 그림 범례·읽는 법은 그림 아래에 늘어놓지 않고 카드·그림 제목 옆 <b>ⓘ 참고</b> 단추를 누르면 안내창으로 떠요(바깥이나 ×를 누르면 닫혀요).</li>
           <li><b>🏟️ 코트에서 선수 → 그 선수가 한 일</b>: 결과 버튼을 누르면 토스 칸은 넣은 토스 한 줄로 접히고(<b>토스 칸 펼치기</b>로 다시 열어요), 바로 아래 코트 그림에서 <b>그 플레이를 한 선수</b>를 눌러요. 결과 버튼 팀의 첫 선수가 <b>점수 주인공</b>이고, 옆(넓은 화면)·아래(좁은 화면) 칸에서 그 선수가 한 일을 골라요: 공격(강타·빈 곳·강타·사람 쪽·볼처리·페인트·터치아웃·네트인·삑사리, 범실이면 아웃·네트 걸림·네트싸움 짐·네트터치·오버네트·안테나·홀딩) · 넘기기(3구처리·2구·다이렉트) · 네트(네트싸움 이김·블로킹) · 서브·연결(서브 에이스, 범실이면 서브·서브캐치·리시브·토스·2단 토스·2단 연결) · 반칙(파울). 공격을 고르면 <b>공격 자리</b>는 그 팀의 마지막 공격 토스, 없으면 그 선수 포지션으로 정해지고 '공격 자리' 줄에서 바꿀 수 있어요(둘 다 없으면 그 줄을 눌러 골라요). 고른 상황에 따라 방식·블로킹 인원·범실 종류·파울 종류 줄이 함께 나와요. 다른 선수(상대 선수나 같은 팀 두 번째 선수)를 더 누르면 <b>관련 선수</b>가 되고 그 선수가 한 일(블로킹 뚫림·네트싸움 짐·수비 못 받음·블로킹 등)을 골라 함께 남겨요. 관련 선수는 점수에 들어가지 않고 그 기록 1줄에 붙어요(점수 기록 칸, 기록 목록의 👥 관련, 내보낸 CSV의 '관련 선수' 열). 블로킹 득점은 고른 블로커 수로 'n인 블로킹'이 자동으로 골라지고, 블로킹 인원을 직접 고르면 다른 선수를 눌러도 그 점수를 기록하거나 취소할 때까지 그대로예요(고른 인원을 다시 누르면 풀려서 블로커 수로 돌아가요). 칸 위 칩 줄을 누르면 그 선수의 한 일 칸으로 바뀌고, 지금 고르는 선수(굵은 테두리)를 코트에서 한 번 더 누르거나 ✕를 누르면 빠져요. 누가 했는지 모르면 <b>🏐 팀 전체·모름</b>을 누르거나 선수를 안 고른 채 한 일만 골라요. 코트 위 범례 칩은 <b>고른 선수</b>(색칠) · <b>✨ 추천</b>(점선 고리) · <b>옮긴 자리</b>(겹고리) · <b>공 길</b>(점선 화살표) · <b>범실</b>(✕) · <b>블로킹</b>(네트 앞 막대)이에요.</li>
           <li><b>기록하기</b>를 누르면 결과 버튼, 코트에서 고른 선수와 한 일, 공 방향, 토스 순서가 모두 풀려요(선택 안 함). 화면에 켜진 표시는 늘 지금 고른 것이라 헷갈리지 않아요. 결과와 한 일을 골라야 기록하기가 켜지고, 선수는 몰라도 돼요. 잘못 고른 한 일(공격 자리 포함)은 <b>다시 누르면</b> 체크가 풀려요.</li>
-          <li><b>✨ 추천(점선)</b>: 결과 버튼을 누르면 <b>랠리 및 토스 순서의 마지막 토스</b>와 결과로 그럴듯한 한 일 버튼에 점선이 둘러져요(마지막 토스를 올린 팀의 득점·범실 → 그 공격 위치, 상대 팀 득점 → 블로킹, 상대 팀 범실 → 블로킹·리시브, 토스가 없으면 → 서브·서브캐치). 한 일을 고르면 코트 그림과 방식 줄에도 점선이 생겨요: 🔵·🔴 선수(그 공격 자리에 서는 공격수, 맞은편 전위 블로커, 공이 간 곳 가까이 있던 수비, 경기 정보의 <b>서브 순서</b>와 앞 점수로 정한 서버), 블로킹 인원(대형에서 네트 앞에 선 수), 공격 방식(코트에서 누른 공 방향으로: 앞줄 → 페인트·볼처리, 코트 밖 → 터치아웃·아웃), 공 방향(고른 방식으로: 페인트·네트인 → 때린 쪽 앞줄, 볼처리·강타 빈 곳 → 대형에서 빈 자리, 사람 쪽 → 대형 재생 때 공이 간 자리, 터치아웃 → 그쪽 코트 밖). 코트 그림에도 추천 선수는 점선 고리, 추천 공은 점선 공으로 나와요. 점선은 표시만 하고, 눌러야 골라져요. <b>✨ 추천대로</b>(코트 그림 위 도구 줄)를 누르면 아직 고르지 않은 칸 중 추천이 하나인 것을 한 번에 채워요. 공격 기록에서 공 방향을 고르지 않고 기록하면 추천 공 방향이 <b>추천 표시</b>를 단 채 함께 남고, 코트 위치 분석의 <b>✨ 추천 공 방향 포함</b>을 끄면 직접 고른 공 방향만으로 볼 수 있어요(실점 원인 지도도 같이 바뀌어요). 마지막 토스·앞 점수와 고른 결과가 어긋나면(예: 마지막 토스가 🔴인데 🔵 공격, 앞 점수를 🔴가 냈는데 🔵 서브) 기록하기 위에 ⚠️ 한 줄이 떠요. 기록은 그대로 할 수 있어요.</li>
+          <li><b>✨ 추천(점선)</b>: 결과 버튼을 누르면 <b>랠리 및 토스 순서의 마지막 토스</b>와 결과로 그럴듯한 한 일 버튼에 점선이 둘러져요(마지막 토스를 올린 팀의 득점·범실 → 그 공격 위치, 상대 팀 득점 → 블로킹, 상대 팀 범실 → 블로킹·리시브, 토스가 없으면 → 서브·서브캐치). 한 일을 고르면 코트 그림과 방식 줄에도 점선이 생겨요: 🔵·🔴 선수(그 공격 자리에 서는 공격수, 맞은편 전위 블로커, 공이 간 곳 가까이 있던 수비, 경기 정보의 <b>서브 순서</b>와 앞 점수로 정한 서버), 블로킹 인원(대형에서 네트 앞에 선 수), 공격 방식(코트에서 누른 공 방향으로: 앞줄 → 페인트·볼처리, 코트 밖 → 터치아웃·아웃), 공 방향(고른 방식으로: 페인트·네트인 → 때린 쪽 앞줄, 볼처리·강타 빈 곳 → 대형에서 빈 자리, 사람 쪽 → 대형 재생 때 공이 간 자리, 터치아웃 → 그쪽 코트 밖). 코트 그림에도 추천 선수는 점선 고리, 추천 공은 점선 공으로 나와요. 점선은 표시만 하고, 눌러야 골라져요. <b>✨ 추천대로</b>(코트 그림 위 도구 줄)를 누르면 아직 고르지 않은 칸 중 추천이 하나인 것을 한 번에 채워요. 공격 기록에서 공 방향을 고르지 않고 기록하면 추천 공 방향이 <b>추천 표시</b>를 단 채 함께 남고, 코트 위치 분석의 <b>✨ 추천 공 방향 포함</b>을 끄면 직접 고른 공 방향만으로 볼 수 있어요(실점 원인의 코트 그림도 같이 바뀌어요). 마지막 토스·앞 점수와 고른 결과가 어긋나면(예: 마지막 토스가 🔴인데 🔵 공격, 앞 점수를 🔴가 냈는데 🔵 서브) 기록하기 위에 ⚠️ 한 줄이 떠요. 기록은 그대로 할 수 있어요.</li>
           <li>세터 배분을 보려면 랠리 중 토스가 올라갈 때마다 결과 버튼 위 "🏐 랠리 및 토스 순서"에서 그 팀 칸(🔵 우리 / 🔴 상대)의 보낸 곳을 눌러요. 팀을 따로 고를 필요가 없고, 다음 차례인 팀 칸이 살짝 밝아져요. 기록하기를 누르면 그 점수에 함께 저장되고, 요약의 "점수별 토스 흐름"에서 점수마다 토스가 어떻게 이어졌는지 볼 수 있어요. 세터가 토스 대신 바로 넘긴 공은 한 일 "2구"(세부 상황 이름은 2구처리), 토스 순서에서도 "2구"로 남겨요. 공격 없이 첫 터치·두 번째 터치로 바로 넘어간 공은 토스 순서의 "다이렉트"로 남겨요.</li>
           <li><b>⌨️ PC 키보드 단축키</b>(PC 브라우저의 빠른 기록 모드에서만): 양 팀 칸이 키보드 배치 한 장으로 바뀌어요. 윗줄 <b>Q</b> 레프트 · <b>W</b> 앞차 · <b>E</b> A(<b>빠르게 두 번</b> 누르면 B), 가운데 줄 <b>A</b> 백A · <b>S</b> 백차 · <b>D</b> 라이트(네트를 바라보고 선 공격 위치), 아랫줄 <b>Z</b> 2구 · <b>X</b> 3구처리 · <b>C</b> 다이렉트 · <b>V</b> 서브, <b>Space</b>는 토스를 올리는 팀 바꾸기예요(가운데 막대에 지금 팀이 색으로 보여요). E가 아닌 토스 키를 <b>빠르게 두 번</b> 누르면 그 토스가 2단 토스가 되고(A·B의 2단 토스는 <b>↪ 2단</b>이나 칩으로 표시해요), <b>Esc</b>는 가장 최근 것을 지워요. 한/영 상태와 상관없이 키 자리로 알아듣고, 메모처럼 글자를 쓰는 칸에 있을 때는 동작하지 않아요. <b>서브</b>는 토스가 아니라 이번 랠리를 서브한 팀으로 따로 남아서 세터 배분에는 섞이지 않아요. 결과는 숫자 <b>1</b> 우리 득점 · <b>2</b> 상대 득점 · <b>3</b> 우리 범실 · <b>4</b> 상대 범실로 고르고, <b>Enter</b>로 기록해요(버튼에 초점이 있으면 Enter는 그 버튼을 눌러요). 휴대폰·태블릿 터치 화면은 지금처럼 팀 칸과 결과 버튼을 눌러요.</li>
           <li>리시브가 흔들려 세터가 아닌 선수가 올린 토스는 <b>↪ 2단</b>을 먼저 누르고 보낸 곳을 누르거나, 넣은 뒤 그 토스 칩을 눌러 바꿔요. 그 토스 하나만 "2단"으로 표시되고 세터 배분에 함께 들어가요. 2단 토스가 실수로 바로 실점이 됐다면 한 일은 "2단 토스"(범실)로 골라요.</li>
@@ -4560,7 +4532,7 @@
       </div>
       <div class="chip-pick ta-chips" id="teamAnalysisChips"></div>
       <div class="field-note" style="margin-top:6px;">고른 부에서 <b>이 팀 이름이 적힌 경기</b>만 모아 <b>성적·플레이 체제·실점 원인·경기별 흐름</b>을 그래프로 보여 줘요. 그래프를 누르거나 마우스를 올리면 정확한 수가 나와요. 팀을 고른 뒤 점선 칩을 누르면 상대팀을 여러 개 골라 그 경기만 봐요.</div>
-      <details class="note-more"><summary>자세히</summary><div class="field-note">우리팀·상대팀 어느 쪽에 적혔든 모아요. 보여 주는 것: 전체 성적, 지금의 플레이 체제(주 득점 루트·공격 위치·세터 배분), 실점 원인(지도와 범실·상대 득점 순위), 강했던·약했던 경기, 상대팀별 강했던 면·약했던 면, 이긴 경기와 진 경기를 가른 지표. 경기 폴더에서 <b>⭐ 우리팀</b>을 정했으면 이 화면을 열자마자 우리팀을 분석하고, 다른 팀은 <b>🔍 상대 전력 분석</b>(막을 것·유도할 범실·잘 통한 공격·맞대결 전적)으로 보여 줘요.</div></details>
+      <details class="note-more"><summary>자세히</summary><div class="field-note">우리팀·상대팀 어느 쪽에 적혔든 모아요. 보여 주는 것: 전체 성적, 지금의 플레이 체제(주 득점 루트·공격 위치·세터 배분), 실점 원인(구역별 코트와 범실·상대 득점 순위), 강했던·약했던 경기, 상대팀별 강했던 면·약했던 면, 이긴 경기와 진 경기를 가른 지표. 경기 폴더에서 <b>⭐ 우리팀</b>을 정했으면 이 화면을 열자마자 우리팀을 분석하고, 다른 팀은 <b>🔍 상대 전력 분석</b>(막을 것·유도할 범실·잘 통한 공격·맞대결 전적)으로 보여 줘요.</div></details>
       <div id="teamAnalysisResult"></div>
   </div>
   <span id="matchSaveHome" hidden></span>
@@ -4736,7 +4708,7 @@
             <div class="gh-section">
               <h4>4. 블로킹 분석 · 세터 배분 · 종합 분석</h4>
               <p><b>🧱 블로킹 분석</b>은 팀 누적 분석·🔎 상세 분석과 같은 <b>네트축 그림</b>이에요. 가운데 띠가 네트이고 🔴 상대 블로킹은 위로, 🔵 우리 블로킹은 아래로 위치(레프트·앞차·A·백차·라이트 앞)마다 막대가 자라요. 막대는 <b>누구 손에서</b>로 나뉘어서 네트 쪽부터 선수별 블로킹 득점 칸(색이 진할수록 많이 관여한 선수), 그 바깥에 선수 × <b>범실 유형</b>(빈틈·자리잡기·코트 인·블록 아웃·타이밍·네트터치) 빗금 칸이 쌓여요. 그림 옆(화면이 좁으면 그림 바로 아래)에 붙은 블로킹 기록 표(<b>👤 누구 손에서</b> · <b>🧱 범실 유형</b>)의 줄이나 칸에 커서를 올리면(휴대폰은 누르면) 그 선수·유형 칸만 진하게 남고, 한 번 더 누르면 풀려요. 공이 손에 맞은 블로커를 고르지 않은 기록은 "선수 미지정" 칸이에요. 블로킹 위치를 안 고른 기록은 공이 손에 맞은 블로커의 포지션(📋 경기 정보 명단, 레프트 블로커 = 레프트 앞)으로, 그것도 없으면 그 랠리에서 상대가 마지막으로 올린 공격 토스의 맞은편(상대 레프트 공격 = 라이트 앞, 상대 A·B·백A = A·백A 앞)으로 네트 자리를 채우고 그림 위에 몇 개를 채웠는지 적어요. 셋 다 없는 기록만 ⚠️로 알려줘요(📋 점수 기록에서 ✏️ 고치기로 위치나 블로커를 고르면 바로 나타나요). 맨 아래에는 블로킹 득점 인원이 나와요.</p>
-              <p><b>🏐 세터 배분</b>은 기록할 때 함께 남긴 "🏐 랠리 및 토스 순서"로 계산해요. 맨 위 <b>3D 지도</b>는 한 코트에 두 팀의 토스를 세터 자리(S)에서 보낸 곳까지 공 궤적(포물선)으로 그려요. 굵을수록 많이 올린 곳, 끝 동그라미 숫자가 횟수이고, <b>↪ 2단 토스</b>는 후위 가운데에서 올린 긴 점선, <b>3구처리</b>는 짧은 점선으로 따로 그려요. 코트 전체가 아니라 <b>토스가 오가는 구간</b>(세터 자리·2단 토스를 올린 후위·토스가 간 곳과 네트 둘레)만 잘라 크게 보여줘요(－로 줄이면 코트 나머지도 보여요). 지도를 좌우로 끌면 360도 돌고, 위아래로 끌거나 <b>＋/－</b>(휴대폰은 두 손가락으로 벌려)로 확대·축소, Shift+끌기나 <b>✥ 옮기기</b>로 옮겨 볼 수 있어요(<b>↺ 처음으로</b> = 한 번에 되돌리기). <b>🏐 토스 기록</b> 표는 PC처럼 넓은 화면에서는 3D 지도 오른쪽에 지도 높이만큼 크게 나란히 놓이고, 태블릿 세로처럼 좁은 화면에서는 궤적을 가리지 않게 지도 바로 위에 넓게 붙어서 지도와 한 화면에서 같이 봐요(<b>접기 ▴ / 펴기 ▾</b>로 접고 펴요). 🔵/🔴 팀 탭으로 한 팀씩 바꿔 보며 보낸 곳·횟수·몫(팀 토스 중)·결정(그 토스가 마지막일 때 득점률)을 정리해요. 궤적이나 표의 줄에 커서를 올리면(휴대폰은 누르면) 그 토스만 진하게 남고, 궤적을 가리키면 표가 그 팀(🔵/🔴) 탭으로 저절로 바뀌며 그 줄을 보여줘요(접혀 있으면 펴져요). 아래 <b>순서·결정 토스·2단 토스 표 보기</b>를 펼치면 팀별로 1번째·2번째·3번째 이후 토스에 가장 많이 간 곳(순서), 그 팀의 마지막 토스가 그 팀 득점으로 끝난 비율(결정 토스)을 보여줘요. <b>2단</b>으로 표시한 토스도 빈도·순서·결정 토스에 함께 들어가고, 따로 2단 토스가 몇 번(전체의 몇 %) 어디로 갔는지와, 랠리 마지막 토스가 정상 토스일 때와 2단 토스일 때의 득점률을 비교해 보여줘요. 토스 순서를 남긴 랠리만 계산에 들어가요. 아래 <b>📜 점수별 토스 흐름</b>에는 토스를 남긴 점수마다 세트·영상 시간(영상이 있을 때)·그때의 세트 점수, 토스가 이어진 순서(🔵 우리 / 🔴 상대), 누가 점수를 냈는지가 한 줄씩 나오고, 랠리 길이(토스 1회·2회·3회·4회 이상)별 우리 득점 비율도 보여줘요.</p>
+              <p><b>🏐 세터 배분</b>은 기록할 때 함께 남긴 "🏐 랠리 및 토스 순서"로 계산해요. 맨 위 그림은 <b>네트를 따라 공격 자리 순서</b>(그 팀이 네트를 볼 때 왼쪽부터 레프트·앞차·A·세터·B·백A·백차·라이트)로 막대를 세워요. 막대가 길수록 그 자리로 많이 올린 것이고, 큰 숫자는 몫(그 팀 토스 중 %), 아래 칸은 <b>결정</b>(그 토스가 랠리의 마지막 토스였을 때 그 팀이 점수를 낸 비율)이에요. 결정이 60% 이상이면 초록, 40% 이하면 주황이고 5번보다 적으면 색을 칠하지 않아요. <b>2단 토스</b>·<b>3구처리·다이렉트</b>·<b>파이프</b>는 그림 아래에 따로 적어요. 🔵/🔴 팀 단추로 한 팀씩 바꿔 봐요. <b>토스 기록 표</b>는 PC처럼 넓은 화면에서는 막대 오른쪽, 좁은 화면에서는 막대 아래에 있어요. 막대나 표의 줄에 커서를 대면(휴대폰은 누르면) 그 토스만 진하게 남고, 누르면 고정돼요. 아래 <b>순서·결정 토스·2단 토스 표 보기</b>를 펼치면 팀별로 1번째·2번째·3번째 이후 토스에 가장 많이 간 곳(순서), 그 팀의 마지막 토스가 그 팀 득점으로 끝난 비율(결정 토스)을 보여줘요. <b>2단</b>으로 표시한 토스도 빈도·순서·결정 토스에 함께 들어가고, 따로 2단 토스가 몇 번(전체의 몇 %) 어디로 갔는지와, 랠리 마지막 토스가 정상 토스일 때와 2단 토스일 때의 득점률을 비교해 보여줘요. 토스 순서를 남긴 랠리만 계산에 들어가요. 아래 <b>📜 점수별 토스 흐름</b>에는 토스를 남긴 점수마다 세트·영상 시간(영상이 있을 때)·그때의 세트 점수, 토스가 이어진 순서(🔵 우리 / 🔴 상대), 누가 점수를 냈는지가 한 줄씩 나오고, 랠리 길이(토스 1회·2회·3회·4회 이상)별 우리 득점 비율도 보여줘요.</p>
                           <p><b>종합 분석</b>은 <b>보고서 모양</b>이에요. 맨 위 점수 머리 아래로 주제마다 번호(01, 02 …)를 붙이고, 왼쪽 팀 칸 · 오른쪽 한 문장씩 나눈 점 목록으로 <b>두 팀을 나란히</b> 비교하고(점수·횟수·%는 굵게), 문장의 주어는 "우리"가 아니라 경기 정보에 적은 <b>팀 이름</b>이에요. 주제는 ✅ 주 득점 루트(가장 많이 점수를 낸 상황, 토스 순서를 남긴 랠리에서 세터가 마지막으로 어디로 올렸을 때 가장 많이 점수를 냈는지, 공격 위치별 성공률 = 득점 ÷ 득점+범실과 그 위치에서 점수가 가장 많이 난 지점), ⚠️ 범실, 🏐 공격 결정률(성공 ÷ 성공+범실+블로킹 당함), 🎯 서브 득실, 🛡️ 리시브 실점(상대 서브 득점 + 리시브·서브캐치 범실), 🧱 블로킹 영향력(두 팀의 블로킹 득점·범실·득실, 가장 잘 막은 위치·가장 많이 뚫린 위치, 관련 선수 기준 영향력이 큰 블로커와 상대 블록에 가장 많이 막힌 선수), 📊 세트 흐름이에요. 각 주제 아래 <b>판단</b> 상자에서 어느 팀이 앞섰는지 짚어줘요.</p>
             </div>
             <div class="gh-section">
@@ -4755,7 +4727,7 @@
               <dl>
                 <dt>⚔️ 공격</dt><dd>공격 위치(레프트·A·백A …)별 득점·범실, 공격 방식별 득점·범실, 그리고 <b>강타·빈 곳 / 가볍게 볼처리 / 강타·사람 쪽</b> 점수의 팀별 비율이에요. 상대의 빈 곳 강타·가볍게 볼처리 점수가 많으면 수비 빈자리를, 사람 쪽 강타 점수가 많으면 수비 자세·위치를 먼저 점검해요. 강타를 둘로 나누기 전에 남긴 기록은 "강타 (구분 전 기록)"으로 따로 모여요.</dd>
                 <dt>🧱 블로킹</dt><dd>블로킹 위치별 득점·범실 한 그림이에요(가운데 띠가 네트, 🔴 상대 블로킹은 위로·🔵 우리 블로킹은 아래로 자라는 막대). 막대 칸이 공이 손에 맞은 선수(누구 손에서)와 범실 유형(빗금)으로 나뉘고, 칸이나 표 줄·칩에 커서를 올리면(휴대폰은 누르면) 그 선수·유형만 진하게 남아요. 그림 옆(화면이 좁으면 그림 바로 아래)의 블로킹 기록 표에 팀별로 <b>👤 누구 손에서</b>(선수의 득점·범실·합), <b>🧱 범실 유형</b>(유형별 범실·몫), <b>🙌 블로킹 득점 인원</b>을 정리하고, 표의 줄에 커서를 올리거나 누르면 네트 그림에서 그 칸이 진해져요. 네트 자리는 그 팀이 네트를 바라본 기준 레프트 · 앞차 · <b>A·백A(속공수)</b> · <b>세터</b> · 백차 · 라이트예요. 맨 아래는 블로킹 득점 인원이에요.</dd>
-                <dt>📍 코트 위치</dt><dd>기록에 고른 🔵 우리·🔴 상대 선수의 포지션과, 전술 시뮬레이션에서 그 팀 이름이 든 대형(경기 정보의 <b>위치 판단 대형</b>)으로 선수가 서 있던 자리를 정해 양 팀 코트에 모아요. <b>득점·범실</b>은 그 플레이를 한 팀 선수 자리, <b>실점</b>은 점수를 내준 쪽(상대가 득점할 때 함께 고른 우리 선수 자리, 우리가 범실하면 그 선수 자리)에 쌓여요. <b>득점·실점·범실</b>은 <b>3D 공 궤적 지도</b>예요: 포지션마다 선수가 서 있던 자리(바닥 원·이름표 = 포지션·횟수)에서 오른쪽 <b>포지션 도넛</b>의 방식마다 공이 날아가요(색 = 도넛 칸 색, 굵기 = 횟수, 처음엔 포지션마다 많은 3가지). 공이 가는 곳은 기록할 때 고른 🎯 공 방향(없으면 함께 고른 상대 선수 자리나 그 상황 대형에서 공이 떨어진 자리, 그것도 없으면 그 방식의 보통 길)이에요. <b>강타·빈 곳</b>은 네트 위에서 내리꽂혀 바닥에 떨어지고, <b>강타·사람 쪽</b>은 그 자리에 몸을 던졌지만 못 막은 수비 사람 모양 옆으로 지나가요. <b>가볍게 볼처리</b>는 높게 띄운 긴 점선, <b>페인트·터치아웃 등</b>은 네트 바로 뒤로 떨어지는 짧은 점선, <b>서브</b>는 서브라인(끝선) 밖에서 네트를 넘어 날아가는 공, <b>블로킹</b>은 네트 위 벽에 막혀 공격한 팀 쪽으로 떨어지는 공이에요. 범실은 끝이 ✕(아웃은 코트 밖, 네트 걸림은 네트)예요. 도넛이나 이름표에 커서를 올리면(휴대폰은 누르면) 그 포지션·방식만 지도와 도넛에서 함께 진하게 남고 그 포지션의 나머지 공 길도 나와요. 수동 분석(한 경기)에서는 도넛 위 🔵·🔴 팀 버튼으로 한 팀씩 보고, 팀 누적 분석은 두 팀을 위아래로 보여줘요. 도넛 칸마다 어떤 기록인지와 횟수를 모두 적어요(넓은 칸은 칸 안에, 좁은 칸은 바깥에 선으로). 도넛을 누르면 그 도넛이 <b>떠 있는 창</b>으로 앞에 크게 보여서 3D 지도와 함께 볼 수 있고(칸 목록·몫도 함께, 창의 조각이나 목록에 커서를 올리면 그 칸이 튀어나와 골라져요. ✕나 같은 도넛을 한 번 더 누르면 닫혀요), 그 포지션 공 길이 지도에 남아요. 또 위 방식 칩을 누르면 그 방식만 진하게 보여요. 지도는 좌우로 끌어 360도 돌리고, 위아래로 끌거나 Ctrl+휠·<b>＋/－</b>(휴대폰은 두 손가락으로 벌려)로 확대·축소하고, Shift+끌기나 <b>✥ 옮기기</b>를 켜고 끌어 옮겨 봐요. <b>↺ 처음으로</b>는 방향·확대·위치를 한 번에 되돌려요. 🎯는 그 포지션 공이 주로 떨어진 곳(예: 오른쪽 뒤 · 크로스)이에요. 블로킹은 🧱 블로킹 탭의 네트 그림에서 봐요. <b>토스</b>는 수동 분석에서 세터 배분과 같은 <b>3D 지도</b>와 그 옆(좁은 화면은 지도 위)의 <b>토스 기록 표</b>로 보여줘요(표의 줄에 커서를 올리거나 누르면 그 토스 궤적만 진하게 남아요). 팀 누적 분석에서는 세터 자리에서 보낸 곳까지 선으로 그려요. 선이 굵을수록 많이 올린 곳이고, 끝의 번호는 랠리에서 주로 몇 번째 토스였는지, 그 옆 글자는 보낸 곳 이름이에요. 세터가 토스 없이 바로 넘긴 <b>2구</b>는 세터 자리(S)와 겹치지 않게 S 옆 네트 쪽에 짧은 점선으로 그려요. 블로킹·리시브처럼 공격 위치가 없는 기록은 그 랠리 및 토스 순서의 마지막 공격 토스 상황 대형으로 자리를 정해요. 어떤 대형 기준으로 놓였는지는 표 아래 <b>선수 자리를 정한 대형 보기</b>에서 봐요. 선수를 고르지 않은 기록은 예전에 직접 고른 득실 위치가 있으면 그 자리로 넣어요.</dd>
+                <dt>📍 코트 위치</dt><dd>기록에 고른 🔵 우리·🔴 상대 선수의 포지션과, 전술 시뮬레이션에서 그 팀 이름이 든 대형(경기 정보의 <b>위치 판단 대형</b>)으로 선수가 서 있던 자리를 정해 양 팀 코트에 모아요. <b>득점·범실</b>은 그 플레이를 한 팀 선수 자리, <b>실점</b>은 점수를 내준 쪽(상대가 득점할 때 함께 고른 우리 선수 자리, 우리가 범실하면 그 선수 자리)에 쌓여요. <b>득점·실점·범실</b>은 <b>3D 공 궤적 지도</b>예요: 포지션마다 선수가 서 있던 자리(바닥 원·이름표 = 포지션·횟수)에서 오른쪽 <b>포지션 도넛</b>의 방식마다 공이 날아가요(색 = 도넛 칸 색, 굵기 = 횟수, 처음엔 포지션마다 많은 3가지). 공이 가는 곳은 기록할 때 고른 🎯 공 방향(없으면 함께 고른 상대 선수 자리나 그 상황 대형에서 공이 떨어진 자리, 그것도 없으면 그 방식의 보통 길)이에요. <b>강타·빈 곳</b>은 네트 위에서 내리꽂혀 바닥에 떨어지고, <b>강타·사람 쪽</b>은 그 자리에 몸을 던졌지만 못 막은 수비 사람 모양 옆으로 지나가요. <b>가볍게 볼처리</b>는 높게 띄운 긴 점선, <b>페인트·터치아웃 등</b>은 네트 바로 뒤로 떨어지는 짧은 점선, <b>서브</b>는 서브라인(끝선) 밖에서 네트를 넘어 날아가는 공, <b>블로킹</b>은 네트 위 벽에 막혀 공격한 팀 쪽으로 떨어지는 공이에요. 범실은 끝이 ✕(아웃은 코트 밖, 네트 걸림은 네트)예요. 도넛이나 이름표에 커서를 올리면(휴대폰은 누르면) 그 포지션·방식만 지도와 도넛에서 함께 진하게 남고 그 포지션의 나머지 공 길도 나와요. 수동 분석(한 경기)에서는 도넛 위 🔵·🔴 팀 버튼으로 한 팀씩 보고, 팀 누적 분석은 두 팀을 위아래로 보여줘요. 도넛 칸마다 어떤 기록인지와 횟수를 모두 적어요(넓은 칸은 칸 안에, 좁은 칸은 바깥에 선으로). 도넛을 누르면 그 도넛이 <b>떠 있는 창</b>으로 앞에 크게 보여서 3D 지도와 함께 볼 수 있고(칸 목록·몫도 함께, 창의 조각이나 목록에 커서를 올리면 그 칸이 튀어나와 골라져요. ✕나 같은 도넛을 한 번 더 누르면 닫혀요), 그 포지션 공 길이 지도에 남아요. 또 위 방식 칩을 누르면 그 방식만 진하게 보여요. 지도는 좌우로 끌어 360도 돌리고, 위아래로 끌거나 Ctrl+휠·<b>＋/－</b>(휴대폰은 두 손가락으로 벌려)로 확대·축소하고, Shift+끌기나 <b>✥ 옮기기</b>를 켜고 끌어 옮겨 봐요. <b>↺ 처음으로</b>는 방향·확대·위치를 한 번에 되돌려요. 🎯는 그 포지션 공이 주로 떨어진 곳(예: 오른쪽 뒤 · 크로스)이에요. 블로킹은 🧱 블로킹 탭의 네트 그림에서 봐요. <b>토스</b>는 수동 분석에서 세터 배분과 같은 <b>네트 막대 그림</b>과 그 옆(좁은 화면은 그림 아래)의 <b>토스 기록 표</b>로 보여줘요(표의 줄에 커서를 올리거나 누르면 그 토스 궤적만 진하게 남아요). 팀 누적 분석에서는 세터 자리에서 보낸 곳까지 선으로 그려요. 선이 굵을수록 많이 올린 곳이고, 끝의 번호는 랠리에서 주로 몇 번째 토스였는지, 그 옆 글자는 보낸 곳 이름이에요. 세터가 토스 없이 바로 넘긴 <b>2구</b>는 세터 자리(S)와 겹치지 않게 S 옆 네트 쪽에 짧은 점선으로 그려요. 블로킹·리시브처럼 공격 위치가 없는 기록은 그 랠리 및 토스 순서의 마지막 공격 토스 상황 대형으로 자리를 정해요. 어떤 대형 기준으로 놓였는지는 표 아래 <b>선수 자리를 정한 대형 보기</b>에서 봐요. 선수를 고르지 않은 기록은 예전에 직접 고른 득실 위치가 있으면 그 자리로 넣어요.</dd>
                 <dt>🏐 토스</dt><dd>양 팀이 어디로 올렸는지(토스 방향)와 <b>점수판 × 1포인트당 토스 배분</b>이에요. 세로 한 줄이 1점이고, 윗부분 점수판에는 점수를 낸 팀 줄에 색이 채워지며 그 팀의 새 점수가 적혀요(경기 기록지와 같아요). 아랫부분에는 그 랠리에서 올라간 토스를 1번째부터 아래로 팀 색 칸에 적어요(2단은 점선 테두리). 연속 득점·실점 구간에서 어떤 토스가 이어졌는지 따라가 볼 수 있어요.</dd>
               </dl>
             </div>
@@ -9462,7 +9434,7 @@
           <div class="mk-lbl k-active">📂 지금 화면: vs 한빛 0907 · 기록 42줄 — 자동 저장 중</div></div><div class="mk-toast k-toast">"vs 한빛 0907 (복사본)"으로 복제했어요</div>`,
         script:[{click:'.k-copy', then:(el,sc)=>{ sc.querySelector('.k-toast').classList.add('show'); sc.querySelector('.k-active').textContent='📂 지금 화면: vs 한빛 0907 (복사본) · 기록 42줄'; }}, {wait:1200}, {fn:sc=>sc.querySelector('.k-toast').classList.remove('show')}, {wait:300}, {click:'.k-link', then:(el,sc)=>{ const t=sc.querySelector('.k-toast'); t.textContent='조회 링크를 복사했어요'; t.classList.add('show'); }}, {wait:1500} ] },
       { title:'팀 누적 분석으로 한 팀을 모아 봐요',
-        text:'맨 위 <b>📊 팀 누적 분석</b> 탭을 눌러(한 경기 기록·그래프는 <b>📝 경기 분석(수동)</b>) 먼저 <b>남자부·여자부</b>를 고르고, 팀 이름을 적거나 아래 팀 이름 버튼을 누르면 그 부의 저장된 폴더 중 그 팀이 나온 경기(우리팀·상대팀 어느 쪽이든)를 모두 모아 분석해요. 같은 팀 이름이어도 다른 부 기록은 섞이지 않아요. 전체 성적과 지표, 지금의 플레이 체제(주 득점 루트·공격 위치·세터 배분), 실점 원인(지도와 범실·상대 득점 순위), 경기별로 가장 강했던·약했던 경기, 상대팀별 강했던 면·약했던 면, 이긴 경기와 진 경기를 가른 지표(승부 열쇠)와 어떤 상대에 강하고 약한지를 그래프로 보여줘요(득점률 원, 지표 막대, 득점·실점 구성 가로 막대, 구성 띠, 실점 원인 지도·순위, 경기별 흐름 선, 상대팀별 좌우 막대, 성장 곡선·레이더·폭포·온도표 같은 성장 그래프). 한눈에 아래는 <b>🏐 우리팀 분석</b>(전체 지표·대비 전략·플레이 체제와 그 옆 처음 vs 지금 레이더·실점 원인·상세 분석 누적)과 <b>📈 누적 경기 분석</b>(성장 분석·경기별 흐름·온도표·위기 관리·실점 구성 변화·상대팀별·승부 열쇠) 두 탭으로 나뉘어요. <b>🌡️ 온도표</b>에서 칸 하나를 누르면(PC는 커서를 올리면) 그 칸을 어떤 기록 몇 개로 계산했는지 안내창으로 떠요. <b>📋 전체 지표</b> 위의 상대팀 버튼(예: vs 한빛)을 누르면 그 팀과 한 경기만으로 지표를 다시 계산하고, 막대의 점선으로 모든 경기 평균과 비교해요. 버튼을 여러 개 누르면(✓) 고른 팀들과 한 경기만 합쳐서 보고, 다시 누르면 빠져요. 맨 위 팀 이름 칩에서도 분석할 팀을 고른 뒤 점선 칩(그 팀과 한 상대)을 눌러 상대팀을 여러 개 고를 수 있어요(📊 분석 중 칩을 한 번 더 누르면 분석할 팀을 다시 골라요). 📈 누적 경기 분석의 <b>🆚 상대팀별</b>에서 팀 줄을 눌러도 똑같이 골라지고, 카드 맨 위에 고른 팀과 <b>모두 빼기</b>가 보여요. 그 아래 <b>🧠 대비 전략</b>은 서브·리시브·토스·공격·블로킹·범실마다 평소 → 상대전 값, 상대의 전력(그 팀이 다른 팀과 한 경기 기록까지), 대비책을 정리해요. 두 탭의 카드들도 고른 상대와 한 경기 기준으로 바뀌어요(대비 전략은 한 팀만 골랐을 때 나와요). <b>🔻 실점 원인</b> 카드는 플레이 체제·처음 vs 지금 아래에 따로 있어요. 가운데 <b>실점 원인 지도</b>, 왼쪽 <b>⚠️ 이 팀 범실로 내준 점수</b>, 오른쪽 <b>🔴 상대가 잘해서 낸 점수</b> 순위예요(좁은 화면은 이 순서로 위아래). 지도는 입체 코트(처음엔 아래 = 이 팀 코트)로, 원인마다 공이 지나간 길을 그려요. 서브·토스·공격은 공중 궤적, 리시브·디그는 바닥 가까운 낮은 궤적, 블로킹은 네트 위 벽, 파울은 ✕이고, 빨강은 상대가 낸 점수·노랑은 이 팀 범실이에요. 좌우로 끌면 360도 돌고, 위아래로 끌거나 Ctrl+휠·<b>＋/－</b>(휴대폰은 두 손가락으로 벌려)로 확대·축소하고, Shift+끌기나 <b>✥ 옮기기</b>를 켜고 끌어 옮겨 봐요. <b>↺ 처음으로</b>는 방향·확대·위치를 한 번에 되돌려요. 궤적에 커서를 대면 양옆 순위의 같은 줄이 강조돼요. 선 굵기는 실점 수, 공이 떨어진 곳은 그 원인이 가장 많이 난 곳(기록한 공 방향(✨ 추천 공 방향은 코트 위치 분석에서 켰을 때만) → 🎯 9칸 → 상황별 대표 자리 순: 서브 범실은 끝선, 리시브는 리시브 자리, 파울·블로킹은 네트 앞, 방향이 없는 공격은 때린 자리. 공격 자리는 그 팀이 네트를 바라볼 때 왼쪽부터 레프트·앞차·A·세터·B·백A·백차·라이트 순이라 상대팀은 화면에서 좌우가 뒤집혀요)이고, 번호표는 양옆 순위와 같아요(노랑 동그라미 = 이 팀 범실 순위, 빨강 네모 = 상대 득점 순위). 순위는 이 팀 범실과 상대가 낸 점수를 따로 나눠 각각 많은 순서로 놓고 선으로 누적 몫을 그려서, 묶음마다 80%를 만드는 원인을 진하게 보여줘요. 줄에 커서를 대면(휴대폰은 누르면) 그 묶음 아래 칸에 자세한 내역이 나와요: 상대 득점은 <b>팀끼리 먼저 묶고 그 안에서 어느 선수(포지션)</b>가 냈는지(명단에 이름이 없으면 등번호, 선수를 안 남겼으면 "선수 미기록"과 공격 자리), 범실은 어떤 종류였는지예요. 범실 묶음 아래에는 <b>파울 종류</b>(네트터치·오버넷 등)도 늘 한 줄로 보여요. 맨 아래 <b>🔎 상세 분석 누적</b>에서는 공격 · 블로킹 · 토스(3D 지도) · 코트 위치 득점/실점/범실을 모든 경기를 합쳐 볼 수 있어요. 팀 이름은 폴더의 📋 경기 정보에 적은 이름으로 찾아요. <b>⭐ 우리팀</b>을 정했으면 열자마자 우리팀을 보여주고, 다른 팀은 <b>🔍 상대 전력 분석</b>으로 우리팀이 그 팀을 만났을 때 막을 것·노릴 것을 먼저 정리해요.',
+        text:'맨 위 <b>📊 팀 누적 분석</b> 탭을 눌러(한 경기 기록·그래프는 <b>📝 경기 분석(수동)</b>) 먼저 <b>남자부·여자부</b>를 고르고, 팀 이름을 적거나 아래 팀 이름 버튼을 누르면 그 부의 저장된 폴더 중 그 팀이 나온 경기(우리팀·상대팀 어느 쪽이든)를 모두 모아 분석해요. 같은 팀 이름이어도 다른 부 기록은 섞이지 않아요. 전체 성적과 지표, 지금의 플레이 체제(주 득점 루트·공격 위치·세터 배분), 실점 원인(구역별 코트와 범실·상대 득점 순위), 경기별로 가장 강했던·약했던 경기, 상대팀별 강했던 면·약했던 면, 이긴 경기와 진 경기를 가른 지표(승부 열쇠)와 어떤 상대에 강하고 약한지를 그래프로 보여줘요(득점률 원, 지표 막대, 득점·실점 구성 가로 막대, 구성 띠, 실점 코트·순위, 경기별 흐름 선, 상대팀별 좌우 막대, 성장 곡선·레이더·폭포·온도표 같은 성장 그래프). 한눈에 아래는 <b>🏐 우리팀 분석</b>(전체 지표·대비 전략·플레이 체제와 그 옆 처음 vs 지금 레이더·실점 원인·상세 분석 누적)과 <b>📈 누적 경기 분석</b>(성장 분석·경기별 흐름·온도표·위기 관리·실점 구성 변화·상대팀별·승부 열쇠) 두 탭으로 나뉘어요. <b>🌡️ 온도표</b>에서 칸 하나를 누르면(PC는 커서를 올리면) 그 칸을 어떤 기록 몇 개로 계산했는지 안내창으로 떠요. <b>📋 전체 지표</b> 위의 상대팀 버튼(예: vs 한빛)을 누르면 그 팀과 한 경기만으로 지표를 다시 계산하고, 막대의 점선으로 모든 경기 평균과 비교해요. 버튼을 여러 개 누르면(✓) 고른 팀들과 한 경기만 합쳐서 보고, 다시 누르면 빠져요. 맨 위 팀 이름 칩에서도 분석할 팀을 고른 뒤 점선 칩(그 팀과 한 상대)을 눌러 상대팀을 여러 개 고를 수 있어요(📊 분석 중 칩을 한 번 더 누르면 분석할 팀을 다시 골라요). 📈 누적 경기 분석의 <b>🆚 상대팀별</b>에서 팀 줄을 눌러도 똑같이 골라지고, 카드 맨 위에 고른 팀과 <b>모두 빼기</b>가 보여요. 그 아래 <b>🧠 대비 전략</b>은 서브·리시브·토스·공격·블로킹·범실마다 평소 → 상대전 값, 상대의 전력(그 팀이 다른 팀과 한 경기 기록까지), 대비책을 정리해요. 두 탭의 카드들도 고른 상대와 한 경기 기준으로 바뀌어요(대비 전략은 한 팀만 골랐을 때 나와요). <b>🔻 실점 원인</b> 카드는 플레이 체제·처음 vs 지금 아래에 따로 있어요. 왼쪽은 이 팀 코트, 오른쪽은 <b>⚠️ 이 팀 범실로 내준 점수</b>·<b>🔴 상대가 잘해서 낸 점수</b> 순위예요(좁은 화면은 코트가 위). <b>코트 그림</b>은 이 팀 코트만 가로로 눕혀(오른쪽이 네트, 위가 네트를 볼 때 왼쪽) 앞·가운데·뒤 9구역과 네트 칸을 보여줘요. <b>색이 진할수록 그 구역에서 많이 잃은 것</b>이고, 숫자는 잃은 점수예요. 공 방향·9칸·블로킹 위치를 기록한 실점만 칠하고(✨ 추천 공 방향은 코트 위치 분석에서 켰을 때만), 상대 코트 쪽에 떨어진 공과 자리 기록이 없는 실점은 그림 아래에 몇 점인지 따로 적어요. 순위는 이 팀 범실과 상대가 낸 점수를 따로 나눠 각각 많은 순서로 놓고, 묶음마다 80%를 만드는 원인을 진하게 보여줘요. 줄에 커서를 대면(휴대폰은 누르면) 코트에는 그 원인이 난 구역만 남고, 그 묶음 아래 칸에 자세한 내역이 나와요(누르면 고정, 한 번 더 누르면 전체): 상대 득점은 <b>팀끼리 먼저 묶고 그 안에서 어느 선수(포지션)</b>가 냈는지(명단에 이름이 없으면 등번호, 선수를 안 남겼으면 "선수 미기록"과 공격 자리), 범실은 어떤 종류였는지예요. 범실 묶음 아래에는 <b>파울 종류</b>(네트터치·오버넷 등)도 늘 한 줄로 보여요. 맨 아래 <b>🔎 상세 분석 누적</b>에서는 공격 · 블로킹 · 토스 · 코트 위치 득점/실점/범실을 모든 경기를 합쳐 볼 수 있어요. 팀 이름은 폴더의 📋 경기 정보에 적은 이름으로 찾아요. <b>⭐ 우리팀</b>을 정했으면 열자마자 우리팀을 보여주고, 다른 팀은 <b>🔍 상대 전력 분석</b>으로 우리팀이 그 팀을 만났을 때 막을 것·노릴 것을 먼저 정리해요.',
         scene:`<div class="mk-card"><div class="mk-h">📊 팀 누적 분석</div><div class="mk-row"><span class="mk-btn k-t1">위드나인 5경기</span><span class="mk-btn">한빛 2경기</span><span class="mk-btn">다온 1경기</span></div>
           <div class="mk-col k-res" style="display:none;"><div class="mk-lbl"><b>위드나인</b> · 5경기 4승 1패 · 득점률 53%</div><div class="mk-row"><span class="mk-btn">🏐 우리팀 분석</span><span class="mk-btn on">📈 누적 경기 분석</span></div><div class="mk-list"><div class="mk-item">승 · 9/12 vs 한빛전 · 75:45</div><div class="mk-item">패 · 9/19 vs 새솔전 · 57:75</div></div><div class="mk-lbl">🔑 승부 열쇠: 서브 효율(이긴 경기 56% · 진 경기 29%)</div></div></div>`,
         script:[ {click:'.k-t1', then:(el,sc)=>{ el.classList.add('on'); sc.querySelector('.k-res').style.display='flex'; }}, {wait:2200} ] }
@@ -12784,36 +12756,28 @@
     };
     return `<div data-nav="세터 배분" id="gsToss" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
       <div class="field-label" style="margin-top:0; margin-bottom:8px;">🏐 세터 배분 <span style="font-weight:400; color:var(--muted);">— 토스 순서를 남긴 ${recs.length}개 랠리 기준</span></div>
-      ${tossMap3DHTML(recs)}
+      ${tossNetHTML(recs)}
       <details class="cw-forms"><summary>순서·결정 토스·2단 토스 표 보기</summary><div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); column-gap:18px;">${teamHTML('our', ourTeamName, 'var(--own)')}${teamHTML('opp', oppTeamName, 'var(--opp)')}</div></details>
       ${tossFlowHTML()}
     </div>`;
   }
-  // 세터 배분 3D 지도: 한 코트에 두 팀의 토스를 세터 자리 → 보낸 곳까지 공 궤적(포물선)으로 그려요. 굵을수록 많이 올린 곳,
-  // ↪ 2단 토스는 후위 가운데에서 올린 점선, 3구처리는 짧은 점선으로 따로 그리고, 궤적·칩에 커서를 올리면 그 기록만 남겨요
-  const TOSS_FALLBACK = {'레프트':[40,410],'라이트':[360,410],'A':[230,410],'B':[300,410],'백A':[230,560],'앞차':[150,410],'백차':[150,560],'중앙 후위(파이프)':[200,600],'세터 2구':[310,400],'3구처리':[200,430],'다이렉트':[200,450]};
-  let TS_TEAM = 'our', TS_OPEN = true;
-  // 지도 위 토스 기록 창 접기·펴기(다시 그려도 기억해요)
-  document.addEventListener('click', e=>{
-    const b = e.target.closest && e.target.closest('.ts-fold'); if(!b) return;
-    TS_OPEN = !TS_OPEN;
-    document.querySelectorAll('.ts-over').forEach(o=>{ o.classList.toggle('closed', !TS_OPEN); const f = o.querySelector('.ts-fold'); f.setAttribute('aria-expanded', TS_OPEN); f.querySelector('span').textContent = TS_OPEN ? '접기 ▴' : '펴기 ▾'; });
-  });
+  // 세터 배분 그림(TJ 12-23: 3D 지도 대신): 네트를 따라 공격 자리 순서로 막대를 세워요. 막대 길이 = 그 자리로 간 몫, 아래 칸 = 결정률.
+  // 자리 순서는 두 팀 모두 그 팀이 네트를 바라볼 때 왼쪽 → 오른쪽이에요. 2단 토스·3구처리·파이프는 그림 아래에 따로 적어요
+  const TN_SLOTS = [['레프트','레프트'],['앞차','앞차'],['A','A'],['세터 2구','세터'],['B','B'],['백A','백A'],['백차','백차'],['라이트','라이트']];
+  let TS_TEAM = 'our';
   document.addEventListener('click', e=>{
     const b = e.target.closest && e.target.closest('.ts-tabs [data-tt]'); if(!b) return;
-    TS_TEAM = b.dataset.tt; const box = b.closest('.ts-right');
-    box.querySelectorAll('.ts-tabs [data-tt]').forEach(x=>x.classList.toggle('active', x===b));
-    box.querySelector('.ts-scroll').dataset.tt = TS_TEAM;
+    TS_TEAM = b.dataset.tt; const wrap = b.closest('.ts-wrap'), box = b.closest('.hk-box');
+    wrap.dataset.tt = TS_TEAM; delete box.dataset.pin; hkHighlight(box, '');
+    wrap.querySelectorAll('.ts-tabs [data-tt]').forEach(x=>{ x.classList.toggle('active', x===b); x.setAttribute('aria-pressed', x===b); });
   });
-  function tossMap3DHTML(recs){
+  function tossNetHTML(recs){
     const NM = {our:dName('our'), opp:dName('opp')}; // 팀 누적 분석에서는 그 팀 이름 / 상대한 팀들
-    const g = {}, setter = {};
-    const spot = (team, pos, opt) => { const sp = pos ? formationSpot(team, pos, opt||'', team) : null; return sp ? [sp.x, sp.y] : null; };
-    const mir = (team, xy) => team==='our' ? xy.slice() : [400-xy[0], 760-xy[1]];
+    const g = {};
     recs.forEach(r=>{
       const e = (r.entries||[])[0], n = e ? normEntry(e) : null;
       ['our','opp'].forEach(team=>{
-        const mine = (r.tosses||[]).filter(t=>t.team===team); if(!mine.length) return;
+        const mine = (r.tosses||[]).filter(t=>t.team===team);
         mine.forEach((t, i)=>{
           const kind = t.kind==='2nd' ? '2nd' : (t.to==='3구처리' || t.to==='다이렉트') ? '3rd' : 'n';
           const k = `${team}|${t.to}|${kind}`, d = g[k] = g[k] || {key:k, team, to:t.to, kind, n:0, last:0, win:0};
@@ -12823,88 +12787,52 @@
       });
     });
     const list = Object.values(g); if(!list.length) return '';
-    ['our','opp'].forEach(team=>{ setter[team] = spot(team, 'SETTER') || mir(team, [250, 418]); });
     const tot = {our:0, opp:0}; list.forEach(d=>{ tot[d.team] += d.n; });
-    list.forEach(d=>{
-      const pos = TOSS_POS[d.to];
-      // 토스가 가는 곳 = 그 공격을 때리는 자리(그 팀이 네트를 바라본 기준 레프트→앞차→A→세터→B→백A→백차→라이트). 대형의 선수 서 있는 자리는 리시브 대형이라 레프트가 후위에 있기도 해서 쓰지 않아요
-      let to = d.kind==='3rd' || !pos ? mir(d.team, TOSS_FALLBACK[d.to] || [200, 450]) : mir(d.team, [TA_ATK_X(d.to), pos==='CBACK' ? 600 : 410]);
-      if(pos==='SETTER'){ const sx = setter[d.team]; to = [sx[0] + (sx[0] > 200 ? -56 : 56), d.team==='our' ? 398 : 362]; }
-      d.from = d.kind==='2nd' ? mir(d.team, [200, 620]) : setter[d.team];
-      d.to2 = to;
-      d.short = (TOSS_ABBR[d.to] || d.to.slice(0,2)) + (d.kind==='2nd' ? '·2단' : '');
-      d.tip = `${d.team==='our'?'🔵':'🔴'} ${NM[d.team]} ${d.kind==='2nd'?'↪ 2단 토스 → ':''}${d.to} ${d.n}회 (팀 토스의 ${Math.round(d.n/tot[d.team]*100)}%)` + (d.last ? ` · 마지막 토스였을 때 ${d.win}/${d.last}점 (${Math.round(d.win/d.last*100)}%)` : '');
-    });
-    const sm = (window.innerWidth||800) < 600, W = sm ? 400 : 640, H = sm ? 460 : 660, id = 'lk' + (++taLeakSeq);
-    TA_LEAK[id] = {list, setter, W, H, ang:CP_ANG.toss||0, keep:'toss', draw:tossMapSVG, names:NM};
-    // 지도 위 표: 팀별 토스 기록(곳 · 횟수 · 팀 토스 중 몫 · 결정 = 그 토스가 마지막일 때 득점률). 줄에 커서를 올리면 그 궤적만 진해져요
-    // 표는 🔵/🔴 팀 탭으로 한 팀씩 바꿔 봐요(고른 팀은 다시 그려도 기억해요)
-    const teams = ['our','opp'].filter(t=>list.some(d=>d.team===t)), tt = teams.includes(TS_TEAM) ? TS_TEAM : teams[0];
-    const tabs = teams.length > 1 ? `<div class="seg ts-tabs" role="tablist">${teams.map(t=>`<button type="button" data-tt="${t}" class="${t===tt?'active':''}" style="--c:${t==='our'?'var(--own)':'var(--opp)'};">${t==='our'?'🔵':'🔴'} ${escChip(NM[t])} <small>${tot[t]}회</small></button>`).join('')}</div>` : '';
-    const rows = ['our','opp'].map(team=>{ const ls = list.filter(d=>d.team===team).sort((a,b)=>b.n-a.n); if(!ls.length) return '';
-      const C = team==='our' ? 'var(--own)' : 'var(--opp)';
-      return `<tbody data-tt="${team}"><tr class="bw-team"><th colspan="4" style="color:${C};">${team==='our'?'🔵':'🔴'} ${escChip(NM[team])}<small>토스 ${tot[team]}회</small></th></tr>`
-        + ls.map(d=>{ const pc = Math.round(d.n/tot[team]*100);
-          return `<tr class="ts-chip ts-row k-${d.kind}" style="--c:${C};" data-hk="${escChip(d.key)}" data-tip="${escChip(d.tip)}"><td><i></i>${d.kind==='2nd'?'↪ 2단 ':''}${escChip(d.to)}</td><td class="bw-s">${d.n}</td><td class="ts-pc"><span class="ts-bar"><b style="width:${pc}%"></b></span>${pc}%</td><td class="ts-win">${d.last ? `${Math.round(d.win/d.last*100)}%<small>${d.win}/${d.last}</small>` : '<small>—</small>'}</td></tr>`; }).join('') + '</tbody>'; }).join('');
-    // 토스 기록 표: 넓은 칸은 3D 지도 옆에 나란히, 좁은 칸은 지도 바로 위에 붙여 한 화면에서 같이 봐요(CSS .ts-wrap 컨테이너 기준). 📋 버튼으로 접고 펴요
-    return `<div class="hk-box"><div class="lk-wrap ts-wrap"><div class="ts-stage"><svg class="ta-leak ts-map" data-lk="${id}" ${lkVB(TA_LEAK[id])} role="img" aria-label="세터 배분 3D 지도 (끌어서 돌리고 확대·옮길 수 있어요)">${tossMapSVG(TA_LEAK[id])}</svg>
-      <div class="ts-right ts-over${TS_OPEN ? '' : ' closed'}"><button type="button" class="ts-fold" aria-expanded="${TS_OPEN}">🏐 토스 기록 <span>${TS_OPEN ? '접기 ▴' : '펴기 ▾'}</span></button>${tabs}<div class="bw-scroll ts-scroll" data-tt="${tt}"><table class="bw-table ts-table"><thead><tr><th>토스</th><th>횟수</th><th>몫</th><th>결정</th></tr></thead>${rows}</table></div><div class="ts-key">몫 = 팀 토스 중 · 결정 = 그 토스가 마지막일 때 득점률</div></div></div>
-      ${lkCtlHTML(id)}</div>
-      <div class="ts-legend"><span><i class="k-n"></i>세터 토스(굵을수록 많이)</span><span><i class="k-2nd"></i>↪ 2단 토스(후위에서)</span><span><i class="k-3rd"></i>3구처리·다이렉트</span><span class="muted">S = 세터 자리 · 끝 숫자 = 횟수</span></div>
-      <div class="hk-info" aria-live="polite">궤적이나 토스 기록 표의 줄에 커서를 올리면(휴대폰은 눌러서) 그 토스만 진하게 남고, 표가 그 팀의 그 줄을 보여줘요.</div></div>`;
-  }
-  function tossMapSVG(st){
-    const {list, setter, W, H} = st;
-    // 코트 전체 대신 토스가 오가는 구간(세터·2단 토스 시작점·토스 끝)만 크게 보여줘요. 네트는 항상 넣고, 너무 얇으면 네트 둘레로 넓혀요
-    const ys = [380]; list.forEach(d=>{ ys.push(d.from[1], d.to2[1]); });
-    let y0 = Math.min(...ys) - 60, y1 = Math.max(...ys) + 60;
-    if(y1 - y0 < 300){ const m = (y0 + y1)/2; y0 = m - 150; y1 = m + 150; }
-    y0 = Math.max(-40, y0); y1 = Math.min(800, y1);
-    const {P, pt, floor, net, cap} = lkScene(W, H, st.ang, {z0:2600, net:0.07, fit:[y0, y1]});
-    const col = t => t==='our' ? 'var(--own)' : 'var(--opp)';
-    const max = Math.max(1, ...list.map(d=>d.n));
-    // 공 궤적: 바닥에서 나눠 찍은 점을 원근으로 옮긴 뒤, 포물선 높이만큼 위로 올려요(먼 곳은 원근만큼 낮게)
-    const arcs = list.slice().sort((a,b)=>P(...b.to2)[3]-P(...a.to2)[3] || a.n-b.n).map(d=>{
-      const [fx, fy] = d.from, [tx, ty] = d.to2, dist = Math.hypot(tx-fx, ty-fy);
-      const peak = d.kind==='3rd' ? H*0.05 : H*0.08 + dist*0.12, q = [];
-      for(let i=0;i<=16;i++){ const t = i/16, p = P(fx+(tx-fx)*t, fy+(ty-fy)*t); q.push([p[0], p[1] - 4*peak*t*(1-t)*p[2]]); }
-      const w = 2 + 6*d.n/max, C = col(d.team), dPath = 'M' + q.map(pt).join(' L');
-      const dash = d.kind==='2nd' ? ` stroke-dasharray="${(w*2.4).toFixed(1)} ${(w*1.4).toFixed(1)}"` : d.kind==='3rd' ? ` stroke-dasharray="0.1 ${(w*1.8).toFixed(1)}" stroke-linecap="round"` : '';
-      const end = P(tx, ty), sh = q[8];
-      return `<g class="ts-arc" data-hk="${escChip(d.key)}" data-tip="${escChip(d.tip)}"><title>${escChip(d.tip)}</title>`
-        + `<path d="M${pt(P(fx,fy))} L${pt(end)}" stroke="${C}" stroke-opacity=".18" stroke-width="${(w*0.8).toFixed(1)}" stroke-dasharray="2 4" fill="none"/>`
-        + `<path d="${dPath}" fill="none" stroke="var(--panel)" stroke-width="${(w+4).toFixed(1)}" stroke-linecap="round" opacity=".7"/>`
-        + `<path d="${dPath}" fill="none" stroke="${C}" stroke-width="${w.toFixed(1)}" stroke-linecap="round"${dash}/>`
-        + `<path d="${dPath}" fill="none" stroke="transparent" stroke-width="${(w+12).toFixed(1)}"/>`
-        + `<circle cx="${end[0].toFixed(1)}" cy="${end[1].toFixed(1)}" r="${(8+4*d.n/max).toFixed(1)}" fill="var(--panel)" stroke="${C}" stroke-width="2.5"/><text x="${end[0].toFixed(1)}" y="${(end[1]+4).toFixed(1)}" text-anchor="middle" class="ts-n">${d.n}</text>`
-        + `<text x="${sh[0].toFixed(1)}" y="${(sh[1]-7).toFixed(1)}" text-anchor="middle" class="ts-l" fill="${C}">${escChip(d.short)}</text></g>`;
+    const pc = (a, b) => Math.round(a/b*100), nm = t => escChip(TOSS_SHORT[t] || t);
+    list.forEach(d=>{ d.tip = `${NM[d.team]} ${d.kind==='2nd'?'2단 토스 → ':''}${d.to} ${d.n}회(팀 토스의 ${pc(d.n, tot[d.team])}%)` + (d.last ? ` · 마지막 토스였을 때 ${d.last}번 중 ${d.win}점(${pc(d.win, d.last)}%)` : ' · 마지막 토스였던 적은 없어요'); });
+    const hk = d => `data-hk="${escChip(d.key)}" data-tip="${escChip(d.tip)}"`;
+    // 결정률 칸: 5번보다 적으면 우연일 수 있어 색을 칠하지 않아요
+    const win = (w, l) => l ? `<span class="tn-win ${l<5 ? '' : pc(w,l)>=60 ? 'g' : pc(w,l)<=40 ? 'b' : ''}"><small>결정</small> ${pc(w,l)}%</span>` : '<span class="tn-win none">결정 없음</span>';
+    const sum = ls => ls.reduce((a,d)=>({n:a.n+d.n, last:a.last+d.last, win:a.win+d.win}), {n:0,last:0,win:0});
+    const teams = ['our','opp'].filter(t=>tot[t]), tt = teams.includes(TS_TEAM) ? TS_TEAM : teams[0], C = t => t==='our' ? 'var(--own)' : 'var(--opp)', dot = t => t==='our' ? '🔵' : '🔴';
+    const panels = teams.map(team=>{
+      const ls = list.filter(d=>d.team===team), norm = ls.filter(d=>d.kind==='n'), by = Object.fromEntries(norm.map(d=>[d.to, d]));
+      const max = Math.max(1, ...TN_SLOTS.map(([k])=>by[k] ? by[k].n : 0));
+      const cols = TN_SLOTS.map(([k, label])=>{ const d = by[k];
+        if(!d) return k==='세터 2구' ? `<div class="tn-col setter"><b>${label}</b><span class="tn-s">S</span></div>` : `<div class="tn-col none"><b>${label}</b><span class="tn-bar"></span><small>0회</small></div>`;
+        return `<div class="tn-col" ${hk(d)}><b>${k==='세터 2구' ? '세터 2구' : label}</b><span class="tn-bar" style="height:${Math.max(4, Math.round(d.n/max*150))}px"></span><strong>${pc(d.n, tot[team])}%</strong><small>${d.n}회</small>${win(d.win, d.last)}</div>`; }).join('');
+      const group = (title, gs) => { if(!gs.length) return ''; const s = sum(gs); gs.sort((a,b)=>b.n-a.n);
+        return `<div class="tn-ex"><b>${title}</b> ${s.n}회(${pc(s.n, tot[team])}%)${gs.length>1 || title==='2단 토스' ? ` · ${gs.map(d=>`<span class="tn-to" ${hk(d)}>${nm(d.to)} ${d.n}</span>`).join(' ')}` : ''} ${win(s.win, s.last)}</div>`; };
+      const sec = ls.filter(d=>d.kind==='2nd'), slot = new Set(TN_SLOTS.map(x=>x[0]));
+      const extra = group('2단 토스', sec) + group('3구처리·다이렉트', ls.filter(d=>d.kind==='3rd')) + norm.filter(d=>!slot.has(d.to)).map(d=>group(nm(d.to), [d])).join('');
+      // 한 줄 읽기: 가장 많이 간 곳, 5번 이상 마지막 토스였던 곳 중 결정률이 가장 높은 곳, 2단 토스
+      const top = norm.slice().sort((a,b)=>b.n-a.n), best = norm.filter(d=>d.last>=5).sort((a,b)=>b.win/b.last - a.win/a.last)[0], s2 = sum(sec);
+      const tops = top.filter(d=>d.n===top[0].n);
+      const say = (tops.length && tops.length<3 ? `가장 많이 올린 곳은 <b>${tops.map(d=>nm(d.to)).join('·')}</b>(${pc(top[0].n, tot[team])}%)예요. ` : '') + (best && best.win ? `결정률이 가장 높은 곳은 <b>${nm(best.to)}</b>(${pc(best.win, best.last)}%)예요. ` : '') + (s2.last>=5 ? `<b>2단 토스</b>의 결정률은 ${pc(s2.win, s2.last)}%예요.` : '');
+      const big = Math.max(...ls.map(d=>d.n));
+      const rows = ls.slice().sort((a,b)=>b.n-a.n).map(d=>{ const p = pc(d.n, tot[team]);
+        return `<tr class="ts-row" ${hk(d)}><td>${d.kind==='2nd'?'2단 → ':''}${nm(d.to)}</td><td class="bw-s">${d.n}</td><td class="ts-pc"><span class="ts-bar"><b style="width:${Math.round(d.n/big*100)}%"></b></span>${p}%</td><td class="ts-win">${d.last ? `${pc(d.win, d.last)}% <small>${d.win}/${d.last}</small>` : '<small>—</small>'}</td></tr>`; }).join('');
+      return `<div class="tn-team" data-tt="${team}" style="--c:${C(team)};">${say ? `<p class="tn-say">${say}</p>` : ''}<div class="tn-grid"><div class="tn-fig"><div class="tn-net"><span>네트</span></div><div class="tn-cols">${cols}</div>${extra ? `<div class="tn-exs">${extra}</div>` : ''}</div>
+        <div class="bw-scroll ts-scroll"><table class="bw-table ts-table"><thead><tr><th>토스</th><th>횟수</th><th>몫</th><th>결정</th></tr></thead><tbody>${rows}</tbody></table></div></div></div>`;
     }).join('');
-    const sMark = ['our','opp'].filter(t=>list.some(d=>d.team===t && d.kind!=='2nd')).map(t=>{ const p = P(...setter[t]); return `<g class="ts-s"><rect x="${(p[0]-10).toFixed(1)}" y="${(p[1]-10).toFixed(1)}" width="20" height="20" rx="5" fill="${col(t)}"/><text x="${p[0].toFixed(1)}" y="${(p[1]+4.5).toFixed(1)}" text-anchor="middle">S</text></g>`; }).join('')
-      + ['our','opp'].filter(t=>list.some(d=>d.team===t && d.kind==='2nd')).map(t=>{ const p = P(...(t==='our' ? [200,620] : [200,140])); return `<g class="ts-s"><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="9" fill="var(--panel)" stroke="${col(t)}" stroke-width="2" stroke-dasharray="3 2"/><text x="${p[0].toFixed(1)}" y="${(p[1]+4).toFixed(1)}" text-anchor="middle" fill="${col(t)}" style="fill:${col(t)}">↪</text></g>`; }).join('');
-    return floor + net + sMark + arcs + cap(`🔴 ${escChip((st.names||{}).opp||oppTeamName)}`, 200, -24, 'opp') + cap(`🔵 ${escChip((st.names||{}).our||ourTeamName)}`, 200, 790, 'own');
+    const ref = refBtn('세터 배분 읽는 법', `<div class="ref-key"><span><i style="background:var(--good-soft); border-color:var(--good);"></i>결정 60% 이상</span><span><i style="background:var(--warn-soft); border-color:var(--warn);"></i>결정 40% 이하</span></div><ul><li>막대 길이와 큰 숫자 = 그 팀 토스 중 그 자리로 간 몫</li><li>결정 = 그 토스가 랠리의 마지막 토스였을 때 그 팀이 점수를 낸 비율(5번보다 적으면 색을 칠하지 않아요)</li><li>자리 순서 = 그 팀이 네트를 바라볼 때 왼쪽 → 오른쪽(두 팀 모두 같아요)</li><li>2단 토스 = 세터가 아닌 선수가 올린 토스라 그림 아래에 따로 적어요.</li><li>막대나 표의 줄에 커서를 대면(휴대폰은 누르면) 그 토스만 진하게 남아요. 누르면 고정되고, 한 번 더 누르면 풀려요.</li></ul>`);
+    const head = teams.length>1 ? `<div class="seg ts-tabs" role="group" aria-label="토스를 볼 팀">${teams.map(t=>`<button type="button" data-tt="${t}" class="${t===tt?'active':''}" aria-pressed="${t===tt}">${dot(t)} ${escChip(NM[t])} <small>${tot[t]}회</small></button>`).join('')}</div>` : `<b>${dot(tt)} ${escChip(NM[tt])} <small>${tot[tt]}회</small></b>`;
+    return `<div class="hk-box"><div class="ts-wrap" data-tt="${tt}"><div class="tn-head">${head}${ref}</div>${panels}</div><div class="hk-info" aria-live="polite"></div></div>`;
   }
   // 커서를 올린 칸만 남기는 공통 도우미(.hk-box 안의 같은 data-hk). 누르면 고정, 한 번 더 누르면 풀려요
   function hkHighlight(box, k, tip){
     box.classList.toggle('hk-hl', !!k);
     box.querySelectorAll('[data-hk]').forEach(x=>x.classList.toggle('on', !!k && x.dataset.hk===k));
-    const info = box.querySelector('.hk-info'); if(info && tip) info.textContent = tip;
-    // 토스 지도: 궤적을 가리키면 지도 위 토스 기록 창이 그 팀(🔵/🔴) 탭으로 바뀌고, 그 줄이 보이게 창 안에서 넘겨 진하게 보여줘요
-    const over = k && box.querySelector('.ts-over'); if(!over) return;
-    const team = k.split('|')[0], sc = over.querySelector('.ts-scroll');
-    if(over.classList.contains('closed')){ TS_OPEN = true; over.classList.remove('closed'); const f = over.querySelector('.ts-fold'); f.setAttribute('aria-expanded', true); f.querySelector('span').textContent = '접기 ▴'; }
-    if(sc && sc.dataset.tt !== team && over.querySelector(`.ts-tabs [data-tt="${team}"]`)){ TS_TEAM = team; sc.dataset.tt = team; over.querySelectorAll('.ts-tabs [data-tt]').forEach(x=>x.classList.toggle('active', x.dataset.tt===team)); }
-    const row = [...over.querySelectorAll('.ts-row')].find(x=>x.dataset.hk===k);
-    if(row && sc){ const r = row.getBoundingClientRect(), b = sc.getBoundingClientRect(); if(r.top < b.top + 22 || r.bottom > b.bottom) sc.scrollTop += r.top - b.top - b.height/2 + r.height/2; }
+    const info = box.querySelector('.hk-info'); if(info) info.textContent = k ? (tip||'') : '';
   }
   document.addEventListener('pointerover', e=>{
-    const box = e.target.closest && e.target.closest('.hk-box'); if(!box || box.dataset.pin || box.querySelector('svg.dragging')) return;
+    const box = e.target.closest && e.target.closest('.hk-box'); if(!box || box.dataset.pin) return;
     const el = e.target.closest('[data-hk]'); hkHighlight(box, el ? el.dataset.hk : '', el ? el.dataset.tip : '');
   });
   document.addEventListener('click', e=>{
     const el = e.target.closest && e.target.closest('.hk-box [data-hk]'); if(!el) return;
-    if(window.__lkDragAt && Date.now()-window.__lkDragAt < 350) return;
     const box = el.closest('.hk-box');
-    if(box.dataset.pin===el.dataset.hk){ delete box.dataset.pin; hkHighlight(box, '', ''); return; }
+    if(box.dataset.pin===el.dataset.hk){ delete box.dataset.pin; hkHighlight(box, ''); return; }
     box.dataset.pin = el.dataset.hk; hkHighlight(box, el.dataset.hk, el.dataset.tip);
   });
   // 점수별 토스 흐름: 토스 순서를 남긴 점수마다 그 랠리에서 토스가 어떻게 이어졌고 누가 점수를 냈는지 한 줄씩 보여줘요.
@@ -13360,9 +13288,9 @@
     if(!MS.some(m=>m[0]===metric)) metric = 'score';
     const seg = `<div class="seg court-metric-seg">${MS.map(([k,l])=>`<button type="button" ${attr}="${k}" class="${k===metric?'active':''}">${l}</button>`).join('')}</div>`;
     const swT = (it, t) => it.swap ? (t==='our' ? 'opp' : t==='opp' ? 'our' : t) : t;
-    // 토스: 세터 배분과 같은 3D 지도 + 지도 위 토스 기록 표(줄에 커서·탭 = 그 궤적만 진하게)
+    // 토스: 세터 배분과 같은 네트 막대 그림 + 토스 기록 표
     if(metric==='toss' && !items.some(it=>it.swap)){
-      const t3 = tossMap3DHTML(items.map(it=>it.r).filter(r=>r.tosses && r.tosses.length));
+      const t3 = tossNetHTML(items.map(it=>it.r).filter(r=>r.tosses && r.tosses.length));
       return seg + (t3 || DETAIL_EMPTY('토스 순서를 남긴 점수가 아직 없어요. 결과 버튼 위 "🏐 랠리 및 토스 순서"에서 토스를 눌러 남겨요.'));
     }
     const flip = (it, p) => p && it.swap ? {...p, x:400-p.x, y:760-p.y} : p;
@@ -14543,24 +14471,29 @@
     </div>`;
     return `${seg}${head}<div class="ta-meters">${meters}</div>${comp}`;
   }
-  // 실점 한 건이 난 자리(이 팀이 아래쪽인 코트 좌표 400×760, 네트 y=380): 기록한 공 방향 → 9칸 방향 → 상황별 대표 자리 순으로 정해요
   // 공격 자리는 그 팀이 네트를 바라볼 때 왼쪽부터 레프트 → 앞차 → A → (세터) → B → 백A → 백차 → 라이트 순서예요(상대팀은 화면에서 좌우가 뒤집혀요)
   const TA_ATK_X = m => /레프트/.test(m) ? 50 : /라이트/.test(m) ? 350 : /앞차/.test(m) ? 105 : /백차/.test(m) ? 295 : /백A/.test(m) ? 248 : /B/.test(m) ? 222 : /A/.test(m) ? 155 : 200;
   const TA_ERR_COL = 'var(--warn)'; // 이 팀 범실은 상대 점수(빨강)와 대비되는 노란색
-  function taLeakSpot(e, err){
-    const m = String(e.main||'');
-    if(e.bt) return [Math.max(-20, Math.min(420, e.bt[0])), Math.max(-20, Math.min(780, e.bt[1]))];
-    if(e.g9) return e.g9;
-    if(/서브캐치|리시브/.test(m)) return [200, 610];
-    if(/서브/.test(m)) return err ? [200, 752] : [200, 640];
-    if(e.main===FOUL_MAIN || /파울|네트|블로킹/.test(m)) return [e.zone && e.zone.row===0 ? [60,130,200,270,340][e.zone.col]||200 : 200, 395];
-    if(/토스|2단|디그|수비/.test(m)) return [200, 540];
-    const x = TA_ATK_X(m);
-    return err ? [x, 445] : [400-x, 315];
+  // 실점 한 건이 난 칸(이 팀 코트 기준, 0·1·2 = 네트를 볼 때 왼쪽·가운데·오른쪽): a 앞 · b 가운데 · c 뒤 · n 네트 / 그림 밖: x 상대 코트 쪽 · w 이 팀 쪽 코트 밖 · z 자리 기록 없음
+  // 실제로 기록한 자리(공 방향 → 9칸 방향 → 블로킹 위치)만 써요. 기록이 없을 때 대표 자리로 채우면 없는 약점이 진하게 보여서 채우지 않아요
+  function taLossCell(e, err){
+    const m = String(e.main||''), d = String(e.detail||''), p = e.bt || e.g9;
+    const col = x => x < 133.34 ? 0 : x < 266.67 ? 1 : 2;
+    if(p){
+      const [x, y] = p;
+      if(Math.abs(y-380) < 25 || (err && d.startsWith('네트'))) return x < 0 || x > 400 ? 'w' : 'n'+col(x);
+      if(y < 380) return 'x';
+      if(x < 0 || x > 400 || y > 760) return 'w';
+      return (y < 506.67 ? 'a' : y < 633.34 ? 'b' : 'c') + col(x);
+    }
+    // 블로킹 위치(다섯 칸)는 막은 팀이 네트를 볼 때 기준이라, 상대 블로킹은 좌우를 뒤집어요
+    if(/블로킹/.test(m) && e.zone && e.zone.row===0 && e.zone.col>=0 && e.zone.col<=4){ const c = err ? e.zone.col : 4 - e.zone.col; return 'n' + (c<2 ? 0 : c>2 ? 2 : 1); }
+    if(err && d.startsWith('아웃') && !/리시브|서브캐치|토스|디그|수비|블로킹/.test(m)) return 'x'; // 공격·서브 아웃은 상대 코트 쪽으로 나간 공이에요
+    return 'z';
   }
-  // 원인 종류에 따라 지도에 그리는 모양이 달라요: 서브·토스·공격은 공중 궤적, 리시브·디그는 바닥 가까운 낮은 궤적, 블로킹은 네트 위 벽, 파울은 네트의 ✕
+  // 기록 종류(코트 위치 3D 지도에서 공 길 모양을 정할 때 써요)
   const taLeakKind = m => /서브캐치|리시브/.test(m) ? 'recv' : /서브/.test(m) ? 'serve' : /블로킹/.test(m) ? 'block' : /파울|네트/.test(m) ? 'foul' : /2단|토스/.test(m) ? 'toss' : /디그|수비/.test(m) ? 'dig' : 'atk';
-  // 실점 원인 지도: 원근 코트 위에 원인마다 공 궤적(굵기 = 실점 수)을 그 실점이 가장 많이 난 자리로 그려요. 처음엔 아래가 이 팀 코트이고, 끌면 360도 돌아가요(확대·옮기기도 돼요).
+  // 코트 위치 3D 지도의 보기 상태
   const TA_LEAK = {}; let taLeakSeq = 0;
   // 3D 지도 보기(확대 z·가운데 cx,cy)는 viewBox로만 바꿔요: 돌려서 다시 그려도 확대·위치가 그대로예요. keep이 있는 지도는 다시 열어도 기억해요
   const CP_VIEW = {};
@@ -14574,26 +14507,37 @@
     return `<div class="lk-ctl">${ref||''}<span class="lk-hint"><span class="lk-h-pc">↔ 좌우로 끌면 360도 회전 · ↕ 위아래로 끌면 확대·축소 · Shift(또는 오른쪽 버튼)+끌기 = 옮기기${more||''}</span><span class="lk-h-tc">↔ 좌우로 밀면 회전 · 두 손가락으로 벌려 확대 · ✥ 옮기기를 켜면 한 손가락으로 옮겨요</span></span>`
       + `<span class="lk-btns"><button type="button" class="lk-zb" data-lk="${id}" data-z="1" aria-label="확대">＋</button><button type="button" class="lk-zb" data-lk="${id}" data-z="-1" aria-label="축소">－</button><button type="button" class="lk-pan" data-lk="${id}" aria-pressed="false">✥ 옮기기</button><button type="button" class="lk-reset" data-lk="${id}">↺ 처음으로</button></span></div>`;
   }
-  function taLeak3D(rows, T, width){
-    // 원인마다 가장 많이 난 칸(한쪽 코트 3×3 + 네트 앞 + 코트 밖)을 고르고, 같은 칸끼리는 조금씩 비켜 그려요
-    const cellOf = ([x, y]) => { const c = Math.max(0, Math.min(2, Math.floor(x/133.34))); const r = Math.abs(y-380) < 25 ? 'n' : y < 0 ? -1 : y > 760 ? 6 : Math.floor(y/126.67); return c+'|'+r; };
-    const pil = rows.filter(r=>r.pts && r.pts.length).map(r=>{
-      const cnt = {}; r.pts.forEach(p=>{ const k = cellOf(p); (cnt[k] = cnt[k] || []).push(p); });
-      const [k, list] = Object.entries(cnt).sort((a,b)=>b[1].length-a[1].length)[0];
-      return {...r, cell:k, cellN:list.length, x:list.reduce((s,p)=>s+p[0],0)/list.length, y:list.reduce((s,p)=>s+p[1],0)/list.length, kind:taLeakKind(r.main||r.label)};
-    });
-    if(!pil.length) return '';
-    const byCell = {}; pil.forEach(r=>{ (byCell[r.cell] = byCell[r.cell] || []).push(r); });
-    Object.values(byCell).forEach(list=>list.forEach((r,i)=>{ r.x += (i - (list.length-1)/2)*26; }));
-    const W = Math.max(300, Math.min(760, Math.round(width||640))), H = Math.round(W*(W<460 ? 0.86 : 0.62));
-    const id = 'lk' + (++taLeakSeq);
-    TA_LEAK[id] = {pil, T, W, H, ang:0};
-    const leg = `<div class="ta-legend"><span><i style="background:var(--opp)"></i>상대가 낸 점수</span><span><i style="background:${TA_ERR_COL}"></i>${escChip(T)} 범실</span></div>`
-      + `<div class="ta-legend lk-key"><span>⌒ 공중 궤적 = 서브·토스·공격</span><span>⌣ 바닥 가까이 = 리시브·디그</span><span>▮ 네트 위 벽 = 블로킹</span><span>✕ = 파울</span><span class="muted">선이 굵을수록 실점이 많아요 · 흐린 것 = 누적 80% 밖 · 번호 = 순위</span></div>`;
-    return `<div class="lk-wrap"><svg class="ta-leak" data-lk="${id}" ${lkVB(TA_LEAK[id])} width="${W}" height="${H}" role="img" aria-label="실점 원인 지도 (끌어서 돌리고 확대·옮길 수 있어요)">${taLeakSVG(TA_LEAK[id])}</svg>`
-      + lkCtlHTML(id, ' · 궤적에 커서를 대면 같은 순위 줄이 표시돼요') + `</div>${leg}`;
+  // 실점 코트(TJ 12-23: 3D 지도 대신, 단풍나무 마루 색): 이 팀 코트만 가로로 눕혀(왼쪽 끝선 → 오른쪽 네트) 구역마다 잃은 점수를 색 진하기로 보여줘요
+  const LC = {}; let lcSeq = 0;
+  const LC_RAMP = [[243,227,203],[227,168,115],[196,96,47],[138,51,24]];
+  const LC_NAME = k => k[0]==='n' ? ['네트 왼쪽','네트 가운데','네트 오른쪽'][k[1]] : k==='b1' ? '한가운데' : ({a:'앞', b:'가운데', c:'뒤'})[k[0]] + ' ' + ['왼쪽','가운데','오른쪽'][k[1]];
+  const lcColor = t => { const p = Math.min(2.999, Math.max(0, t)*3), i = Math.floor(p); return LC_RAMP[i].map((v,j)=>Math.round(v + (LC_RAMP[i+1][j]-v)*(p-i))); };
+  // 칸 색의 밝기에 따라 더 잘 읽히는 글자색(짙은 남색·흰색)을 골라요
+  const lcInk = c => { const f = c.map(v=>{ v /= 255; return v<=.03928 ? v/12.92 : Math.pow((v+.055)/1.055, 2.4); }), L = .2126*f[0] + .7152*f[1] + .0722*f[2]; return 1.05/(L+.05) > (L+.05)/.0584 ? '#FFFFFF' : '#0E1530'; };
+  // r = 고른 원인(순위 줄 번호), 없으면 전체
+  function lcHTML(st, r){
+    const row = r ? st.rows.find(x=>String(x.rank)===String(r)) : null, use = row ? [row] : st.rows, c = {};
+    use.forEach(x=>Object.entries(x.cells).forEach(([k,n])=>{ const o = c[k] = c[k] || {e:0, o:0}; o[x.err?'e':'o'] += n; }));
+    const N = k => c[k] ? c[k].e + c[k].o : 0, floor = ['a','b','c'].flatMap(d=>[0,1,2].map(i=>d+i)), all = floor.concat(['n0','n1','n2']);
+    const max = Math.max(1, ...all.map(N)), X0 = 20, Y0 = 34, D = 140, B = 120, NX = X0 + 3*D;
+    const fill = n => lcColor(n/max), css = f => `rgb(${f.join(',')})`;
+    let g = '<rect width="500" height="414" class="lc-out"/>';
+    floor.forEach(k=>{ const x = X0 + {c:0, b:1, a:2}[k[0]]*D, y = Y0 + k[1]*B, n = N(k), f = fill(n), ink = lcInk(f), sub = n && !row ? [c[k].e && `범실 ${c[k].e}`, c[k].o && `상대 ${c[k].o}`].filter(Boolean).join(' · ') : '';
+      g += `<g><title>${LC_NAME(k)} ${n}점</title><rect x="${x}" y="${y}" width="${D}" height="${B}" fill="${css(f)}"/>` + (n ? `<text x="${x+D/2}" y="${y+(sub?62:72)}" class="lc-n" fill="${ink}">${n}</text>` : '') + (sub ? `<text x="${x+D/2}" y="${y+88}" class="lc-s" fill="${ink}">${sub}</text>` : '') + '</g>'; });
+    g += `<path d="M${X0} ${Y0+B}H${NX}M${X0} ${Y0+2*B}H${NX}M${X0+D} ${Y0}V${Y0+3*B}" class="lc-l"/><path d="M${NX} ${Y0}H${X0}V${Y0+3*B}H${NX}M${X0+2*D} ${Y0}V${Y0+3*B}" class="lc-b"/>`;
+    [0,1,2].forEach(i=>{ const n = N('n'+i), f = fill(n), y = Y0 + i*B; g += `<g><title>${LC_NAME('n'+i)} ${n}점</title><rect x="${NX+4}" y="${y+1}" width="34" height="${B-2}" fill="${css(f)}"/>${n ? `<text x="${NX+21}" y="${y+67}" class="lc-nn" fill="${lcInk(f)}">${n}</text>` : ''}</g>`; });
+    g += `<path d="M${NX+2} ${Y0-8}V${Y0+3*B+8}" class="lc-net"/>` + [['뒤',X0+D/2],['가운데',X0+D*1.5],['앞',X0+D*2.5],['네트',NX+21]].map(([t,x])=>`<text x="${x}" y="21" class="lc-t">${t}</text>`).join('');
+    const seen = all.reduce((s,k)=>s+N(k), 0), tops = seen ? all.filter(k=>N(k)===max) : [], who = row ? `<b>${escChip(row.label)}</b> ${row.n}점은 ` : `${st.T} 코트에서는 `;
+    const say = !seen ? (row ? `<b>${escChip(row.label)}</b> ${row.n}점은 이 코트에 표시할 자리가 없어요.` : '이 코트에 표시할 자리를 기록한 실점이 아직 없어요. 기록할 때 공이 떨어진 곳을 누르면 여기에 쌓여요.')
+      : tops.length<3 ? `${who}<b>${tops.map(LC_NAME).join('·')}</b>에서 가장 많이 ${row?'나왔어요':'잃었어요'}(${tops.length>1?'각 ':''}${max}점).` : `${who}한 곳에 몰리지 않고 여러 구역에서 나왔어요.`;
+    const outs = [['상대 코트 쪽에 떨어진 공','x'],[`${st.T} 쪽 코트 밖`,'w'],['자리 기록 없음','z']].filter(([,k])=>N(k)).map(([t,k])=>`<span>${t} <b>${N(k)}점</b></span>`).join('');
+    return `<p class="lc-say">${say}</p><svg class="lc-svg" viewBox="0 0 500 414" role="img" aria-label="실점 코트: ${escChip(all.filter(N).map(k=>`${LC_NAME(k)} ${N(k)}점`).join(', ') || '표시할 자리 없음')}">${g}</svg>${outs ? `<div class="lc-outs"><span>그림 밖</span>${outs}</div>` : ''}`;
   }
-  // 입체 코트 공통: 바닥(상대 코트·이 팀 코트·공격선)·네트·글자를 지금 돌린 방향으로 그려요(실점 원인 지도·코트 위치 지도가 함께 써요)
+  function lossCourtHTML(rows, T){
+    const id = 'lc' + (++lcSeq); LC[id] = {rows, T};
+    return `<div class="lc-box" data-lc="${id}">${lcHTML(LC[id], null)}</div>`;
+  }
+  // 입체 코트 공통: 바닥(상대 코트·이 팀 코트·공격선)·네트·글자를 지금 돌린 방향으로 그려요
   function lkScene(W, H, ang, opt){
     opt = opt || {};
     const th = ang*Math.PI/180, co = Math.cos(th), si = Math.sin(th);
@@ -14630,87 +14574,6 @@
         + (top ? poly(hi, `fill:color-mix(in srgb, ${col} 70%, #fff)`) : '') + `</g>`;
     };
     return {P, P3, f1, pt, poly, line, floor, net, camSide, cap, prism, si, co};
-  }
-  function taLeakSVG(st){
-    const {pil, T, W, H} = st, th = st.ang*Math.PI/180, co = Math.cos(th), si = Math.sin(th);
-    const Z0 = 1000, CAMX = 110; // 눈 위치를 왼쪽으로 조금 옮겨 옆에서 비스듬히 보이게 해요
-    const rot = (x, y) => { const dx = x-200, dy = y-380; return [200 + dx*co - dy*si, 380 + dx*si + dy*co]; };
-    const raw = (x, y) => { const [xr, yr] = rot(x, y), s = Z0/(Z0 + 800 - yr); return [(xr-CAMX)*s + (CAMX-200), s, yr]; };
-    // 지금 방향에서 코트(밖 여유 포함)가 화면에 꽉 차게 크기를 맞춰요
-    const bnd = [[-20,-40],[420,-40],[420,800],[-20,800]].map(([x,y])=>raw(x,y));
-    const u0 = Math.min(...bnd.map(b=>b[0])), u1 = Math.max(...bnd.map(b=>b[0])), s0 = Math.min(...bnd.map(b=>b[1])), s1 = Math.max(...bnd.map(b=>b[1]));
-    const kx0 = W*0.96/470, A = (H*0.8 - 8)/(1 - Z0/(Z0+840))/kx0; // 세로 눌림 비율은 처음 화면과 같게
-    const K = Math.min(W*0.94/(u1-u0), (H*0.8 - 8)/(A*(s1-s0))), hk = K/kx0, yB = H - 8 - ((H*0.8 - 8) - A*K*(s1-s0))*0.45; // 납작해지면 위아래 가운데쯤에
-    const P = (x, y) => { const [u, s, yr] = raw(x, y); return [W/2 + (u - (u0+u1)/2)*K, yB - (s1 - s)*A*K, s*hk, yr]; };
-    const P3 = (x, y, h) => { const p = P(x, y); return [p[0], p[1] - h*p[2], p[2], p[3]]; }; // h = 바닥에서 높이(px)
-    const f1 = v => v.toFixed(1), pt = p => `${f1(p[0])},${f1(p[1])}`;
-    const poly = (ps, st2, cls) => `<polygon points="${ps.map(pt).join(' ')}"${st2?` style="${st2}"`:''}${cls?` class="${cls}"`:''}/>`;
-    const line = (a, b, cls) => { const p = P(a[0],a[1]), q = P(b[0],b[1]); return `<line x1="${f1(p[0])}" y1="${f1(p[1])}" x2="${f1(q[0])}" y2="${f1(q[1])}" class="${cls}"/>`; };
-    // 바닥: 상대 코트 · 이 팀 코트 · 공격선 · 끝선
-    const floor = poly([P(0,0),P(400,0),P(400,380),P(0,380)], 'fill:color-mix(in srgb, var(--opp) 7%, var(--panel))')
-      + poly([P(0,380),P(400,380),P(400,760),P(0,760)], 'fill:color-mix(in srgb, var(--own) 9%, var(--panel))')
-      + line([0,0],[400,0],'lk-l') + line([0,760],[400,760],'lk-l') + line([0,0],[0,760],'lk-l') + line([400,0],[400,760],'lk-l')
-      + line([0,253],[400,253],'lk-a') + line([0,507],[400,507],'lk-a');
-    const NH = H*0.13, maxN = Math.max(...pil.map(r=>r.n));
-    const colOf = r => r.err ? TA_ERR_COL : 'var(--opp)';
-    // 공의 길: 시작·끝(x, y, 높이)과 가장 높은 곳으로 3D 곡선을 만들어요
-    const path3 = (a, b, peak) => { const out = []; for(let i=0;i<=24;i++){ const t = i/24, x = a[0]+(b[0]-a[0])*t, y = a[1]+(b[1]-a[1])*t, h = a[2]+(b[2]-a[2])*t + 4*Math.max(0, peak - Math.max(a[2], b[2])*0.5 - Math.min(a[2], b[2])*0.5)*t*(1-t); out.push([x, y, h]); } return out; };
-    const toward = (v, c, d) => v + (v<c ? -d : d);
-    const shapeOf = r => {
-      const {x, y, kind} = r, our = !r.err; // our = 상대가 낸 점수(공은 이 팀 쪽으로 와요)
-      const land = y > 380 ? [x, y] : [x, 600];
-      if(kind==='block') return {wall:[x, r.err ? 388 : 372]};
-      if(kind==='foul') return {foul:[x, 380]};
-      if(kind==='serve') return r.err ? {pts:path3([x, 780, NH*0.7], y < 380 ? [x, y, 0] : [x, -30, 0], NH*2.1)} : {pts:path3([x, -20, NH*0.7], [x, land[1] > 760 ? 740 : land[1], 0], NH*2)};
-      if(kind==='recv' || kind==='dig'){ const sx = toward(x, 200, 80); return {pts:path3([x, y, NH*0.15], [sx, Math.min(800, y + (kind==='recv' ? 70 : 50)), 0], NH*(kind==='recv' ? 0.45 : 0.6)), low:true}; }
-      if(kind==='toss'){ const sx = x<200 ? x+120 : x-120; return {pts:path3([sx, Math.min(y, 470), NH*0.6], [x, y, 0], NH*2.6)}; }
-      // 공격: 네트 위 높은 곳에서 때려 내려와요
-      if(our) return y < 380 ? {pts:path3([x, 345, NH*1.45], [x, 600, 0], NH*1.5)} : {pts:path3([400 - TA_ATK_X(r.main||''), 345, NH*1.45], [x, y, 0], NH*1.5)};
-      return y > 380 ? {pts:path3([x, 415, NH*1.45], [x, -30, 0], NH*1.6)} : {pts:path3([TA_ATK_X(r.main||'')||x, 415, NH*1.45], [x, y, 0], NH*1.6)};
-    };
-    const items = pil.map(r=>{
-      const sh = shapeOf(r), col = colOf(r), op = r.hot ? 1 : 0.42, w = 2 + 7*r.n/maxN;
-      const tip = `<title>${r.err===undefined?'':r.err?'범실 ':'상대 득점 '}${r.gr||r.rank}위. ${escChip(r.label)} ${r.n}점 (${Math.round(r.sh)}%) · 이 자리에서 ${r.cellN}점</title>`;
-      let body = '', tagAt, depth;
-      if(sh.wall){
-        const [wx, wy] = sh.wall, half = 26 + 14*r.n/maxN, top = NH*(1.15 + 0.9*r.n/maxN);
-        const a = P3(wx-half, wy, NH*0.55), b = P3(wx+half, wy, NH*0.55), c = P3(wx+half, wy, top), d = P3(wx-half, wy, top);
-        body = poly([a,b,c,d], `fill:color-mix(in srgb, ${col} 62%, transparent); stroke:${col}; stroke-width:1.5`) + `<line x1="${f1(d[0])}" y1="${f1(d[1])}" x2="${f1(c[0])}" y2="${f1(c[1])}" stroke="${col}" stroke-width="3" stroke-linecap="round"/>`;
-        tagAt = P3(wx, wy, top); depth = P(wx, wy)[3];
-      } else if(sh.foul){
-        const [fx, fy] = sh.foul, c = P3(fx, fy, NH*0.55), s = 6 + 5*r.n/maxN;
-        body = `<path d="M${f1(c[0]-s)},${f1(c[1]-s)} L${f1(c[0]+s)},${f1(c[1]+s)} M${f1(c[0]+s)},${f1(c[1]-s)} L${f1(c[0]-s)},${f1(c[1]+s)}" stroke="${col}" stroke-width="${f1(w*0.8)}" stroke-linecap="round" fill="none"/>`;
-        tagAt = P3(fx, fy, NH*0.9); depth = P(fx, fy)[3];
-      } else {
-        const ps = sh.pts.map(q=>P3(q[0], q[1], q[2])), gs = sh.pts.map(q=>P(q[0], q[1]));
-        const d = ps.map((p,i)=>`${i?'L':'M'}${pt(p)}`).join(' '), gd = gs.map((p,i)=>`${i?'L':'M'}${pt(p)}`).join(' ');
-        const end = ps[ps.length-1], beg = ps[0];
-        body = `<path d="${gd}" class="lk-shadow" stroke-width="${f1(Math.max(1.5, w*0.6))}"/>`
-          + `<path d="${d}" fill="none" stroke="${col}" stroke-width="${f1(w)}" stroke-linecap="round" stroke-linejoin="round"${sh.low?' stroke-dasharray="1 0"':''}/>`
-          + `<circle cx="${f1(beg[0])}" cy="${f1(beg[1])}" r="${f1(2+w*0.25)}" fill="var(--panel)" stroke="${col}" stroke-width="1.5"/>`
-          + `<circle cx="${f1(end[0])}" cy="${f1(end[1])}" r="${f1(3+w*0.45)}" fill="var(--ball)" stroke="${col}" stroke-width="2"/>`;
-        const hi = ps.reduce((m,p,i)=>sh.pts[i][2] > sh.pts[m][2] ? i : m, 0);
-        tagAt = ps[sh.low ? Math.round(ps.length/2) : hi]; depth = (gs[0][3] + gs[gs.length-1][3])/2;
-      }
-      return {r, depth, tagAt, svg:`<g class="lk-item" data-r="${r.rank}" opacity="${op}">${tip}${body}</g>`, mid:(sh.wall||sh.foul) ? 'net' : null};
-    }).sort((a,b)=>a.depth-b.depth);
-    // 번호표가 겹치면 옆으로 비켜 놓고, 원래 자리까지 가는 실선을 그어요(순위가 높은 것이 제자리)
-    const placed = [];
-    const tags = items.slice().sort((a,b)=>a.r.rank-b.r.rank).map(it=>{
-      const [ax, ay] = [it.tagAt[0], it.tagAt[1]-12]; let tx = ax, ty = ay;
-      for(let k=0; k<14 && placed.some(q=>Math.hypot(q[0]-tx, q[1]-ty) < 19); k++){ const ring = Math.ceil((k+1)/2), sgn = k%2 ? -1 : 1; tx = ax + sgn*20*ring; ty = ay - 4*ring; }
-      tx = Math.max(10, Math.min(W-10, tx)); ty = Math.max(10, ty); placed.push([tx, ty]);
-      const lead = (tx!==ax || ty!==ay) ? `<line x1="${f1(tx)}" y1="${f1(ty)}" x2="${f1(ax)}" y2="${f1(ay+9)}" class="lk-lead"/>` : '';
-      return `<g class="lk-item" data-r="${it.r.rank}">${lead}<g class="lk-tag${it.r.hot?'':' dim'}${it.r.err===false?' opp':it.r.err?' err':''}">${it.r.err===false ? `<rect x="${f1(tx-9)}" y="${f1(ty-9)}" width="18" height="18" rx="3"/>` : `<circle cx="${f1(tx)}" cy="${f1(ty)}" r="9"/>`}<text x="${f1(tx)}" y="${f1(ty+3.6)}" text-anchor="middle">${it.r.gr||it.r.rank}</text></g></g>`;
-    });
-    const nl = P(-18,380), nr = P(418,380), nhl = NH*nl[2], nhr = NH*nr[2];
-    const net = `<polygon points="${pt(nl)} ${pt(nr)} ${pt([nr[0],nr[1]-nhr])} ${pt([nl[0],nl[1]-nhl])}" class="lk-net"/><line x1="${f1(nl[0])}" y1="${f1(nl[1]-nhl)}" x2="${f1(nr[0])}" y2="${f1(nr[1]-nhr)}" class="lk-netb"/><line x1="${f1(nl[0])}" y1="${f1(nl[1])}" x2="${f1(nl[0])}" y2="${f1(nl[1]-nhl-6)}" class="lk-post"/><line x1="${f1(nr[0])}" y1="${f1(nr[1])}" x2="${f1(nr[0])}" y2="${f1(nr[1]-nhr-6)}" class="lk-post"/>`;
-    // 네트보다 먼 궤적 → 네트·벽 → 가까운 궤적 순서로 그려요
-    const netD = P(200, 380)[3];
-    const far = items.filter(it=>!it.mid && it.depth < netD), near = items.filter(it=>!it.mid && it.depth >= netD), atNet = items.filter(it=>it.mid);
-    const cap = (txt, x, y, cls) => { const p = P(x, y); return `<text x="${f1(Math.max(40, Math.min(W-40, p[0])))}" y="${f1(Math.max(12, Math.min(H-2, p[1])))}" text-anchor="middle" class="lk-cap ${cls}">${txt}</text>`; };
-    return floor + far.map(it=>it.svg).join('') + net + atNet.map(it=>it.svg).join('') + near.map(it=>it.svg).join('') + tags.reverse().join('')
-      + cap('🔴 상대 코트', 400, -30, 'opp') + cap(`🔵 ${escChip(T)} 코트`, 200, 790, 'own');
   }
   // 📍 코트 위치 3D 지도(상세 분석 누적): 포지션 자리에서 도넛 방식마다 공 궤적을 그려요(빈 곳 바닥·사람 쪽 수비 형상·블로킹 벽·서브라인 밖 서브)
   const CP_ANG = {};
@@ -14892,7 +14755,7 @@
   // 휴대폰에서 ✥ 옮기기가 꺼져 있으면 한 손가락 세로 밀기는 그대로 화면을 내려요
   (function(){
     let drag = null, raf = 0; const pts = new Map(); let pinch = null;
-    const draw = (svg, st) => { if(raf) return; raf = requestAnimationFrame(()=>{ raf = 0; svg.innerHTML = (st.draw||taLeakSVG)(st); }); };
+    const draw = (svg, st) => { if(raf) return; raf = requestAnimationFrame(()=>{ raf = 0; svg.innerHTML = st.draw(st); }); };
     const saveV = st => { if(st.keep){ CP_ANG[st.keep] = st.ang; CP_VIEW[st.keep] = {z:st.z, cx:st.cx, cy:st.cy}; } };
     const applyV = (svg, st) => {
       st.z = Math.max(1, Math.min(6, st.z));
@@ -14963,36 +14826,45 @@
       e.preventDefault(); zoomTo(svg, st, st.z*(e.shiftKey ? 1/1.6 : 1.6), at(svg, st, e.clientX, e.clientY));
     });
     document.addEventListener('contextmenu', e=>{ if(svgOf(e)) e.preventDefault(); });
-    // 지도·순위에서 한 원인에 커서를 대면(휴대폰은 누르면) 양쪽에서 같은 원인을 부각해요
+    // 실점 순위 줄에 커서를 대면(휴대폰은 누르면) 코트에 그 원인이 난 구역만 남겨요. 누르면 고정, 한 번 더 누르면 전체로 돌아가요
     const hl = (pair, r) => {
+      if((pair.dataset.on||'')===(r||'')) return; pair.dataset.on = r||'';
       pair.classList.toggle('lk-hl', !!r); pair.querySelectorAll('.lk-item').forEach(el=>el.classList.toggle('on', !!r && el.dataset.r===r));
+      const lc = pair.querySelector('.lc-box'); if(lc && LC[lc.dataset.lc]) lc.innerHTML = lcHTML(LC[lc.dataset.lc], r);
       // 고른 원인의 자세한 내역(상대 득점 = 팀 → 선수·포지션, 범실 = 종류)을 그 묶음 아래 칸에 보여줘요
-      const row = r ? pair.querySelector(`.ta-pareto .lk-item[data-r="${r}"]`) : null, grp = row && row.closest('.ta-rank-grp');
+      const row = r ? pair.querySelector(`.lk-item[data-r="${r}"]`) : null, grp = row && row.closest('.ta-rank-grp');
       pair.querySelectorAll('.ta-pinfo').forEach(b=>{ if(b.dataset.def==null) b.dataset.def = b.innerHTML; const mine = grp && grp.contains(b); b.classList.toggle('on', !!mine); b.innerHTML = mine ? row.dataset.info : b.dataset.def; });
     };
     document.addEventListener('pointerover', e=>{
-      if(drag) return;
-      const pair = e.target.closest && e.target.closest('[data-lkp]'); if(!pair) return;
+      if(drag || e.pointerType==='touch') return; // 터치는 누르기(click)로만 골라요
+      const pair = e.target.closest && e.target.closest('[data-lkp]'); if(!pair || pair.dataset.pin) return;
       const it = e.target.closest('.lk-item'); hl(pair, it ? it.dataset.r : null);
     });
-    document.addEventListener('pointerout', e=>{ if(e.pointerType==='touch') return; const pair = e.target.closest && e.target.closest('[data-lkp]'); if(pair && !pair.contains(e.relatedTarget)) hl(pair, null); });
+    document.addEventListener('pointerout', e=>{ if(e.pointerType==='touch') return; const pair = e.target.closest && e.target.closest('[data-lkp]'); if(pair && !pair.dataset.pin && !pair.contains(e.relatedTarget)) hl(pair, null); });
+    document.addEventListener('click', e=>{
+      const it = e.target.closest && e.target.closest('[data-lkp] .lk-item'); if(!it) return;
+      const pair = it.closest('[data-lkp]'), same = pair.dataset.pin===it.dataset.r;
+      if(same) delete pair.dataset.pin; else pair.dataset.pin = it.dataset.r;
+      hl(pair, same ? null : it.dataset.r);
+      pair.querySelectorAll('.lk-item').forEach(x=>x.setAttribute('aria-pressed', !same && x===it));
+    });
     document.addEventListener('click', e=>{
       const btn = e.target.closest && e.target.closest('.lk-reset, .lk-zb, .lk-pan'); if(!btn) return;
       const st = TA_LEAK[btn.dataset.lk], svg = document.querySelector(`svg.ta-leak[data-lk="${btn.dataset.lk}"]`); if(!st || !svg) return; lkVB(st);
       if(btn.classList.contains('lk-zb')) return zoomTo(svg, st, st.z*(btn.dataset.z > 0 ? 1.4 : 1/1.4), {fx:.5, fy:.5, ax:st.cx, ay:st.cy});
       if(btn.classList.contains('lk-pan')){ st.pan = !st.pan; btn.setAttribute('aria-pressed', st.pan ? 'true' : 'false'); svg.classList.toggle('lk-panon', st.pan); return; }
-      st.ang = 0; st.z = 1; st.cx = st.W/2; st.cy = st.H/2; applyV(svg, st); svg.innerHTML = (st.draw||taLeakSVG)(st);
+      st.ang = 0; st.z = 1; st.cx = st.W/2; st.cy = st.H/2; applyV(svg, st); svg.innerHTML = st.draw(st);
     });
   })();
-  // 실점 원인 순위(파레토): 막대 = 실점 중 몫, 선 = 위에서부터 더한 누적 몫. 누적 80%까지의 원인을 진하게 보여줘요
-  function taParetoHTML(es, T, scout, width){
+  // 실점 원인: 이 팀 코트(구역별 진하기) + 범실·상대 득점 순위. 묶음마다 누적 80%까지의 원인을 진하게 보여줘요
+  function taParetoHTML(es, T, scout){
     const g = {};
     es.forEach(e=>{
       if(e.bucket!=='oppScore' && e.bucket!=='ourError') return;
       const k0 = (e.main===FOUL_MAIN ? '파울' : String(e.main||'기타')).replace('(2구 넘김)','');
       const err = e.bucket==='ourError';
       const k = err ? (k0==='파울' || /범실$/.test(k0) ? k0 : k0+' 범실') : k0;
-      const x = g[(err?'e:':'o:')+k] = g[(err?'e:':'o:')+k] || {label:k, main:k0, n:0, err, pts:[]}; x.n++; x.pts.push(taLeakSpot(e, err)); (x.es = x.es || []).push(e);
+      const x = g[(err?'e:':'o:')+k] = g[(err?'e:':'o:')+k] || {label:k, main:k0, n:0, err, cells:{}}; x.n++; { const c = taLossCell(e, err); x.cells[c] = (x.cells[c]||0) + 1; } (x.es = x.es || []).push(e);
     });
     // 줄에 커서를 대면(휴대폰은 누르면) 아래 칸에 자세한 내역: 상대 득점 = 팀별로 묶어 어느 선수(포지션)가 냈는지, 범실 = 어떤 종류(파울이면 어떤 파울)였는지
     const cnt = (list, f) => { const m = {}; list.forEach(e=>{ const k = f(e); m[k] = (m[k]||0) + 1; }); return Object.entries(m).sort((a,b)=>b[1]-a[1]); };
@@ -15013,45 +14885,36 @@
     const all = Object.values(g);
     if(!all.length) return '';
     // 실점 원인을 팀별로 나눠 따로 순위를 매겨요: ⚠️ 우리(이 팀) 범실로 내준 점수 / 🔴 상대가 잘해서 낸 점수
-    // 지도 번호표는 범실 = 주황 동그라미, 상대 득점 = 빨강 네모 + 그 묶음 안의 순위예요
     const totAll = all.reduce((s,x)=>s+x.n,0);
-    // 넓은 화면은 3단(왼쪽 범실 순위 · 가운데 지도 · 오른쪽 상대 득점 순위), 좁은 화면은 같은 순서로 위아래로 쌓아요
-    const full = Math.round(width||640), wide = full >= 1000;
-    const W = wide ? Math.floor((full-28)/3.35) : Math.max(300, Math.min(760, full)), mapW = wide ? Math.floor((full-28)*1.35/3.35) : full, lw = W<460 ? 118 : 150, vw = 72, pt = 18;
-    let uid = 0; const ranked = [], etcs = [];
+    let uid = 0;
     const group = (err) => {
       let rows = all.filter(x=>x.err===err).sort((a,b)=>b.n-a.n);
       if(!rows.length) return '';
       let restList = [];
       if(rows.length>9){ restList = rows.slice(8).map(x=>[x.label, x.n]); rows = rows.slice(0,8).concat([{label:'그 밖', n:restList.reduce((s,x)=>s+x[1],0), rest:true}]); }
-      const tot = rows.reduce((s,x)=>s+x.n,0), rh = 21, H = pt + rows.length*rh + 6, pw = W - lw - vw - 6, X = v => lw + pw*Math.min(100,v)/100;
+      const tot = rows.reduce((s,x)=>s+x.n,0), big = rows[0].n;
       const C = err ? TA_ERR_COL : 'var(--opp)';
-      let cum = 0, core = 0, coreCum = 0; const pts = [];
+      let cum = 0, core = 0, coreCum = 0;
       const body = rows.map((r,i)=>{
         const sh = r.n/tot*100, prev = cum; cum += sh;
         const hot = prev < 80 && !r.rest; if(hot){ core = i+1; coreCum = cum; }
-        const y = pt + i*rh, cy = y + rh/2; pts.push([X(cum), cy]);
-        if(!r.rest){ r.rank = ++uid; r.gr = i+1; r.hot = hot; r.sh = r.n/totAll*100; r.info = infoOf(r); ranked.push(r); }
-        const badge = !r.rest ? (err ? `<circle cx="9" cy="${cy}" r="8" fill="${hot?C:'var(--border-2)'}"/>` : `<rect x="1" y="${cy-8}" width="16" height="16" rx="3" fill="${hot?C:'var(--border-2)'}"/>`) + `<text x="9" y="${cy+3.5}" text-anchor="middle" class="ta-prk">${i+1}</text>` : '';
-        const ic = r.rest ? '' : {recv:'⌣', dig:'⌣', block:'▮', foul:'✕'}[taLeakKind(r.main)] || '⌒';
-        return `<g class="${hot?'hot':'dim'}${!r.rest?' lk-item':''}"${!r.rest?` data-r="${r.rank}" data-info="${escChip(r.info)}"`:''}><rect x="0" y="${y}" width="${W}" height="${rh}" class="ta-prow"/><title>${escChip(r.label)} ${r.n}점 · ${err?T+' 범실':'상대 득점'}의 ${Math.round(sh)}% · 전체 실점의 ${Math.round(r.n/totAll*100)}%</title>${badge}<text x="${lw-8}" y="${cy+4}" text-anchor="end" class="ta-pl">${escChip(r.label)}${ic?` <tspan class="ta-pic">${ic}</tspan>`:''}</text><rect x="${lw}" y="${y+4}" width="${Math.max(3, X(sh)-lw).toFixed(1)}" height="${rh-8}" rx="3" fill="${r.rest?'var(--border-2)':C}"/><text x="${W-vw}" y="${cy+4}" class="ta-pv">${r.n}점 <tspan class="ta-pc">${Math.round(sh)}%</tspan></text></g>`;
+        const tip = `${escChip(r.label)} ${r.n}점 · ${err?T+' 범실':'상대 득점'}의 ${Math.round(sh)}% · 전체 실점의 ${Math.round(r.n/totAll*100)}%`;
+        const inner = `<span class="k">${r.rest ? '' : i+1}</span><span class="l">${escChip(r.label)}</span><span class="u"><i style="width:${Math.min(100, r.n/big*100).toFixed(1)}%"></i></span><b>${r.n}점</b><small>${Math.round(sh)}%</small>`;
+        if(r.rest) return `<div class="lr-row dim" title="${tip}">${inner}</div>`;
+        r.rank = ++uid; r.info = infoOf(r);
+        return `<button type="button" class="lr-row lk-item ${hot?'hot':'dim'}" data-r="${r.rank}" data-info="${escChip(r.info)}" aria-pressed="false" title="${tip}">${inner}</button>`;
       }).join('');
-      const line = `<path d="${pts.map((p,i)=>`${i?'L':'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}" fill="none" stroke="var(--text-dim)" stroke-width="1.6" stroke-linejoin="round"/>` + pts.map((p,i)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i===core-1?4.5:3}" fill="${i===core-1?'var(--text)':'var(--panel)'}" stroke="var(--text-dim)" stroke-width="1.5"/>`).join('');
-      const grid = `<line x1="${lw}" x2="${lw}" y1="${pt-4}" y2="${H-4}" class="ta-g"/><line x1="${X(80)}" x2="${X(80)}" y1="${pt-6}" y2="${H-4}" class="ta-g80"/><text x="${X(80)}" y="${pt-9}" text-anchor="middle" class="ta-ax">누적 80%</text>`;
       const head = err ? `⚠️ ${T} 범실로 내준 점수` : `🔴 상대가 잘해서 낸 점수`;
       // 파울은 어떤 파울이었는지 늘 보이게 한 줄 더 적어요
       const fr = err ? all.find(x=>x.err && x.main==='파울') : null;
       const foulLine = fr ? taEtc('파울 종류', cnt(fr.es, e=>e.detail||'종류 미지정'), fr.n) : '';
       const note = core ? `<p class="ta-note">위 <b>${core}개</b>가 ${err?'범실 실점':'상대 득점'}의 <b>${Math.round(coreCum)}%</b>예요. ${err ? (scout ? '유도해서 노릴 범실이에요.' : '훈련으로 바로 줄일 수 있는 실점이에요.') : (scout ? '이 팀이 약한 수비 상황이에요.' : '수비·블로킹 위치로 막을 실점이에요.')}</p>` : '';
-      return `<div class="ta-rank-grp ${err?'err':'opp'}"><div class="ta-rank-h" style="--c:${C};"><b>${head}</b><span>${tot}점 · 실점의 ${Math.round(tot/totAll*100)}%</span></div><svg class="ta-pareto sm" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${escChip(head)} 순위">${grid}${body}${line}</svg>${restList.length ? taEtc('그 밖', restList, tot) : ''}${foulLine}<div class="ta-pinfo" aria-live="polite">${err ? '줄에 커서를 대면(휴대폰은 누르면) 어떤 범실·파울이었는지 보여요.' : '줄에 커서를 대면(휴대폰은 누르면) 팀별로 묶어 어느 선수(포지션)가 냈는지 보여요.'}</div>${note}</div>`;
+      return `<div class="ta-rank-grp ${err?'err':'opp'}"><div class="ta-rank-h" style="--c:${C};"><b>${head}</b><span>${tot}점 · 실점의 ${Math.round(tot/totAll*100)}%</span></div><div class="lr-list">${body}</div>${restList.length ? taEtc('그 밖', restList, tot) : ''}${foulLine}<div class="ta-pinfo" aria-live="polite">${err ? '줄을 누르면 코트에 그 원인만 남고, 어떤 범실·파울이었는지 보여요.' : '줄을 누르면 코트에 그 원인만 남고, 팀별로 어느 선수(포지션)가 냈는지 보여요.'}</div>${note}</div>`;
     };
     const gErr = group(true), gOpp = group(false);
-    const map = taLeak3D(ranked, T, mapW);
-    const leg = `<div class="ta-legend"><span><i style="background:${TA_ERR_COL}; border-radius:50%;"></i>${T} 범실 순위</span><span><i style="background:var(--opp)"></i>상대 득점 순위</span><span><i style="background:var(--text-dim); height:2px; border-radius:0;"></i>그 묶음 안 누적 몫</span></div>`;
     const none = msg => `<p class="ta-note" style="margin:4px 0 10px;">${msg}</p>`;
-    return `<div class="ta-leak-pair${wide?' wide':''}" data-lkp="1"><div class="ta-leak-col ta-leak-err">${gErr || none(`⚠️ ${T} 범실로 내준 점수가 아직 없어요.`)}</div>`
-      + `<div class="ta-leak-col ta-leak-map"><div class="ta-lab">실점 원인 지도 <small>선 굵기 = 실점 수 · 공이 떨어진 곳 = 그 원인이 가장 많이 난 곳 · 번호표 = 순위(노랑 동그라미 범실 · 빨강 네모 상대 득점)</small></div>${map}${leg}</div>`
-      + `<div class="ta-leak-col ta-leak-opp">${gOpp || none('🔴 상대가 잘해서 낸 점수가 아직 없어요.')}</div></div>`;
+    return `<div class="lc-wrap"><div class="lc-pair" data-lkp="1"><div class="lc-col">${lossCourtHTML(all, T)}<div class="lc-scale" aria-hidden="true"><span>적게</span><i></i><span>많이 잃음</span></div></div>`
+      + `<div class="lc-lists"><div>${gErr || none(`⚠️ ${T} 범실로 내준 점수가 아직 없어요.`)}</div><div>${gOpp || none('🔴 상대가 잘해서 낸 점수가 아직 없어요.')}</div></div></div></div>`;
   }
   // ---------- 📈 성장 분석(누적 경기 분석 탭): 경기 날짜 순서로 팀이 어떻게 달라졌는지 6가지 그래프로 봐요 ----------
   // 그래프는 Apache ECharts(버전 고정 CDN)로 그려요. 팀 누적 분석을 처음 열 때만 불러오고, 인터넷이 없으면 안내 글만 보여요.
@@ -15344,7 +15207,7 @@
     ].join('');
     // 🧭 플레이 체제(약 2/3)와 🕸️ 처음 vs 지금 레이더(약 1/3)는 넓은 화면에서 좌우로 나란히, 좁은 화면에서는 위아래로 쌓아요
     const sysWide = out.clientWidth >= 860;
-    const leakBody = taParetoHTML(allEs, T, scout, out.clientWidth - 30);
+    const leakBody = taParetoHTML(allEs, T, scout);
     let recentHTML = '';
     if(ms.length>=3){
       const recent = ms.slice(-2), prev = ms.slice(0,-2);
@@ -15355,8 +15218,9 @@
     }
     const sysAt = html.length; // 처음 vs 지금 레이더는 아래 성장 분석 계산 뒤 이 카드 옆에 붙여요
     html.push(sec2('🧭', '지금의 플레이 체제', '어떻게 점수를 내는지', sysBody, tBest ? `마지막 토스가 <b>${escChip(tBest[0])}</b>(으)로 갔을 때 득점률이 가장 높아요 (${tBest[1].a}번 중 ${tBest[1].w}점, ${pct(tBest[1].w,tBest[1].a)}%)` : ''));
-    // 🔻 실점 원인: 플레이 체제·처음 vs 지금 아래 따로 한 카드. 가운데 지도, 왼쪽 이 팀 범실로 내준 점수, 오른쪽 상대가 잘해서 낸 점수(휴대폰은 같은 순서로 위아래)
-    html.push(sec2('🔻', '실점 원인', `왼쪽 ⚠️ ${T} 범실로 내준 점수 · 가운데 지도 · 오른쪽 🔴 상대가 잘해서 낸 점수(좁은 화면은 위아래로) · 진한 줄 = 그 묶음 누적 80%까지`, leakBody));
+    // 🔻 실점 원인: 플레이 체제·처음 vs 지금 아래 따로 한 카드. 왼쪽 이 팀 코트, 오른쪽 범실·상대 득점 순위(좁은 화면은 위아래)
+    html.push(sec2('🔻', '실점 원인', '코트 = 어디서 잃었나 · 순위 = 무엇으로 잃었나', leakBody, '',
+      ['실점 원인 읽는 법', `<ul><li>코트는 ${T} 쪽만 가로로 눕힌 그림이에요. 오른쪽이 네트, 위가 네트를 볼 때 왼쪽이에요.</li><li>색이 진할수록 그 구역에서 많이 잃었어요. 큰 숫자 = 잃은 점수, 범실 = ${T} 실수, 상대 = 상대가 낸 점수</li><li>네트 칸 = 네트에 걸리거나 네트 앞에서 막힌 점수</li><li>공 방향·9칸·블로킹 위치를 기록한 실점만 칠해요. 기록이 없으면 그림 밖 '자리 기록 없음'으로 세요(✨ 추천 공 방향은 코트 위치 분석에서 켰을 때만 들어가요).</li><li>순위 줄에 커서를 대면(휴대폰은 누르면) 그 원인이 난 구역만 보여요. 누르면 고정되고, 한 번 더 누르면 전체로 돌아가요.</li><li>순위에서 굵은 이름 = 그 묶음의 80%를 만드는 원인, % = 그 묶음 안의 몫</li></ul>`]));
     // 4) 경기별: 득점률 흐름 + 경기 줄(점수 막대)
     let matchNote = '';
     if(ms.length>=2){
@@ -15526,7 +15390,7 @@
   function taDetailHTML(){
     const d = taDetailData; if(!d) return '';
     return withDetailCtx({names:{our:d.name, opp:'상대한 팀들'}, scope:'누적 기록', skipPos:true}, ()=>
-      taDetailTab==='block' ? blockDetailHTML(d.es) : taDetailTab==='toss' ? (tossMap3DHTML(d.recs||[]) || DETAIL_EMPTY('이 팀이 나온 경기에 토스 순서를 남긴 점수가 아직 없어요. 결과 버튼 위 "🏐 랠리 및 토스 순서"에서 토스를 눌러 남겨요.')) : taDetailTab==='court' ? courtDetailHTML(d.items, taCourtMetric, 'data-tametric') : attackDetailHTML(d.es));
+      taDetailTab==='block' ? blockDetailHTML(d.es) : taDetailTab==='toss' ? (tossNetHTML(d.recs||[]) || DETAIL_EMPTY('이 팀이 나온 경기에 토스 순서를 남긴 점수가 아직 없어요. 결과 버튼 위 "🏐 랠리 및 토스 순서"에서 토스를 눌러 남겨요.')) : taDetailTab==='court' ? courtDetailHTML(d.items, taCourtMetric, 'data-tametric') : attackDetailHTML(d.es));
   }
   document.getElementById('teamAnalysisResult').addEventListener('click', e=>{
     const o = e.target.closest('[data-taopp]');
