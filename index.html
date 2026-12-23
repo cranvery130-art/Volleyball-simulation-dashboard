@@ -3012,9 +3012,9 @@
   body #videoCol :is(button, input, select, textarea), body.qr-mode :is(button, input, select){ border-radius:3px !important; } /* 빠른 기록 모드 단추까지 모두 각지게 */
   body #videoCol :is(.qr-optional, .qr-toss-box, .toss-pad, .toss-tool, .qr-more, .qr-sub-fold, .qr-bucket-rowlab, .toss-flow-row, .qs-set, .qs-row, .qc-tag, .qc-ex, .qc-ways figure, .qc-touch li, .qc-foul div), body.qr-mode :is(.qs-set, .qs-row, .qs-editbar, .qr-optional, .qr-more-body, .qm-set), body #videoCol .qm-set{ border-radius:4px !important; }
   body .va-nav-fab{ border-radius:3px; }
-  /* TJ 12-23: 바로가기 레일도 같은 각진 결 — 직각·그림자 없음, 맨 위 꽉 찬 모드 띠, '우리팀'·'누적' 묶음 이름+점선, 지금 보는 곳은 왼쪽 막대,
+  /* TJ 12-23: 바로가기 레일도 같은 각진 결 — 직각·그림자·왼쪽 색 띠 없음, 맨 위 꽉 찬 모드 띠, '우리팀'·'누적' 묶음 이름+점선, 지금 보는 곳은 왼쪽 막대,
      아이콘은 평소 흐린 회색(지금 보는 곳·마우스를 올린 곳만 제 색), 탭 바꾸기 단추는 맨 아래 따로 */
-  body .va-nav-panel{ border-radius:0; box-shadow:none; padding:0; }
+  body .va-nav-panel, body .va-nav-panel.team{ border-radius:0; box-shadow:none; padding:0; border-left:1px solid var(--border) !important; } /* TJ 12-23: 왼쪽 긴 색 띠는 빼요(탭 색은 맨 위 띠로) */
   body .va-nav-mode{ margin:0; padding:7px 2px; border-radius:0; background:var(--accent); color:var(--on-accent); }
   body .va-nav-mode b{ font-size:12px; letter-spacing:-0.02em; }
   body .va-nav-panel.team .va-nav-mode{ background:var(--accent-2); color:#fff; }
