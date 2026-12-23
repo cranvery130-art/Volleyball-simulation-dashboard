@@ -3011,8 +3011,33 @@
   body #videoCol :is(.btn, .chip, .chip-btn, .seg, .seg button, input, select, textarea, .login-input, .qc-chip, .toss-chip, .tk-team, .bn-chip, .cw-chip, .ta-vsbar button, .ta-vsb, .st-k span, .st-v, .ta-oppseg button, .ta-arrow, .ta-tag, .ta-oppsel button, .mi-chip, .qcs-btn, .qcs-legend .lg, .qa-pill, .qa-tag, .qr-opt-tag, .qr-sug-btn, .detail-filter button, .lk-ctl button, .qr-mode-btn, .preset-chip, .folder-tip-chip, .atk-team-tag){ border-radius:3px; }
   body #videoCol :is(button, input, select, textarea), body.qr-mode :is(button, input, select){ border-radius:3px !important; } /* 빠른 기록 모드 단추까지 모두 각지게 */
   body #videoCol :is(.qr-optional, .qr-toss-box, .toss-pad, .toss-tool, .qr-more, .qr-sub-fold, .qr-bucket-rowlab, .toss-flow-row, .qs-set, .qs-row, .qc-tag, .qc-ex, .qc-ways figure, .qc-touch li, .qc-foul div), body.qr-mode :is(.qs-set, .qs-row, .qs-editbar, .qr-optional, .qr-more-body, .qm-set), body #videoCol .qm-set{ border-radius:4px !important; }
-  body .va-nav-panel{ border-radius:4px 0 0 4px; }
-  body .va-nav-item, body .va-nav-fab{ border-radius:3px; }
+  body .va-nav-fab{ border-radius:3px; }
+  /* TJ 12-23: 바로가기 레일도 같은 각진 결 — 직각·그림자 없음, 맨 위 꽉 찬 모드 띠, '우리팀'·'누적' 묶음 이름+점선, 지금 보는 곳은 왼쪽 막대,
+     아이콘은 평소 흐린 회색(지금 보는 곳·마우스를 올린 곳만 제 색), 탭 바꾸기 단추는 맨 아래 따로 */
+  body .va-nav-panel{ border-radius:0; box-shadow:none; padding:0; }
+  body .va-nav-mode{ margin:0; padding:7px 2px; border-radius:0; background:var(--accent); color:var(--on-accent); }
+  body .va-nav-mode b{ font-size:12px; letter-spacing:-0.02em; }
+  body .va-nav-panel.team .va-nav-mode{ background:var(--accent-2); color:#fff; }
+  body .va-nav-list{ gap:0; padding:2px 0 4px; max-height:calc(min(88vh, 880px) - 96px); }
+  body .va-nav-item{ position:relative; width:64px; padding:5px 2px 4px; }
+  body #vaNav .va-nav-item{ border-radius:0 !important; }
+  body .va-nav-item .ic{ font-size:17px; filter:grayscale(1); opacity:.62; transition:filter .15s ease-out, opacity .15s ease-out; }
+  body .va-nav-item.sub .ic{ font-size:15px; }
+  body .va-nav-item .lb{ font-size:11.5px; }
+  body .va-nav-item:hover .ic, body .va-nav-item.on .ic, body .va-nav-switch .ic{ filter:none; opacity:1; }
+  body .va-nav-item.on{ background:color-mix(in srgb, var(--accent) 12%, var(--panel)); color:var(--accent-text); box-shadow:inset 3px 0 0 var(--accent); }
+  body .va-nav-panel.team .va-nav-item.on{ background:color-mix(in srgb, var(--accent-2) 13%, var(--panel)); color:var(--accent-2); box-shadow:inset 3px 0 0 var(--accent-2); }
+  body .va-nav-item.on .lb{ font-weight:800; }
+  body .va-nav-sep{ height:0; margin:4px 8px; background:none; border-top:1px dashed var(--border-2); }
+  body .va-nav-sep.lab{ display:flex; align-items:center; gap:3px; margin:8px 0 3px; padding:0 0 0 7px; border:0; font-size:10px; font-weight:800; letter-spacing:-0.02em; color:var(--text-dim); white-space:nowrap; }
+  body .va-nav-sep.lab::after{ content:''; flex:1; border-top:1px dashed var(--border-2); }
+  body .va-nav-foot{ border-top:1px solid var(--border); padding:4px 3px; background:var(--panel-2); }
+  body .va-nav-foot:empty{ display:none; }
+  body .va-nav-switch{ width:100%; padding:5px 1px 4px; border:1px solid var(--border-2); background:var(--panel); color:var(--text); box-shadow:inset 0 3px 0 var(--accent-2); }
+  body .va-nav-panel.team .va-nav-switch{ box-shadow:inset 0 3px 0 var(--accent); }
+  body .va-nav-switch small{ font-size:9.5px; font-weight:600; color:var(--text-dim); white-space:nowrap; }
+  body .va-nav-switch:hover{ background:var(--panel); border-color:var(--text-dim); }
+  @media (max-width:899px){ body .va-nav-item{ width:66px; padding:7px 2px; } body .va-nav-list{ max-height:calc(86vh - 96px); } }
   body #videoCol .card > h2::before{ width:4px; height:20px; top:2px; transform:none; }
   body #videoCol .card > h2{ border-bottom-style:dashed; }
   body #videoCol :is(#analysisCard > h2, #graphCard > .card-title-row)::before{ width:4px; height:20px; top:50%; margin-top:-10px; left:10px; transform:none; }
@@ -4044,7 +4069,7 @@
           <li>폴더를 고르면 화면이 그 폴더의 기록과 그 경기 정보(남자부·여자부, 우리팀·상대팀 이름, 포지션 명단)로 바뀌고, 이후 기록은 그 폴더에 자동 저장돼요. 다른 경기를 새로 기록할 땐 새 경기 카드에 이름·날짜·부·팀 이름을 적고 <b>🆕 새 경기 시작</b>을 눌러요. 폴더 목록과 📊 팀 누적 분석은 경기 날짜 순서로 놓여요. 폴더 없이 남긴 기록이 있으면 새 폴더에 담을지 물어봐요.</li>
           <li>예전 버전에서 한 줄에 여러 점수가 합쳐진 기록은 "✂️ 나누기"로 1점씩 나눈 뒤 세트를 확인해주세요.</li>
           <li>방금 한 기록을 <b>↩️ 되돌리기</b>하면 그 기록의 결과·고른 선수와 한 일(관련 선수 포함)·토스 순서가 다시 골라진 채로 돌아와서, 고쳐서 바로 다시 기록할 수 있어요. 되돌리기는 지금 열린 화면에서만 기억해요. 새로고침하거나 다른 폴더를 불러오면 초기화돼요.</li>
-          <li><b>🧭 바로가기</b>: 화면 오른쪽 가장자리에 붙은 아이콘 줄(PC·태블릿 가로·휴대폰 가로는 항상 보이고, 태블릿 세로처럼 좁은 화면은 오른쪽 가장자리의 <b>🧭 이동</b> 손잡이를 눌러 열어요)은 지금 보고 있는 탭에 따라 달라져요. <b>📝 경기 분석(수동)</b>에서는 주황 머리말 아래 경기 폴더·기록·그래프(요약 항목·추세·상세 분석)·종합 분석(주제별)·코치 의견이, <b>📊 팀 누적 분석</b>에서는 파란 머리말 아래 팀 고르기·한눈에·전체 지표·플레이 체제·처음 vs 지금·실점 원인·경기별 흐름·상대팀별·승부 열쇠·상세 분석 누적과 성장·온도표·위기·실점 구성(상대를 한 팀만 고르면 대비 전략도)이 나와요(🏐 우리팀 분석과 📈 누적 경기 분석 탭 사이는 구분선으로 나누고, 다른 탭의 항목을 누르면 그 탭으로 바뀌어요). 맨 아래 아이콘(📊 팀 누적 / 📝 수동 분석)을 누르면 다른 탭으로 바뀌어요. 아이콘을 누르면 그곳으로 바로 이동해요(휴대폰·태블릿에서는 영상 칸이 빠지고, 빠른 기록 모드 중에는 레일이 숨어요). 지금 보고 있는 곳이 목록에 표시되고, 접힌 칸이나 다른 그래프 탭도 알아서 펼쳐요.</li>
+          <li><b>🧭 바로가기</b>: 화면 오른쪽 가장자리에 붙은 아이콘 줄(PC·태블릿 가로·휴대폰 가로는 항상 보이고, 태블릿 세로처럼 좁은 화면은 오른쪽 가장자리의 <b>🧭 이동</b> 손잡이를 눌러 열어요)은 지금 보고 있는 탭에 따라 달라져요. <b>📝 경기 분석(수동)</b>에서는 주황 머리말 아래 경기 폴더·기록·그래프(요약 항목·추세·상세 분석)·종합 분석(주제별)·코치 의견이, <b>📊 팀 누적 분석</b>에서는 파란 머리말 아래 팀 고르기·한눈에·전체 지표·플레이 체제·처음 vs 지금·실점 원인·경기별 흐름·상대팀별·승부 열쇠·상세 분석 누적과 성장·온도표·위기·실점 구성(상대를 한 팀만 고르면 대비 전략도)이 나와요(🏐 우리팀 분석 항목은 <b>우리팀</b>, 📈 누적 경기 분석 항목은 <b>누적</b> 묶음 이름 아래에 모이고, 다른 탭의 항목을 누르면 그 탭으로 바뀌어요). 맨 위 색 띠가 지금 보는 탭(주황 = 수동 분석, 파랑 = 팀 누적)이고, 맨 아래 따로 붙은 <b>탭 바꾸기</b> 단추(📊 팀 누적 / 📝 수동 분석)를 누르면 다른 탭으로 바뀌어요(목록이 길어도 늘 보여요). 아이콘을 누르면 그곳으로 바로 이동해요(휴대폰·태블릿에서는 영상 칸이 빠지고, 빠른 기록 모드 중에는 레일이 숨어요). 지금 보고 있는 곳은 왼쪽 막대와 제 색 아이콘으로 표시되고(나머지 아이콘은 흐린 회색), 접힌 칸이나 다른 그래프 탭도 알아서 펼쳐요.</li>
           <li>쓰는 분이 많아 서버의 하루 사용량이 다 차면 <b>잠시 쉬어 가는 중이에요</b> 카드가 떠서 다시 열리는 시각(보통 한국 시간 오후 5시쯤)을 알려 줘요. 그동안 기록한 것은 이 기기 화면에만 남으니 창을 닫지 말고, 다시 열리면 한 번 더 저장내용 고치기해 주세요.</li>
           <li>"종합 분석"은 AI 평가가 아니라 기록을 집계한 통계예요. <b>🔗 조회 링크</b>를 받은 사람은 코드·비밀번호 없이 링크만 열면 그 경기 폴더의 분석 화면이 바로 열리고(기록 칸은 접혀 있고 종합 분석·그래프가 먼저 크게 보여요. 기록은 맨 아래에 있어요), 조회 링크는 방마다 하나라서 이 방의 다른 경기 폴더와 포지션 명단도 볼 수 있어요. 조회 링크로 들어온 화면에서는 기록을 남기거나 고칠 수 없고, 전술 시뮬레이션·설정 화면은 보이지 않아요. 링크에는 코드·비밀번호 대신 무작위 번호만 담겨서, 받은 사람은 경기 폴더 분석만 보고 방에는 들어갈 수 없어요. 링크는 개설자나 수정 권한 구성원이 처음 한 번 만들어야 하고, 기록이 자동 저장될 때마다 링크 화면도 최신으로 바뀌어요. 링크가 퍼졌다면 <b>🔄 새 링크로 바꾸기</b>나 <b>🚫 링크 끄기</b>를 눌러요(개설자·수정 권한 구성원만 할 수 있고, 모든 폴더의 예전 링크가 함께 끊겨요). 예전 방식 링크(주소에 코드가 보이던 링크)는 더 이상 열리지 않으니 새로 만들어 보내주세요.</li>
         </ul></div>
@@ -4514,6 +4539,7 @@
     <div class="va-nav-panel" id="vaNavPanel">
       <div class="va-nav-head"><b>🧭 바로가기</b><button type="button" class="va-nav-close" id="vaNavClose" aria-label="닫기">✕</button></div>
       <div class="va-nav-list" id="vaNavList"></div>
+      <div class="va-nav-foot" id="vaNavFoot"></div>
     </div>
     <button type="button" class="va-nav-fab" id="vaNavFab" aria-expanded="false" title="바로가기"><span class="ic">🧭</span>이동</button>
     <div class="va-nav-backdrop" id="vaNavBackdrop"></div>
@@ -12952,19 +12978,22 @@
     const shown = id => { const el = document.getElementById(id); return el && getComputedStyle(el).display!=='none'; };
     const items = [];
     const add = (ic, lb, full, target, opts) => items.push({ic, lb, full, target, ...(opts||{})});
-    const sep = () => items.push({sep:true});
+    const sep = lab => items.push({sep:true, lab});
+    // TJ 12-23: 다른 탭으로 바꾸는 단추는 목록과 섞지 않고 맨 아래에 따로 붙여 늘 보이게 해요(목록이 길어 스크롤돼도)
+    const foot = document.getElementById('vaNavFoot');
+    const setFoot = (ic, lb, full, mode) => { if(foot) foot.innerHTML = `<button type="button" class="va-nav-item va-nav-switch" data-target="${mode==='team'?'teamAnalysisBox':'graphCard'}" data-mode="${mode}" title="${escChip(full)}" aria-label="${escChip(full)}"><span class="ic">${ic}</span><span class="lb">${escChip(lb)}</span><small>탭 바꾸기</small></button>`; };
+    const sepHTML = it => it.lab ? `<div class="va-nav-sep lab">${escChip(it.lab)}</div>` : '<div class="va-nav-sep"></div>';
     // 📊 팀 누적 분석 배너일 때는 팀 누적 분석 카드만, 📝 수동 분석일 때는 경기 분석 카드만 보여주고 색·머리말로 구분해요
     const col = document.getElementById('videoCol'), team = !!(col && col.classList.contains('va-team'));
     const panel = document.getElementById('vaNavPanel'); if(panel) panel.classList.toggle('team', team);
-    const head = `<div class="va-nav-mode">${team ? '📊<b>팀 누적</b>' : '📝<b>수동 분석</b>'}</div>`;
+    const head = `<div class="va-nav-mode"><b>${team ? '팀 누적' : '수동 분석'}</b></div>`;
     if(team){
       const TA_NAV_SHORT = {'전체 지표':'지표', '지금의 플레이 체제':'체제', '경기별 흐름':'경기별', '상대팀별':'상대별', '승부 열쇠':'열쇠', '상세 분석 누적':'상세', '처음 vs 지금':'처음', '실점 원인':'원인', '성장 분석':'성장', '경기별 지표 온도표':'온도표', '위기 관리':'위기', '실점 구성 변화':'실점'};
       add('🔍','팀 고르기','팀 고르기','teamAnalysisBox', {mode:'team'});
-      sep();
-      let lastPane = null; // 🏐 우리팀 분석 / 📈 누적 경기 분석 탭 사이에는 구분선을 넣어요(누르면 그 탭으로 바뀌어요)
+      let lastPane = null; // 🏐 우리팀 분석 / 📈 누적 경기 분석 탭마다 '우리팀'·'누적' 묶음 이름을 달아요(누르면 그 탭으로 바뀌어요)
       document.querySelectorAll('#teamAnalysisResult .ta-hero, #teamAnalysisResult .ta-sec').forEach((el,i)=>{
         if(!el.id) el.id = 'taNav'+i;
-        const pn = el.closest('.ta-pane'); if(pn && lastPane && pn!==lastPane) sep(); if(pn) lastPane = pn;
+        const pn = el.closest('.ta-pane'); if(pn && pn!==lastPane){ sep(pn.dataset.tapane==='cum' ? '누적' : '우리팀'); lastPane = pn; }
         if(el.classList.contains('ta-hero')) return add('🏐','한눈에','한눈에 보기', el.id, {sub:true, mode:'team'});
         const h = el.querySelector('h4'), ic = (h && h.querySelector('.ta-ic') || {}).textContent || '•';
         const full = h ? [...h.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim() : '';
@@ -12972,9 +13001,8 @@
         const lb = key ? TA_NAV_SHORT[key] : el.classList.contains('ta-strat') ? '대비' : el.classList.contains('ta-scout') ? '노릴 점' : full.slice(0,3);
         add(ic, lb, full || lb, el.id, {sub:true, mode:'team'});
       });
-      sep();
-      add('📝','수동 분석','📝 경기 분석(수동)으로','graphCard', {mode:'match'});
-      list.innerHTML = head + items.map(it=> it.sep ? '<div class="va-nav-sep"></div>' : `<button type="button" class="va-nav-item${it.sub?' sub':''}" data-target="${it.target}" data-mode="${it.mode}" title="${escChip(it.full)}" aria-label="${escChip(it.full)}"><span class="ic">${it.ic}</span><span class="lb">${escChip(it.lb)}</span></button>`).join('');
+      setFoot('📝','수동 분석','📝 경기 분석(수동)으로', 'match');
+      list.innerHTML = head + items.map(it=> it.sep ? sepHTML(it) : `<button type="button" class="va-nav-item${it.sub?' sub':''}" data-target="${it.target}" data-mode="${it.mode}" title="${escChip(it.full)}" aria-label="${escChip(it.full)}"><span class="ic">${it.ic}</span><span class="lb">${escChip(it.lb)}</span></button>`).join('');
       return;
     }
     add('📁','저장','경기 폴더','matchSaveCard');
@@ -12989,9 +13017,8 @@
     add('📝','종합','종합 분석','analysisCard');
     document.querySelectorAll('#autoAnalysis [data-nav]').forEach((el,i)=>{ if(!el.id) el.id='aaNav'+i; const m = VA_NAV_SHORT[el.dataset.nav]||['•',el.dataset.nav.slice(0,3)]; add(m[0], m[1], el.dataset.nav, el.id, {sub:true}); });
     add('💬','코치','코치 의견','coachNotes', {sub:true});
-    sep();
-    add('📊','팀 누적','📊 팀 누적 분석으로','teamAnalysisBox', {mode:'team'});
-    list.innerHTML = head + items.map(it=> it.sep ? '<div class="va-nav-sep"></div>' : `<button type="button" class="va-nav-item${it.sub?' sub':''}" data-target="${it.target}"${it.tab?` data-tab="${it.tab}"`:''}${it.mode?` data-mode="${it.mode}"`:''} title="${escChip(it.full)}" aria-label="${escChip(it.full)}"><span class="ic">${it.ic}</span><span class="lb">${escChip(it.lb)}</span></button>`).join('');
+    setFoot('📊','팀 누적','📊 팀 누적 분석으로', 'team');
+    list.innerHTML = head + items.map(it=> it.sep ? sepHTML(it) : `<button type="button" class="va-nav-item${it.sub?' sub':''}" data-target="${it.target}"${it.tab?` data-tab="${it.tab}"`:''}${it.mode?` data-mode="${it.mode}"`:''} title="${escChip(it.full)}" aria-label="${escChip(it.full)}"><span class="ic">${it.ic}</span><span class="lb">${escChip(it.lb)}</span></button>`).join('');
   }
   function vaNavGo(target, tab, mode){
     if(window.setVaTab) window.setVaTab(mode || (target==='teamAnalysisBox' ? 'team' : 'match'));
@@ -13007,7 +13034,7 @@
   (function initVaNav(){
     const nav = document.getElementById('vaNav'); if(!nav) return;
     const close = ()=>{ nav.classList.remove('open'); document.getElementById('vaNavFab').setAttribute('aria-expanded','false'); };
-    document.getElementById('vaNavList').addEventListener('click', e=>{
+    document.getElementById('vaNavPanel').addEventListener('click', e=>{
       const b = e.target.closest('.va-nav-item'); if(!b) return;
       close(); vaNavGo(b.dataset.target, b.dataset.tab, b.dataset.mode);
     });
@@ -13024,6 +13051,9 @@
         let cur = null, best = -Infinity;
         document.querySelectorAll('#vaNavList .va-nav-item').forEach(b=>{ const el = document.getElementById(b.dataset.target); if(!el || !el.offsetParent) return; const t = el.getBoundingClientRect().top; if(t < 140 && t > best){ best = t; cur = b; } });
         document.querySelectorAll('#vaNavList .va-nav-item').forEach(b=>b.classList.toggle('on', b===cur));
+        // 목록이 길어 스크롤될 때 지금 보는 항목이 목록 밖으로 숨지 않게 목록만 살짝 움직여요(화면은 그대로)
+        const lst = document.getElementById('vaNavList');
+        if(cur && lst.scrollHeight > lst.clientHeight){ const top = cur.offsetTop - lst.offsetTop, bot = top + cur.offsetHeight; if(top < lst.scrollTop) lst.scrollTop = top - 24; else if(bot > lst.scrollTop + lst.clientHeight) lst.scrollTop = bot - lst.clientHeight + 24; }
       });
     }, {passive:true});
   })();
