@@ -100,6 +100,7 @@
   /* TJ 12-23: 편집 단추·팀 칩은 공격자 위치 칸처럼 각지게, 팀 이름표는 직각 */
   body #simColumn #simStage #quickEditSeg button{ border-radius:4px; }
   body #simColumn #simStage #quickEditSeg .qe-team{ border-radius:2px; }
+  body .sim-subtabs button{ border-radius:3px; }
   .atk-team-tag{ border-radius:0; }
   /* 시작·도착 위치 단추 안 우리팀·상대팀(TJ 12-23) */
   .qe-teams{ display:flex; gap:3px; width:100%; max-width:150px; margin-top:3px; }
@@ -199,7 +200,7 @@
     #cardCombo > .combo-step[data-step="0"], #cardCombo > .combo-step[data-step="1"]{ display:none; }
     #comboTableWrap{ order:1; }
     #cardCombo > .combo-step[data-step="2"]{ order:2; }
-    #comboSum{ order:3; } #cardCombo > .combo-actions{ order:4; } #comboSaveBox{ order:5; }
+    #comboSumRow{ order:3; } #comboSaveBox{ order:5; }
     #comboTableWrap .combo-head-plain{ margin:0 0 6px; }
     #comboTableWrap .combo-head-plain::after{ content:' · 칸을 누르면 리시브·블로킹 대형이 같이 바뀌어요'; font-weight:500; font-size:12px; color:var(--text-dim); }
     .combo-table th small{ display:block; font-size:10.5px; font-weight:500; color:var(--text-dim); line-height:1.2; }
@@ -282,6 +283,23 @@
     .sub-guide b{ color:var(--text-dim); font-weight:700; }
     .sub-guide .ga{ color:var(--accent); font-weight:800; }
     .sub-guide .gl{ display:block; } /* TJ 12-23: ①·② 위아래 두 줄 */
+    /* TJ 12-23: 대형 고르기·저장 — 요약 줄 오른쪽에 ▶ 조합 재생, 저장 줄은 같은 높이 띠, 모서리 직각 */
+    #cardCombo #comboSumRow{ display:flex; align-items:stretch; gap:0; margin-top:6px; }
+    #cardCombo #comboSumRow .combo-sum{ flex:1 1 auto; min-width:0; margin:0; border-radius:0; display:flex; align-items:center; }
+    #cardCombo #comboSumRow .combo-actions{ flex:none; display:flex; margin:0; gap:0; }
+    #cardCombo #comboSumRow .combo-actions .btn{ height:auto; min-height:44px; margin:0; border-radius:0; white-space:nowrap; padding:0 16px; }
+    #comboSaveBox{ column-gap:0; }
+    #comboSaveBox > .preset-input-row{ gap:0; margin:0; }
+    #comboSaveBox > select, #comboSaveBox .preset-input-row input, #comboSaveBox .preset-input-row button, #comboFolderNew{ height:44px; min-height:44px; margin:0; border-radius:0; box-sizing:border-box; }
+    #comboSaveBox .preset-input-row input{ border-left:0; }
+    #comboSaveBox .preset-input-row button{ flex:none; white-space:nowrap; padding:0 14px; border-left:0; }
+    #comboSaveBox > .preset-input-row{ min-width:0; } #comboSaveBox .preset-input-row input{ min-width:0; width:auto; }
+    /* TJ 12-23: 코트 위 공격 상황 제목은 재생 카드 너비로 늘려 그 카드의 제목줄처럼(아래 재생 줄과 한 카드) */
+    #simStage .stage-top{ margin-bottom:-8px; }
+    #simStage .stage-top .scenario-title-wrap{ display:flex; width:100%; box-sizing:border-box; min-height:48px; padding:0 0 0 14px; border:1px solid var(--border); border-bottom:1px dashed var(--border); border-radius:var(--radius-lg) var(--radius-lg) 0 0; background:var(--panel); box-shadow:inset 4px 0 0 var(--accent); }
+    #simStage .stage-top .scenario-title{ flex:1; min-height:46px; font-size:18px; }
+    #simStage .stage-top .scenario-title::after{ margin-left:auto; min-width:48px; }
+    #simStage .timeline-bar{ border-top:0; border-radius:0 0 var(--radius-lg) var(--radius-lg); }
     .sub-guide[data-on="proc"] .g1, .sub-guide[data-on="pick"] .g2{ color:var(--navy, var(--accent-2)); }
   }
   @media (max-width:899.98px){
@@ -4126,10 +4144,12 @@
           <div class="field-note combo-note">상대가 공격할 때 <b>네트 앞에서 막는 사람 수 – 뒤에서 받는 사람 수</b>예요. 레백·센백·라백은 블로킹하지 않아서 6명까지예요.</div>
           <div class="combo-chips" id="comboBlkChips"></div>
         </div>
+        <div class="combo-sumrow" id="comboSumRow">
         <div class="combo-sum" id="comboSum"></div>
         <div class="combo-actions">
           <button type="button" class="btn primary" id="btnComboPlay">▶ 조합 재생</button>
           <button type="button" class="btn" id="btnComboOff" hidden>조합 끄기</button>
+        </div>
         </div>
         <div class="combo-table-wrap" id="comboTableWrap">
           <div class="combo-head combo-head-plain">조합표</div>
@@ -8207,7 +8227,7 @@
   }
   function comboExit(){
     if(!comboLive) return;
-    comboLive = false; combo.chain = false;
+    comboLive = false; combo.chain = false; combo.next = null;
     const snap = comboSnap; comboSnap = null;
     if(snap){
       IDS.forEach(id=>{ if(snap.base[id]) CUSTOM_BASE[id] = snap.base[id].slice(); });
@@ -8225,10 +8245,12 @@
     const base = comboRecBase(combo.rec), oBase = comboOppBase(combo.rec);
     IDS.forEach(id=>{ CUSTOM_BASE[id] = base[id].slice(); });
     Object.keys(oBase).forEach(id=>{ CUSTOM_OPP_BASE[id] = oBase[id]; });
-    switchScenario(phase===0 ? 'SERVE' : combo.atk);
+    switchScenario(phase===0 ? 'SERVE' : (combo.next || combo.atk));
     renderCombo(); render();
   }
   function comboPlay(){
+    // TJ 12-23: 공격 과정에서 고른 공격을 이어서 보여 줘요. 우리 공격을 골라 뒀으면 ① 서브 리시브 → ② 그 우리 공격(커버)
+    if(!comboLive) combo.next = isOur(scenario) ? scenario : null;
     combo.chain = true;
     comboShow(0);
     progress = 0; playing = true; updatePlayBtn();
@@ -8270,9 +8292,11 @@
       `<optgroup label="상대팀 공격 → 우리 수비">${[['SERVE','상대 서브 (우리 리시브)']].concat(COMBO_ATK.map(([k,l])=>[k,'상대 '+l])).map(optH).join('')}</optgroup>`
       + `<optgroup label="우리팀 공격 → 커버">${Object.keys(OUR_ATTACKS).map(k=>[k,'우리 '+ourShort(k)]).map(optH).join('')}</optgroup>`;
     card.querySelectorAll('.combo-step').forEach(st=>st.classList.toggle('now', comboLive && Number(st.dataset.step)===(combo.phase===0?0:1)));
-    document.getElementById('comboSum').innerHTML = comboLive
-      ? `지금 코트: <b>${combo.phase===0 ? `① 상대 서브 → 리시브 ${combo.rec}` : `② 상대 ${comboAtkLabel(combo.atk)} 공격 → 블로킹 ${combo.blk}`}</b>`
-      : `서브는 <b>${combo.rec}</b>로 받고, 상대 <b>${comboAtkLabel(combo.atk)}</b> 공격은 <b>${combo.blk}</b>로 막아요.`;
+    const nextOur = comboLive ? combo.next : (isOur(scenario) ? scenario : null);
+    document.getElementById('comboSum').innerHTML = '<span>' + (comboLive
+      ? `지금 코트: <b>${combo.phase===0 ? `① 상대 서브 → 리시브 ${combo.rec}` : nextOur ? `② 우리 ${ourShort(nextOur)} 공격 → 커버` : `② 상대 ${comboAtkLabel(combo.atk)} 공격 → 블로킹 ${combo.blk}`}</b>`
+      : nextOur ? `서브는 <b>${combo.rec}</b>로 받고, 공격 과정에서 정한 <b>우리 ${ourShort(nextOur)}</b> 공격으로 이어가요.`
+      : `서브는 <b>${combo.rec}</b>로 받고, 공격 과정에서 정한 상대 <b>${comboAtkLabel(combo.atk)}</b> 공격은 <b>${combo.blk}</b>로 막아요.`) + '</span>'; // 한 덩어리로 감싸 띄어쓰기를 지켜요
     document.getElementById('btnComboOff').hidden = !comboLive;
     const seg = document.getElementById('comboPhaseSeg');
     if(seg){ seg.hidden = !comboLive; seg.querySelectorAll('button').forEach(b=>b.classList.toggle('active', Number(b.dataset.cphase)===combo.phase)); }
@@ -8361,6 +8385,7 @@
       renderCombo(); renderAttackWho();
       progress = 0; playing = true; updatePlayBtn(); return;
     }
+    combo.next = null;
     if(k==='SERVE') comboShow(0); // 서브는 고른 리시브 대형으로 ① 서브 리시브 장면
     else { combo.atk = k; comboShow(1); }
     renderAttackWho();
@@ -8400,7 +8425,7 @@
   let simBallOpen = false; // 공격 과정 안에서 '공 착지·적용' 단추로 여는 칸
   (function markSubs(){
     const mark = (el, sub) => { if(el) el.dataset.sub = sub; };
-    document.querySelectorAll('#cardCombo > .combo-step, #comboSum, #cardCombo > .combo-actions').forEach(el=>mark(el,'pick'));
+    document.querySelectorAll('#cardCombo > .combo-step, #comboSumRow').forEach(el=>mark(el,'pick'));
     mark(document.getElementById('comboAtkBanner'),'aim'); // 상대 공격 띠는 공격 과정 탭 맨 위(TJ 12-21)
     mark(document.getElementById('comboTableWrap'),'pick'); mark(document.getElementById('comboSaveBox'),'pick'); // 대형 고르기와 조합표·저장은 한 화면(TJ 12-21)
     const groups = document.querySelectorAll('#customPanel > .fgroup');
