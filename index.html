@@ -8,27 +8,35 @@
 <!-- 휴대폰(짧은 변 600px 미만 터치 화면): 세로로 들면 '가로로 돌려 주세요' 안내만, 가로로 들면 PC 너비(1280)로 그려서 PC와 같은 배치로 보여요. 태블릿(터치)도 세로면 같은 안내만, 가로면 PC 배치 그대로예요. PC는 그대로예요. -->
 <script>(function(){try{
   var de=document.documentElement,m=document.querySelector('meta[name="viewport"]');if(!m||!window.matchMedia)return;
-  var base=m.getAttribute('content'),W=1280,MIN_H=520,cur='';
-  // 터치 화면인지: S펜·마우스가 붙은 갤럭시 등은 (pointer:coarse)가 거짓으로 나와서(TJ 12-26 실제 기기) 손가락 터치 가능 여부·휴대폰 표시로도 봐요
+  var base=m.getAttribute('content'),W=1280,cur='',LOG=window.__vtLog=[],ios=de.classList.contains('ios');
+  window.__vtBuild='2026-12-26c';
+  function log(why){try{LOG.push({t:Math.round(performance.now()),why:why,cls:de.className,meta:cur,iw:innerWidth,ih:innerHeight});if(LOG.length>12)LOG.shift();}catch(e){}}
+  // 터치 화면인지: (pointer:coarse)만 보지 않고 터치 가능 여부·휴대폰 표시로도 봐요
   function isTouch(){return matchMedia('(pointer:coarse)').matches||matchMedia('(any-pointer:coarse)').matches||(navigator.maxTouchPoints||0)>0;}
   function mobileUA(){var d=navigator.userAgentData;if(d&&typeof d.mobile==='boolean'&&d.mobile)return true;return /Android.+Mobile|iPhone|iPod/.test(navigator.userAgent);}
   function isPhone(){return Math.min(screen.width,screen.height)<600&&(isTouch()||mobileUA());}
   function isLand(){var o=screen.orientation&&screen.orientation.type;if(o)return o.indexOf('landscape')===0;if(typeof window.orientation==='number')return Math.abs(window.orientation)===90;return matchMedia('(orientation: landscape)').matches;}
   function set(c){if(c!==cur){cur=c;m.setAttribute('content',c);}}
+  // 휴대폰은 처음 열 때 한 번만 '너비 1280'으로 정하고 다시 바꾸지 않아요.
+  // 삼성 인터넷은 연 뒤에 바꾼 너비 설정을 무시해서(TJ 12-26 진단: 1280으로 바꿔도 798로 그려짐), 세로로 열고 돌리면 좁은 배치가 나왔어요.
+  // 너비가 늘 1280이면 돌릴 때 브라우저가 배율만 바꿔 화면에 맞춰요. (아이폰은 입력칸 자동 확대를 막으려고 배율만 따라 바꿔요)
+  var phone=isPhone();
+  if(phone) set('width='+W+', viewport-fit=cover');
   function apply(){
     // 태블릿(TJ 12-23): 세로는 쓰지 않고 '가로로 돌려 주세요' 안내만, 가로는 PC와 같은 배치 그대로
-    if(!isPhone()){de.classList.remove('phone-land','phone-port');de.classList.toggle('tab-port',matchMedia('(pointer:coarse)').matches&&!isLand());set(base);return;}
+    if(!phone){de.classList.remove('phone-land','phone-port');de.classList.toggle('tab-port',matchMedia('(pointer:coarse)').matches&&!isLand());return;}
     de.classList.remove('tab-port');
     var land=isLand();de.classList.toggle('phone-land',land);de.classList.toggle('phone-port',!land);
-    if(!land){set(base);return;}
-    // 가로: 1280 너비로 그려요. 주소창 때문에 높이가 520보다 낮으면 너비를 조금 더 넓혀 PC 배치가 유지되게 해요.
-    var w=W;if(cur.indexOf('width='+W)===0||/^width=\d+/.test(cur)){var cw=parseInt(cur.slice(6),10)||W,h=window.innerHeight;if(h>0&&h<MIN_H)w=Math.min(1700,Math.ceil(cw*MIN_H/h));else w=cw;}
-    var s=(Math.max(screen.width,screen.height)/w).toFixed(3);
-    set('width='+w+', initial-scale='+s+', viewport-fit=cover'+(de.classList.contains('ios')?', maximum-scale='+s:''));
+    if(ios){var s=((land?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height))/W).toFixed(3);set('width='+W+', initial-scale='+s+', maximum-scale='+s+', viewport-fit=cover');}
+    // 세로 안내 글자는 1280 너비에서 작아지니 화면 배율만큼 키워요
+    var vv=window.visualViewport,sc=vv&&vv.scale>0&&vv.scale<1?vv.scale:Math.min(screen.width,screen.height)/W;
+    de.style.setProperty('--gz',land?'1':String(Math.max(1,Math.min(5,1/sc)).toFixed(3)));
   }
-  window.__vtOrient=apply;apply();
+  var _apply=apply;apply=function(){_apply();log('apply');};
+  window.__vtOrient=apply;window.__vtPhoneInfo=function(){return{touch:isTouch(),mobileUA:mobileUA(),phone:isPhone(),locked:phone,land:isLand()};};apply();
   var t=0;function later(){clearTimeout(t);t=setTimeout(apply,150);}
   addEventListener('orientationchange',later);addEventListener('resize',later);
+  if(window.visualViewport)visualViewport.addEventListener('resize',later);
   if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',later);
 }catch(e){}})();</script>
 <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
@@ -38,6 +46,7 @@
   html.phone-land #simStage .court-wrap{ align-self:stretch !important; display:flex; justify-content:center; align-items:center; }
   html.phone-land #simStage svg#court{ width:auto !important; height:100% !important; max-width:100%; }
   #rotateGate{ display:none; }
+  html.phone-port #rotateGate > *, html.phone-port #vtDiag{ zoom:var(--gz,1); } /* 휴대폰은 늘 1280 너비라 세로 안내·진단 글자를 화면 배율만큼 키워요 */
   html.phone-port #rotateGate, html.tab-port #rotateGate{ display:flex; position:fixed; inset:0; z-index:2147483600; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:max(24px,env(safe-area-inset-top)) 28px max(24px,env(safe-area-inset-bottom)); background:#1D2747; color:#FFFDF8; text-align:center; font-family:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif; }
   html.phone-port, html.phone-port body, html.tab-port, html.tab-port body{ overflow:hidden !important; height:100%; }
   #rotateGate svg{ width:112px; height:112px; }
@@ -18194,6 +18203,38 @@ window.BackGuard=function(o){
 <script>
 // 인터넷이 끊겨도 다시 열 수 있게 화면 파일을 기기에 보관해요(sw.js, 늘 인터넷에서 먼저 받아요)
 if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){ addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
+</script>
+<!-- 진단 화면(주소 뒤 ?diag=1 일 때만): 휴대폰에서 화면이 PC와 다르게 보일 때 캡처 한 장으로 원인을 알 수 있게 기기 값을 보여 줘요(TJ 12-26) -->
+<script>
+(function(){
+  if(!/[?&#]diag=1/.test(location.search+location.hash)) return;
+  const box=document.createElement('div'); box.id='vtDiag';
+  box.style.cssText='position:fixed;left:8px;top:8px;z-index:2147483647;max-width:min(96vw,760px);max-height:92vh;overflow:auto;padding:10px 12px;background:rgba(10,16,32,.92);color:#fff;font:600 13px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;border-radius:4px;pointer-events:auto';
+  const mq=q=>matchMedia(q).matches?'O':'X';
+  const draw=()=>{
+    const m=document.querySelector('meta[name=viewport]'), vv=window.visualViewport, pi=window.__vtPhoneInfo?window.__vtPhoneInfo():{}, ua=navigator.userAgentData;
+    const lines=[
+      '진단 화면 · 코드 '+(window.__vtBuild||'?')+' · '+new Date().toLocaleTimeString(),
+      '화면 screen '+screen.width+'×'+screen.height+' · 배율 DPR '+devicePixelRatio+' → 실제 픽셀 '+Math.round(screen.width*devicePixelRatio)+'×'+Math.round(screen.height*devicePixelRatio),
+      '그린 너비 inner '+innerWidth+'×'+innerHeight+' · 문서 '+document.documentElement.clientWidth+' · 보이는 영역 '+(vv?Math.round(vv.width)+'×'+Math.round(vv.height)+' 확대 '+vv.scale.toFixed(3):'-'),
+      '방향 '+((screen.orientation&&screen.orientation.type)||'-')+' · 전체 화면 '+(document.fullscreenElement||document.webkitFullscreenElement?'예':'아니오'),
+      '포인터 coarse '+mq('(pointer:coarse)')+' fine '+mq('(pointer:fine)')+' · any-coarse '+mq('(any-pointer:coarse)')+' · hover '+mq('(hover:hover)')+' · 터치점 '+(navigator.maxTouchPoints||0),
+      '휴대폰 표시 '+(ua?String(ua.mobile):'-')+' · 판정 터치 '+pi.touch+' 휴대폰UA '+pi.mobileUA+' → 휴대폰 '+pi.phone+' 가로 '+pi.land+' · 처음 정함 '+pi.locked,
+      '뷰포트 '+(m?m.content:'없음'),
+      'html 꼬리표 "'+document.documentElement.className+'"',
+      '글자 크기 '+getComputedStyle(document.documentElement).fontSize+' · 서비스워커 '+(navigator.serviceWorker&&navigator.serviceWorker.controller?'켜짐':'없음'),
+      'UA '+navigator.userAgent,
+      '— 기록(최근) —'
+    ].concat((window.__vtLog||[]).slice(-8).map(e=>e.t+'ms '+e.why+' · '+e.iw+'×'+e.ih+' · '+e.meta.replace(', viewport-fit=cover','')+' · '+e.cls));
+    box.textContent=lines.join('\n');
+  };
+  const close=document.createElement('button'); close.textContent='닫기'; close.style.cssText='float:right;margin:0 0 6px 8px;min-height:36px;padding:0 12px;border:0;border-radius:4px;background:#E2622B;color:#fff;font:inherit';
+  close.onclick=()=>box.remove();
+  const start=()=>{ document.body.appendChild(box); const t=document.createElement('div'); box.before(t); t.remove(); draw(); box.prepend(close); };
+  const redraw=()=>{ if(!box.isConnected) return; draw(); box.prepend(close); };
+  if(document.readyState==='loading') addEventListener('DOMContentLoaded',start); else start();
+  addEventListener('resize',()=>setTimeout(redraw,500)); document.addEventListener('fullscreenchange',()=>setTimeout(redraw,600)); setInterval(redraw,2000);
+})();
 </script>
 </body>
 </html>
