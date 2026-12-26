@@ -291,6 +291,53 @@
     #cardCombo .combo-actions{ margin-top:8px; }
     #customPanel .fgroup{ padding:10px 12px; margin-top:0; }
     #customPanel .field-note{ font-size:12px; line-height:1.45; }
+    /* 한 화면(TJ 12-26 "포지션·상황별 대형이 스크롤 없이 스마트폰·태블릿 한 화면에"): 긴 설명은 ⓘ 참고 창으로 옮기고, 이름표를 단추 줄 왼쪽에 붙이고, 칸 높이를 한 단계 줄여요(PC도 같은 구조) */
+    #cardPositions .pos-lead, #comboAtkBanner .atk-banner-note, #customPanel #viaNote{ display:none !important; }
+    #cardPositions > h2{ display:flex; align-items:center; }
+    #comboAtkBanner{ display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; column-gap:10px; }
+    #comboAtkBanner > .combo-head{ margin:0 !important; display:flex; align-items:center; white-space:nowrap; }
+    #comboAtkBanner > .combo-chips{ grid-column:1 / -1; }
+    #comboAtkBanner .atk-pick-wrap{ min-height:40px; }
+    #simColumn[data-simsub="proc"] #customPanel > .fgroup:first-child{ display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; column-gap:10px; row-gap:6px; }
+    #simColumn[data-simsub="proc"] #customPanel > .fgroup:first-child > *{ grid-column:1 / -1; }
+    #simColumn[data-simsub="proc"] #customPanel > .fgroup:first-child > .field-label{ grid-column:1; margin:0 !important; white-space:nowrap; }
+    #simColumn[data-simsub="proc"] #customPanel > .fgroup:first-child > .seg{ grid-column:2; margin:0; }
+    #simColumn[data-simsub="proc"] #customPanel > .fgroup:first-child > #simBallBar{ margin:0; }
+    #simColumn[data-simsub="proc"] #customPanel > .fgroup:first-child > .fgroup-head{ margin-bottom:0; }
+    #simColumn[data-simsub="proc"] #customPanel .seg button{ min-height:38px; padding-top:4px; padding-bottom:4px; }
+    #simColumn[data-simsub="proc"] #atkWhoBox .field-label{ display:flex; align-items:center; }
+    #simColumn[data-simsub="proc"] #atkWhoPick{ display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:8px; align-items:center; }
+    #simColumn[data-simsub="proc"] #atkWhoPick > *{ grid-column:1 / -1; }
+    #simColumn[data-simsub="proc"] #atkWhoPick > .via-label{ grid-column:1; margin:6px 0 0 !important; white-space:nowrap; }
+    #simColumn[data-simsub="proc"] #atkWhoPick > .btn-row{ grid-column:2; margin:6px 0 0 !important; }
+    #simColumn[data-simsub="proc"] #atkWhoPick > .btn-row{ min-width:0; }
+    #simColumn[data-simsub="proc"] #atkWhoPick > .btn-row .btn{ width:100%; min-width:0; padding-left:6px; padding-right:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    #simPanel{ gap:6px; }
+    #simSide .sim-tabs{ margin-bottom:4px; }
+    .sim-subtabs{ margin:0 0 4px; }
+    .sim-subtabs button{ min-height:36px; }
+    #simPanel > #simSide > .card, #simPanel > #sideLeft > .card, #simPanel > #cardPositions, #simPanel > #cardPresets{ padding:8px 12px; }
+    #cardCombo .combo-step#comboAtkBanner{ margin-top:0; padding:6px 10px; }
+    #customPanel .fgroup{ padding:8px 10px; }
+    #simColumn[data-simsub="proc"] #customPanel > .fgroup:first-child > .fgroup-head{ padding-bottom:6px; }
+    /* 휴대폰 가로는 화면이 더 낮아서: 세부 탭을 위 탭 줄 오른쪽에 붙이고(흐름 안내 글은 숨김), 공격 동작 제목 줄을 빼요 */
+    html.phone-land #simPanel{ display:grid; grid-template-columns:max-content minmax(0,1fr); align-content:start; column-gap:8px; }
+    html.phone-land #simPanel > *, html.phone-land #simSide > *{ grid-column:1 / -1; }
+    html.phone-land #simSide > #simTabs{ grid-column:1; margin-bottom:0; }
+    html.phone-land #simSide > #simSubTabs{ grid-column:2; margin:0; align-self:center; flex-wrap:nowrap; min-width:0; }
+    html.phone-land #simSubTabs .sub-guide{ display:none; }
+    html.phone-land #simSubTabs button{ padding:0 10px; white-space:nowrap; }
+    html.phone-land #simColumn[data-simsub="proc"] #customPanel > .fgroup:first-child > .fgroup-head{ display:none; }
+    /* 보관함·공유 > 보관함(TJ 12-26 "보관함·공유 탭도 한 화면에"): 폴더 고르기와 검색을 한 줄로, 저장 목록이 남은 높이만큼 채우고 목록 안에서만 넘겨 봐요 */
+    #simColumn[data-simsub="vault"] #grpPresetLoad{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:6px; align-content:start; }
+    #simColumn[data-simsub="vault"] #grpPresetLoad > *{ grid-column:1 / -1; }
+    #simColumn[data-simsub="vault"] #grpPresetLoad > .vault-folder-row{ grid-column:1; }
+    #simColumn[data-simsub="vault"] #grpPresetLoad > #vaultSearch{ grid-column:2; margin-top:0 !important; min-height:0; }
+    #simColumn[data-simsub="vault"] #simPanel > #cardPresets{ flex:1 1 0; min-height:0; display:flex; flex-direction:column; }
+    #simColumn[data-simsub="vault"] #cardPresets > #grpPresetLoad{ flex:1 1 0; min-height:0; grid-template-rows:auto auto minmax(0,1fr) auto; }
+    #simColumn[data-simsub="vault"] #vaultList{ max-height:none; min-height:72px; align-content:start; }
+    html.phone-land #simColumn[data-simsub="vault"] #simPanel{ grid-template-rows:auto minmax(0,1fr); }
+    #simColumn[data-simsub="proc"] #atkWhoBox #btnViaToggle, #simColumn[data-simsub="proc"] #atkWhoBox #btnAtkClearFakes{ min-height:38px; padding-top:4px; padding-bottom:4px; }
     /* 재생 카드를 코트 양옆 빈칸으로(TJ 12-21 B안): 왼쪽 = ▶·⟲, 오른쪽 = 편집 단추. 코트를 가리지 않고 코트가 더 커져요 */
     /* TJ 12-21: ▶·⟲도 오른쪽 칸 '끔' 위로 옮겨 왼쪽 칸을 없애고 코트를 키워요. 도착 위치 아래 '공 착지·적용'은 공격 과정 탭에서만 */
     /* TJ 12-22: PC는 코트를 가로로 눕히고(우리 팀 오른쪽), 코트 바로 위 한 줄에 ▶·⟲·편집(끔·시작 위치·도착 위치)·공 착지·적용 단추를 모아요.
@@ -4500,7 +4547,7 @@
 
         <div id="attackCustomControls">
         <div class="combo-step atk-banner" id="comboAtkBanner" data-step="2">
-          <div class="combo-head"><span class="combo-k">3</span>공격 상황<b class="combo-pick" id="comboAtkPick" hidden></b></div>
+          <div class="combo-head"><span class="combo-k">3</span>공격 상황<b class="combo-pick" id="comboAtkPick" hidden></b><button type="button" class="ref-btn" data-ref-title="공격 상황 고르기" aria-haspopup="dialog" aria-expanded="false" aria-label="공격 상황 고르기 참고사항">ⓘ 참고</button><template class="ref-tpl"><p>목록에서 <b>상대팀 공격</b>(서브 포함)이나 <b>우리팀 공격</b>을 골라요. 고르면 바로 재생되고(상대 공격은 지금 고른 리시브·블로킹 대형으로), 아래 공격 설정도 그 팀에 맞춰 바뀌어요.</p></template></div>
           <div class="atk-pick-wrap"><span class="atk-pick-cap">고치는 공격</span><span class="atk-team-tag" id="comboAtkTeam"></span><span class="atk-pick-val" id="comboAtkVal"></span><span class="atk-pick-arrow" aria-hidden="true">▾</span><select id="comboAtkSelect" aria-label="공격 상황 고르기(우리팀·상대팀)"></select></div>
           <div class="field-note atk-banner-note" style="margin:6px 0 0;">목록에서 <b>상대팀 공격</b>(서브 포함)이나 <b>우리팀 공격</b>을 골라요. 고르면 바로 재생되고(상대 공격은 지금 고른 리시브·블로킹 대형으로), 아래 공격 설정도 그 팀에 맞춰 바뀌어요.</div>
           <div class="combo-chips" id="comboAtkChips" hidden></div>
@@ -4516,7 +4563,7 @@
           <label class="field-label" style="margin-top:10px;">공격하는 선수 <span class="atk-team-tag" data-team-tag></span></label>
           <div class="field-note" style="margin-top:0; margin-bottom:6px;">누가 때릴지 골라요. 우리 공격·상대 공격 모두 바꿀 수 있어요(뒤쪽 수비수는 공격 목록에 없어요). <b>백A</b>는 속공수(A)가 백A 자리에서 때려요. 상대 공격 종류는 맨 위 <b>상대 공격</b> 띠에서 골라요.</div>
           <div class="chip-pick" id="atkWhoChips"></div>
-          <label class="field-label" style="margin-top:10px;">돌아 들어가는 길(경유점)</label>
+          <label class="field-label via-label" style="margin-top:10px;">경유점<button type="button" class="ref-btn" data-ref-title="돌아 들어가는 길(경유점)" aria-haspopup="dialog" aria-expanded="false" aria-label="돌아 들어가는 길(경유점) 참고사항">ⓘ 참고</button><template class="ref-tpl"><p>경유점을 넣으면 코트에 노란 ◆가 생겨요. ◆를 끌어 옮기면 공격수가 그 자리를 거쳐 공격 위치로 들어가요(예: 앞차가 백A 뒤로 돌아 들어가기).</p></template></label>
           <div class="btn-row" style="margin:0;"><button class="btn" id="btnViaToggle" type="button">↪️ 경유점 넣기</button></div>
           <div class="field-note" id="viaNote" style="margin-top:4px;">경유점을 넣으면 코트에 노란 ◆가 생겨요. ◆를 끌어 옮기면 공격수가 그 자리를 거쳐 공격 위치로 들어가요(예: 앞차가 백A 뒤로 돌아 들어가기).</div>
           </div>
@@ -4643,8 +4690,8 @@
 </div>
 </div>
     <div class="card" id="cardPositions">
-      <h2>포지션 배정</h2>
-      <div class="field-note" style="margin-top:0; margin-bottom:10px;">공격수·세터·리시브 배정과 움직임이 지정한 포지션에 맞게 반영돼요. 레프트백·센터백·라이트백은 리베로 역할이라 블로킹에 가담하지 않아요.<br>코트 도트에는 여기서 고른 <b>포지션 이름</b>이 짧게 보여요(레프트·세터·라이트·A·백A·앞차·백차·레백·센백·라백). 포지션 아래 칸에 <b>이름</b>을 적으면 그 선수 도트에는 이름이 보여요.</div>
+      <h2>포지션 배정<button type="button" class="ref-btn" data-ref-title="포지션 배정" aria-haspopup="dialog" aria-expanded="false" aria-label="포지션 배정 참고사항">ⓘ 참고</button><template class="ref-tpl"><p>공격수·세터·리시브 배정과 움직임이 지정한 포지션에 맞게 반영돼요. 레프트백·센터백·라이트백은 리베로 역할이라 블로킹에 가담하지 않아요.<br>코트 도트에는 여기서 고른 <b>포지션 이름</b>이 짧게 보여요(레프트·세터·라이트·A·백A·앞차·백차·레백·센백·라백). 포지션 아래 칸에 <b>이름</b>을 적으면 그 선수 도트에는 이름이 보여요.</p></template></h2>
+      <div class="field-note pos-lead" style="margin-top:0; margin-bottom:10px;">공격수·세터·리시브 배정과 움직임이 지정한 포지션에 맞게 반영돼요. 레프트백·센터백·라이트백은 리베로 역할이라 블로킹에 가담하지 않아요.<br>코트 도트에는 여기서 고른 <b>포지션 이름</b>이 짧게 보여요(레프트·세터·라이트·A·백A·앞차·백차·레백·센백·라백). 포지션 아래 칸에 <b>이름</b>을 적으면 그 선수 도트에는 이름이 보여요.</div>
       <div class="pos-cols">
         <div>
           <div class="pos-team-label"><span class="dot" style="background:var(--own);"></span>아군</div>
@@ -8947,9 +8994,10 @@
     const top = document.querySelector('#simColumn > .sim-top'); if(!top) return;
     const fit = () => {
       if(!simWide()){ top.style.removeProperty('--sim-h'); return; }
-      const r = top.getBoundingClientRect(), y = r.top + scrollY;
+      const k = window.__vtK ? window.__vtK() : 1; // 휴대폰 '맞춰 그리기' 중에는 화면 위치가 줄인 크기라 1280 기준으로 바꿔요
+      const r = top.getBoundingClientRect(), y = (r.top + scrollY) / k;
       const host = document.getElementById('desktopSplit') || document.getElementById('mainAppCol');
-      const below = host ? Math.max(0, host.getBoundingClientRect().bottom - r.bottom) : 24; // 코트 칸 아래 여백(카드 바깥 여백)만큼 빼서 페이지가 내려가지 않게
+      const below = host ? Math.max(0, host.getBoundingClientRect().bottom - r.bottom) / k : 24; // 코트 칸 아래 여백(카드 바깥 여백)만큼 빼서 페이지가 내려가지 않게
       top.style.setProperty('--sim-h', Math.max(document.documentElement.classList.contains('phone-land') ? 280 : 520, innerHeight - y - below - 2) + 'px');
     };
     addEventListener('resize', fit); fit();
