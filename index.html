@@ -9,7 +9,10 @@
 <script>(function(){try{
   var de=document.documentElement,m=document.querySelector('meta[name="viewport"]');if(!m||!window.matchMedia)return;
   var base=m.getAttribute('content'),W=1280,MIN_H=520,cur='';
-  function isPhone(){return matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600;}
+  // 터치 화면인지: S펜·마우스가 붙은 갤럭시 등은 (pointer:coarse)가 거짓으로 나와서(TJ 12-26 실제 기기) 손가락 터치 가능 여부·휴대폰 표시로도 봐요
+  function isTouch(){return matchMedia('(pointer:coarse)').matches||matchMedia('(any-pointer:coarse)').matches||(navigator.maxTouchPoints||0)>0;}
+  function mobileUA(){var d=navigator.userAgentData;if(d&&typeof d.mobile==='boolean'&&d.mobile)return true;return /Android.+Mobile|iPhone|iPod/.test(navigator.userAgent);}
+  function isPhone(){return Math.min(screen.width,screen.height)<600&&(isTouch()||mobileUA());}
   function isLand(){var o=screen.orientation&&screen.orientation.type;if(o)return o.indexOf('landscape')===0;if(typeof window.orientation==='number')return Math.abs(window.orientation)===90;return matchMedia('(orientation: landscape)').matches;}
   function set(c){if(c!==cur){cur=c;m.setAttribute('content',c);}}
   function apply(){
@@ -13252,7 +13255,7 @@
   let tossKbdTeam = 'our';
   // PC 브라우저(마우스·키보드)는 키보드 배치·단축키를 써요. 휴대폰 가로도 PC와 같은 판 하나(키 글자만 숨김, TJ 12-23). 태블릿 터치는 양 팀 칸 그대로예요.
   const kbdMQ = window.matchMedia ? window.matchMedia('(hover:hover) and (pointer:fine)') : null;
-  const syncKbdToss = () => { const pl = document.documentElement.classList.contains('phone-land'); document.body.classList.toggle('kbd-toss', !!(kbdMQ && kbdMQ.matches) || pl); document.body.classList.toggle('kbd-touch', pl && !(kbdMQ && kbdMQ.matches)); };
+  const syncKbdToss = () => { const pl = document.documentElement.classList.contains('phone-land'); document.body.classList.toggle('kbd-toss', !!(kbdMQ && kbdMQ.matches) || pl); document.body.classList.toggle('kbd-touch', pl); };
   syncKbdToss(); window.addEventListener('resize', ()=>{ const was = document.body.classList.contains('kbd-toss'); syncKbdToss(); if(was!==document.body.classList.contains('kbd-toss')) renderTossUI(); }); if(kbdMQ){ if(kbdMQ.addEventListener) kbdMQ.addEventListener('change', syncKbdToss); else if(kbdMQ.addListener) kbdMQ.addListener(syncKbdToss); }
   function addToss(team, to){
     if(readOnlyFolderView) return;
