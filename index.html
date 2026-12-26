@@ -8,7 +8,9 @@
 <!-- 휴대폰(짧은 변 600px 미만 터치 화면): 세로로 들면 '가로로 돌려 주세요' 안내만, 가로로 들면 PC 너비(1280)로 그려서 PC와 같은 배치로 보여요. 태블릿(터치)도 세로면 같은 안내만, 가로면 PC 배치 그대로예요. PC는 그대로예요. -->
 <script>(function(){try{
   var de=document.documentElement,m=document.querySelector('meta[name="viewport"]');if(!m||!window.matchMedia)return;
-  var base=m.getAttribute('content'),W=1280,MIN_H=520,cur='';
+  var base=m.getAttribute('content'),W=1280,MIN_H=520,cur='',zf=1,zTry=0,LOG=window.__vtLog=[];
+  window.__vtBuild='2026-12-26b';
+  function log(why){try{LOG.push({t:Math.round(performance.now()),why:why,cls:de.className,meta:cur,iw:innerWidth,ih:innerHeight});if(LOG.length>12)LOG.shift();}catch(e){}}
   // 터치 화면인지: S펜·마우스가 붙은 갤럭시 등은 (pointer:coarse)가 거짓으로 나와서(TJ 12-26 실제 기기) 손가락 터치 가능 여부·휴대폰 표시로도 봐요
   function isTouch(){return matchMedia('(pointer:coarse)').matches||matchMedia('(any-pointer:coarse)').matches||(navigator.maxTouchPoints||0)>0;}
   function mobileUA(){var d=navigator.userAgentData;if(d&&typeof d.mobile==='boolean'&&d.mobile)return true;return /Android.+Mobile|iPhone|iPod/.test(navigator.userAgent);}
@@ -24,9 +26,15 @@
     // 가로: 1280 너비로 그려요. 주소창 때문에 높이가 520보다 낮으면 너비를 조금 더 넓혀 PC 배치가 유지되게 해요.
     var w=W;if(cur.indexOf('width='+W)===0||/^width=\d+/.test(cur)){var cw=parseInt(cur.slice(6),10)||W,h=window.innerHeight;if(h>0&&h<MIN_H)w=Math.min(1700,Math.ceil(cw*MIN_H/h));else w=cw;}
     var s=(Math.max(screen.width,screen.height)/w).toFixed(3);
-    set('width='+w+', initial-scale='+s+', viewport-fit=cover'+(de.classList.contains('ios')?', maximum-scale='+s:''));
+    if(zf>1){w=Math.min(3200,Math.ceil(W*zf));set('width='+w+', viewport-fit=cover');} // 고친 너비: 배율은 브라우저가 화면에 맞춰요
+    else set('width='+w+', initial-scale='+s+', viewport-fit=cover'+(de.classList.contains('ios')?', maximum-scale='+s:''));
+    // 확인: 설정한 너비보다 실제 그려진 너비가 좁으면(휴대폰 '글자·화면 크기'·페이지 확대 설정 등) 그만큼 더 넓혀 다시 맞춰요
+    // (한 번만: 브라우저가 너비 설정을 아예 무시하면 더 넓혀도 소용없어서 멈춰요. 진단 화면 기록에 남아요)
+    clearTimeout(chk);chk=setTimeout(function(){var iw=innerWidth,r=W/iw;if(de.classList.contains('phone-land')&&iw>0&&r>1.03&&r<2.2&&zTry<1){zTry++;zf=r;log('넓혀 다시 맞춤 x'+zf.toFixed(2));apply();}else if(de.classList.contains('phone-land')&&r>1.03)log('아직 좁음 '+iw);},400);
   }
-  window.__vtOrient=apply;apply();
+  var chk=0;
+  var _apply=apply;apply=function(){_apply();log('apply');};
+  window.__vtOrient=apply;window.__vtPhoneInfo=function(){return{touch:isTouch(),mobileUA:mobileUA(),phone:isPhone(),land:isLand(),zf:zf,zTry:zTry};};apply();
   var t=0;function later(){clearTimeout(t);t=setTimeout(apply,150);}
   addEventListener('orientationchange',later);addEventListener('resize',later);
   if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',later);
@@ -18194,6 +18202,38 @@ window.BackGuard=function(o){
 <script>
 // 인터넷이 끊겨도 다시 열 수 있게 화면 파일을 기기에 보관해요(sw.js, 늘 인터넷에서 먼저 받아요)
 if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){ addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
+</script>
+<!-- 진단 화면(주소 뒤 ?diag=1 일 때만): 휴대폰에서 화면이 PC와 다르게 보일 때 캡처 한 장으로 원인을 알 수 있게 기기 값을 보여 줘요(TJ 12-26) -->
+<script>
+(function(){
+  if(!/[?&#]diag=1/.test(location.search+location.hash)) return;
+  const box=document.createElement('div'); box.id='vtDiag';
+  box.style.cssText='position:fixed;left:8px;top:8px;z-index:2147483647;max-width:min(96vw,760px);max-height:92vh;overflow:auto;padding:10px 12px;background:rgba(10,16,32,.92);color:#fff;font:600 13px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;border-radius:4px;pointer-events:auto';
+  const mq=q=>matchMedia(q).matches?'O':'X';
+  const draw=()=>{
+    const m=document.querySelector('meta[name=viewport]'), vv=window.visualViewport, pi=window.__vtPhoneInfo?window.__vtPhoneInfo():{}, ua=navigator.userAgentData;
+    const lines=[
+      '진단 화면 · 코드 '+(window.__vtBuild||'?')+' · '+new Date().toLocaleTimeString(),
+      '화면 screen '+screen.width+'×'+screen.height+' · 배율 DPR '+devicePixelRatio+' → 실제 픽셀 '+Math.round(screen.width*devicePixelRatio)+'×'+Math.round(screen.height*devicePixelRatio),
+      '그린 너비 inner '+innerWidth+'×'+innerHeight+' · 문서 '+document.documentElement.clientWidth+' · 보이는 영역 '+(vv?Math.round(vv.width)+'×'+Math.round(vv.height)+' 확대 '+vv.scale.toFixed(3):'-'),
+      '방향 '+((screen.orientation&&screen.orientation.type)||'-')+' · 전체 화면 '+(document.fullscreenElement||document.webkitFullscreenElement?'예':'아니오'),
+      '포인터 coarse '+mq('(pointer:coarse)')+' fine '+mq('(pointer:fine)')+' · any-coarse '+mq('(any-pointer:coarse)')+' · hover '+mq('(hover:hover)')+' · 터치점 '+(navigator.maxTouchPoints||0),
+      '휴대폰 표시 '+(ua?String(ua.mobile):'-')+' · 판정 터치 '+pi.touch+' 휴대폰UA '+pi.mobileUA+' → 휴대폰 '+pi.phone+' 가로 '+pi.land+' · 넓힘 '+(pi.zf||1).toFixed(2)+' ('+(pi.zTry||0)+'번)',
+      '뷰포트 '+(m?m.content:'없음'),
+      'html 꼬리표 "'+document.documentElement.className+'"',
+      '글자 크기 '+getComputedStyle(document.documentElement).fontSize+' · 서비스워커 '+(navigator.serviceWorker&&navigator.serviceWorker.controller?'켜짐':'없음'),
+      'UA '+navigator.userAgent,
+      '— 기록(최근) —'
+    ].concat((window.__vtLog||[]).slice(-8).map(e=>e.t+'ms '+e.why+' · '+e.iw+'×'+e.ih+' · '+e.meta.replace(', viewport-fit=cover','')+' · '+e.cls));
+    box.textContent=lines.join('\n');
+  };
+  const close=document.createElement('button'); close.textContent='닫기'; close.style.cssText='float:right;margin:0 0 6px 8px;min-height:36px;padding:0 12px;border:0;border-radius:4px;background:#E2622B;color:#fff;font:inherit';
+  close.onclick=()=>box.remove();
+  const start=()=>{ document.body.appendChild(box); const t=document.createElement('div'); box.before(t); t.remove(); draw(); box.prepend(close); };
+  const redraw=()=>{ if(!box.isConnected) return; draw(); box.prepend(close); };
+  if(document.readyState==='loading') addEventListener('DOMContentLoaded',start); else start();
+  addEventListener('resize',()=>setTimeout(redraw,500)); document.addEventListener('fullscreenchange',()=>setTimeout(redraw,600)); setInterval(redraw,2000);
+})();
 </script>
 </body>
 </html>
