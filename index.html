@@ -9,19 +9,41 @@
 <script>(function(){try{
   var de=document.documentElement,m=document.querySelector('meta[name="viewport"]');if(!m||!window.matchMedia)return;
   var base=m.getAttribute('content'),W=1280,cur='',LOG=window.__vtLog=[],ios=de.classList.contains('ios');
-  window.__vtBuild='2026-12-26c';
-  function log(why){try{LOG.push({t:Math.round(performance.now()),why:why,cls:de.className,meta:cur,iw:innerWidth,ih:innerHeight});if(LOG.length>12)LOG.shift();}catch(e){}}
+  window.__vtBuild='2026-12-26d';
+  function log(why){try{LOG.push({t:Math.round(performance.now()),why:why,cls:de.className,meta:cur,iw:window.__vtFit?window.__vtFit.rw():innerWidth,ih:window.__vtFit?window.__vtFit.rh():innerHeight,fit:window.__vtFit&&window.__vtFit.on?window.__vtFit.z.toFixed(3):''});if(LOG.length>12)LOG.shift();}catch(e){}}
   // 터치 화면인지: (pointer:coarse)만 보지 않고 터치 가능 여부·휴대폰 표시로도 봐요
   function isTouch(){return matchMedia('(pointer:coarse)').matches||matchMedia('(any-pointer:coarse)').matches||(navigator.maxTouchPoints||0)>0;}
   function mobileUA(){var d=navigator.userAgentData;if(d&&typeof d.mobile==='boolean'&&d.mobile)return true;return /Android.+Mobile|iPhone|iPod/.test(navigator.userAgent);}
   function isPhone(){return Math.min(screen.width,screen.height)<600&&(isTouch()||mobileUA());}
-  function isLand(){var o=screen.orientation&&screen.orientation.type;if(o)return o.indexOf('landscape')===0;if(typeof window.orientation==='number')return Math.abs(window.orientation)===90;return matchMedia('(orientation: landscape)').matches;}
+  function isLand(){var o=screen.orientation&&screen.orientation.type;if(o)return o.indexOf('landscape')===0;if(typeof window.orientation==='number')return Math.abs(window.orientation)===90;return (window.__vtFit?window.__vtFit.rw()>=window.__vtFit.rh():matchMedia('(orientation: landscape)').matches);}
   function set(c){if(c!==cur){cur=c;m.setAttribute('content',c);}}
   // 휴대폰은 처음 열 때 한 번만 '너비 1280'으로 정하고 다시 바꾸지 않아요.
   // 삼성 인터넷은 연 뒤에 바꾼 너비 설정을 무시해서(TJ 12-26 진단: 1280으로 바꿔도 798로 그려짐), 세로로 열고 돌리면 좁은 배치가 나왔어요.
   // 너비가 늘 1280이면 돌릴 때 브라우저가 배율만 바꿔 화면에 맞춰요. (아이폰은 입력칸 자동 확대를 막으려고 배율만 따라 바꿔요)
   var phone=isPhone();
   if(phone) set('width='+W+', viewport-fit=cover');
+  // 그래도 가로에서 1280을 무시하는 브라우저(TJ 12-26 진단: 삼성 인터넷 31은 세로는 1280, 가로로 돌리면 798)를 위한 '맞춰 그리기':
+  // 화면 전체를 1280 너비로 배치한 뒤 화면 폭에 맞게 줄여요(아래 맞춰 그리기 스크립트가 켜요). 켜져 있을 때 화면 크기를 묻는 코드는 1280 기준 값을 받아요.
+  var FIT=window.__vtFit={on:false,z:1,w:0,h:0,fire:[]},realMM=window.matchMedia.bind(window);
+  var dIW=Object.getOwnPropertyDescriptor(window,'innerWidth'),dIH=Object.getOwnPropertyDescriptor(window,'innerHeight');
+  FIT.rw=function(){return dIW&&dIW.get?dIW.get.call(window):window.innerWidth;};FIT.rh=function(){return dIH&&dIH.get?dIH.get.call(window):window.innerHeight;};
+  FIT.evalMQ=function(q,w,h){return String(q).split(',').some(function(part){part=part.trim().toLowerCase();var neg=/^not\s/.test(part);if(neg)part=part.slice(4);
+    var ok=part.split(/\s+and\s+/).every(function(f){f=f.trim();if(!f||f==='all'||f==='screen'||f==='only screen')return true;
+      var mm=f.match(/^\(\s*(min-|max-)?(width|height)\s*:\s*([\d.]+)px\s*\)$/);if(mm){var v=mm[2]==='width'?w:h,n=+mm[3];return mm[1]==='min-'?v>=n:mm[1]==='max-'?v<=n:v===n;}
+      var o=f.match(/^\(\s*orientation\s*:\s*(\w+)\s*\)$/);if(o)return(o[1]==='landscape')===(w>=h);
+      return realMM(f).matches;});return neg?!ok:ok;});};
+  // 맞춰 그리는 동안 화면 위치(getBoundingClientRect·scrollX)는 줄인 크기라서, 떠 있는 창 자리를 정할 때 이 값으로 나눠요
+  window.__vtK=function(){return FIT.on?FIT.z:1;};
+  if(phone){
+    if(dIW&&dIW.get&&dIW.configurable)Object.defineProperty(window,'innerWidth',{configurable:true,enumerable:true,get:function(){return FIT.on?FIT.w:FIT.rw();},set:function(){}});
+    if(dIH&&dIH.get&&dIH.configurable)Object.defineProperty(window,'innerHeight',{configurable:true,enumerable:true,get:function(){return FIT.on?FIT.h:FIT.rh();},set:function(){}});
+    window.matchMedia=function(q){var r=realMM(q);if(!/width|height|orientation/.test(q))return r;var L=[],o={media:r.media,onchange:null,
+      get matches(){return FIT.on?FIT.evalMQ(r.media,FIT.w,FIT.h):r.matches;},
+      addEventListener:function(t,f){if(t==='change'&&f)L.push(f);},removeEventListener:function(t,f){var i=L.indexOf(f);if(i>=0)L.splice(i,1);},
+      addListener:function(f){if(f)L.push(f);},removeListener:function(f){var i=L.indexOf(f);if(i>=0)L.splice(i,1);},dispatchEvent:function(){return true;}};
+      var last=o.matches;function fire(){var now=o.matches;if(now===last)return;last=now;var ev={matches:now,media:o.media};L.slice().forEach(function(f){try{f.call(o,ev);}catch(e){}});if(typeof o.onchange==='function')try{o.onchange(ev);}catch(e){}}
+      if(r.addEventListener)r.addEventListener('change',fire);else if(r.addListener)r.addListener(fire);FIT.fire.push(fire);return o;};
+  }
   function apply(){
     // 태블릿(TJ 12-23): 세로는 쓰지 않고 '가로로 돌려 주세요' 안내만, 가로는 PC와 같은 배치 그대로
     if(!phone){de.classList.remove('phone-land','phone-port');de.classList.toggle('tab-port',matchMedia('(pointer:coarse)').matches&&!isLand());return;}
@@ -8956,8 +8978,9 @@
         pop.innerHTML = `<button type="button" class="x" aria-label="닫기">×</button><b class="t">ⓘ ${t[0]} 참고사항</b><p>${t[1]}</p><p>${t[2]}</p>`;
         document.body.appendChild(pop);
         const r = btn.getBoundingClientRect();
-        pop.style.left = Math.max(8, Math.min(r.left + scrollX, scrollX + innerWidth - pop.offsetWidth - 8)) + 'px';
-        pop.style.top = (r.bottom + scrollY + 8) + 'px';
+        const k = (window.__vtK?window.__vtK():1);
+        pop.style.left = Math.max(8, Math.min((r.left + scrollX)/k, scrollX/k + innerWidth - pop.offsetWidth - 8)) + 'px';
+        pop.style.top = ((r.bottom + scrollY)/k + 8) + 'px';
         pop.querySelector('.x').addEventListener('click', close);
       };
       i.addEventListener('click', open, true);
@@ -8976,8 +8999,9 @@
           + '<p>블로킹 땐 막힘·빗겨나감이 먼저</p>';
         document.body.appendChild(pop);
         const r = autoInfo.getBoundingClientRect();
-        pop.style.left = Math.max(8, Math.min(r.left + scrollX - 20, scrollX + innerWidth - pop.offsetWidth - 8)) + 'px';
-        pop.style.top = (r.bottom + scrollY + 8) + 'px';
+        const k = (window.__vtK?window.__vtK():1);
+        pop.style.left = Math.max(8, Math.min((r.left + scrollX)/k - 20, scrollX/k + innerWidth - pop.offsetWidth - 8)) + 'px';
+        pop.style.top = ((r.bottom + scrollY)/k + 8) + 'px';
         pop.querySelector('.x').addEventListener('click', close);
       };
       autoInfo.addEventListener('click', openAuto, true);
@@ -13846,8 +13870,9 @@
       pop.innerHTML = `<b>${escChip(tile.dataset.name||'')}</b><span>${escChip(tile.dataset.info||'')}</span>`;
       card.appendChild(pop);
       const pw = pop.offsetWidth, ph = pop.offsetHeight;
-      let x = tr.left - cr.left + tr.width/2 - pw/2, y = tr.top - cr.top - ph - 6; if(y < 0) y = tr.bottom - cr.top + 6;
-      pop.style.left = Math.max(0, Math.min(cr.width - pw, x)) + 'px'; pop.style.top = y + 'px';
+      const k = (window.__vtK?window.__vtK():1), cw = cr.width/k;
+      let x = (tr.left - cr.left + tr.width/2)/k - pw/2, y = (tr.top - cr.top)/k - ph - 6; if(y < 0) y = (tr.bottom - cr.top)/k + 6;
+      pop.style.left = Math.max(0, Math.min(cw - pw, x)) + 'px'; pop.style.top = y + 'px';
     };
     document.addEventListener('pointerover', e=>{
       const tile = e.target.closest && e.target.closest('.fp-tm .tm-tile');
@@ -14234,12 +14259,12 @@
         pop.appendChild(tpl.content.cloneNode(true));
         document.body.appendChild(pop);
         // 단추 아래에 띄우고, 화면 아래가 모자라면 단추 위로 올려요
-        const r = b.getBoundingClientRect(), h = pop.offsetHeight;
-        pop.style.left = Math.max(8, Math.min(r.left + scrollX, scrollX + innerWidth - pop.offsetWidth - 8)) + 'px';
+        const k = (window.__vtK?window.__vtK():1), r0 = b.getBoundingClientRect(), r = {left:r0.left/k, top:r0.top/k, bottom:r0.bottom/k}, h = pop.offsetHeight;
+        pop.style.left = Math.max(8, Math.min(r.left + scrollX/k, scrollX/k + innerWidth - pop.offsetWidth - 8)) + 'px';
         // 휴대폰 가로처럼 화면이 낮아 위·아래 어느 쪽에도 다 안 들어가면 화면 안에 들어오게 맞춰요(넘치면 창 안에서 밀어 봐요)
         const below = r.bottom + 8, above = r.top - 8 - h;
         const top = below + h <= innerHeight ? below : above >= 8 ? above : Math.max(8, innerHeight - h - 8);
-        pop.style.top = (top + scrollY) + 'px';
+        pop.style.top = (top + scrollY/k) + 'px';
         from = b; b.setAttribute('aria-expanded','true');
         pop.querySelector('.x').addEventListener('click', close);
         return;
@@ -18200,6 +18225,68 @@ window.BackGuard=function(o){
   }catch(e){}
 })();
 </script>
+<!-- 휴대폰 가로 '맞춰 그리기'(TJ 12-26): 삼성 인터넷은 세로에서는 너비 1280을 지키다가 가로로 돌리면(전체 화면 포함) 798 너비로 그려서 좁은 배치가 나왔어요.
+     가로인데 그린 너비가 1000보다 좁으면 ① 너비 설정을 한 번 새로 넣어 보고 ② 그래도 좁으면 화면을 1280 너비로 배치한 뒤 폭에 맞게 줄여요(body zoom).
+     줄인 동안에는 너비·높이 조건 규칙(@media)과 화면 단위(vh·vw)를 1280 기준으로 다시 계산해서 PC와 같은 배치가 나와요. -->
+<script>
+(function(){
+  try{
+    const FIT = window.__vtFit, de = document.documentElement;
+    if(!FIT || !FIT.rw || !/(^|\s)(phone-land|phone-port)(\s|$)/.test(de.className)) return;
+    const PCN = ['(min-width:700px)and(min-height:620px)', '(min-width:700px)'];
+    const mediaRules = [], unitDecls = [], UNIT = /(-?\d*\.?\d+)(d|s|l)?(vh|vw|vmin|vmax)\b/g;
+    const walk = rules => { for(const r of rules){
+      if(r instanceof CSSMediaRule){
+        const t = r.media.mediaText;
+        if(/width|height|orientation/.test(t) && !PCN.includes(t.replace(/\s+/g,''))) mediaRules.push(r);
+        walk(r.cssRules);
+      } else if(r.cssRules && !(r instanceof CSSStyleRule)) walk(r.cssRules);
+      if(r.style){ for(let i=0;i<r.style.length;i++){ const p = r.style[i], v = r.style.getPropertyValue(p); UNIT.lastIndex = 0; if(UNIT.test(v)) unitDecls.push([r.style, p, v, r.style.getPropertyPriority(p)]); } }
+      if(r instanceof CSSStyleRule && r.cssRules && r.cssRules.length) walk(r.cssRules);
+    } };
+    for(const sh of document.styleSheets){ let rules; try{ rules = sh.cssRules; }catch(e){ continue; } walk(rules); }
+    let kicked = false, tm = 0;
+    const on = (z, w, h)=>{
+      const first = !FIT.on;
+      FIT.on = true; FIT.z = z; FIT.w = w; FIT.h = h;
+      de.style.setProperty('--vz', z.toFixed(4)); de.classList.add('vt-fit');
+      document.body.style.zoom = z.toFixed(4);
+      mediaRules.forEach(r=>{ if(r.__vtOrig == null) r.__vtOrig = r.media.mediaText; r.media.mediaText = FIT.evalMQ(r.__vtOrig, w, h) ? 'all' : 'not all'; });
+      if(first) unitDecls.forEach(([st, p, v, pr])=>{ UNIT.lastIndex = 0; st.setProperty(p, v.replace(UNIT, (m)=>'calc('+m+' / var(--vz, 1))'), pr); });
+    };
+    const off = ()=>{
+      if(!FIT.on) return;
+      FIT.on = false; FIT.z = 1;
+      de.style.removeProperty('--vz'); de.classList.remove('vt-fit'); document.body.style.zoom = '';
+      mediaRules.forEach(r=>{ if(r.__vtOrig != null){ r.media.mediaText = r.__vtOrig; r.__vtOrig = null; } });
+      unitDecls.forEach(([st, p, v, pr])=>st.setProperty(p, v, pr));
+    };
+    const changed = ()=>{ FIT.fire.forEach(f=>{ try{ f(); }catch(e){} }); window.dispatchEvent(new Event('resize')); };
+    const check = ()=>{
+      const land = de.classList.contains('phone-land'), rw = FIT.rw(), rh = FIT.rh();
+      if(!land || rw >= 1000){ if(FIT.on){ off(); changed(); } return; }
+      // ① 너비 설정을 새 태그로 한 번 다시 넣어 봐요(이걸로 고쳐지면 줄이지 않아요)
+      if(!kicked){
+        kicked = true;
+        const m = document.querySelector('meta[name="viewport"]');
+        if(m){ const n = m.cloneNode(); m.parentNode.replaceChild(n, m); }
+        clearTimeout(tm); tm = setTimeout(check, 350); return;
+      }
+      const z = Math.min(1, rw / 1280), h = Math.round(rh / z);
+      if(FIT.on && Math.abs(FIT.z - z) < 0.001 && FIT.h === h) return;
+      on(z, 1280, h); changed();
+    };
+    const later = ()=>{ clearTimeout(tm); tm = setTimeout(check, 200); };
+    addEventListener('resize', e=>{ if(e.isTrusted) later(); });
+    addEventListener('orientationchange', later);
+    if(screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', later);
+    document.addEventListener('fullscreenchange', later); document.addEventListener('webkitfullscreenchange', later);
+    new MutationObserver(later).observe(de, {attributes:true, attributeFilter:['class']});
+    window.__vtFitCheck = check;
+    check();
+  }catch(e){}
+})();
+</script>
 <script>
 // 인터넷이 끊겨도 다시 열 수 있게 화면 파일을 기기에 보관해요(sw.js, 늘 인터넷에서 먼저 받아요)
 if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){ addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
@@ -18216,7 +18303,7 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
     const lines=[
       '진단 화면 · 코드 '+(window.__vtBuild||'?')+' · '+new Date().toLocaleTimeString(),
       '화면 screen '+screen.width+'×'+screen.height+' · 배율 DPR '+devicePixelRatio+' → 실제 픽셀 '+Math.round(screen.width*devicePixelRatio)+'×'+Math.round(screen.height*devicePixelRatio),
-      '그린 너비 inner '+innerWidth+'×'+innerHeight+' · 문서 '+document.documentElement.clientWidth+' · 보이는 영역 '+(vv?Math.round(vv.width)+'×'+Math.round(vv.height)+' 확대 '+vv.scale.toFixed(3):'-'),
+      '그린 너비 inner '+(window.__vtFit?window.__vtFit.rw():innerWidth)+'×'+(window.__vtFit?window.__vtFit.rh():innerHeight)+' · 맞춰 그리기 '+(window.__vtFit&&window.__vtFit.on?'켜짐 ×'+window.__vtFit.z.toFixed(3)+' → '+window.__vtFit.w+'×'+Math.round(window.__vtFit.h):'꺼짐')+' · 문서 '+document.documentElement.clientWidth+' · 보이는 영역 '+(vv?Math.round(vv.width)+'×'+Math.round(vv.height)+' 확대 '+vv.scale.toFixed(3):'-'),
       '방향 '+((screen.orientation&&screen.orientation.type)||'-')+' · 전체 화면 '+(document.fullscreenElement||document.webkitFullscreenElement?'예':'아니오'),
       '포인터 coarse '+mq('(pointer:coarse)')+' fine '+mq('(pointer:fine)')+' · any-coarse '+mq('(any-pointer:coarse)')+' · hover '+mq('(hover:hover)')+' · 터치점 '+(navigator.maxTouchPoints||0),
       '휴대폰 표시 '+(ua?String(ua.mobile):'-')+' · 판정 터치 '+pi.touch+' 휴대폰UA '+pi.mobileUA+' → 휴대폰 '+pi.phone+' 가로 '+pi.land+' · 처음 정함 '+pi.locked,
@@ -18225,7 +18312,7 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
       '글자 크기 '+getComputedStyle(document.documentElement).fontSize+' · 서비스워커 '+(navigator.serviceWorker&&navigator.serviceWorker.controller?'켜짐':'없음'),
       'UA '+navigator.userAgent,
       '— 기록(최근) —'
-    ].concat((window.__vtLog||[]).slice(-8).map(e=>e.t+'ms '+e.why+' · '+e.iw+'×'+e.ih+' · '+e.meta.replace(', viewport-fit=cover','')+' · '+e.cls));
+    ].concat((window.__vtLog||[]).slice(-8).map(e=>e.t+'ms '+e.why+' · '+e.iw+'×'+e.ih+' · '+e.meta.replace(', viewport-fit=cover','')+' · '+e.cls+(e.fit?' · 맞춤 ×'+e.fit:'')));
     box.textContent=lines.join('\n');
   };
   const close=document.createElement('button'); close.textContent='닫기'; close.style.cssText='float:right;margin:0 0 6px 8px;min-height:36px;padding:0 12px;border:0;border-radius:4px;background:#E2622B;color:#fff;font:inherit';
